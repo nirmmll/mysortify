@@ -131,6 +131,7 @@ section{position:relative}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
 .trust span{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:960px){.hgrid{grid-template-columns:1fr;gap:36px}.hero{padding:92px 0 32px}}
+@media(min-width:561px) and (max-width:960px){#flow{max-width:620px}}
 @media(max-width:700px){.hero:before{left:-30%;width:160%;top:6%;height:62%;background:radial-gradient(closest-side,rgba(5,6,7,.8),rgba(5,6,7,.35) 70%,transparent)}}
 
 /* flow canvas */
@@ -2024,6 +2025,8 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
     var nv=document.getElementById('nav'),navB=nv?nv.getBoundingClientRect().bottom+window.scrollY:80;
     var top0=card.getBoundingClientRect().top+window.scrollY-H+8-34;   /* 34 = speech bubble above the head */
     var need=Math.ceil(navB+28-top0);
+    /* stacked layout (phones and portrait tablets): keep Sorti and the bubble below the buttons and trust line */
+    if(window.matchMedia('(max-width:960px)').matches){var txt=card.parentNode.firstElementChild;if(txt&&txt!==card)need=Math.max(need,Math.ceil(txt.getBoundingClientRect().bottom+window.scrollY+14-top0));}
     card.style.marginTop=(small?Math.max(H-6,need):Math.max(0,need))+'px';
     var hr=hero.getBoundingClientRect(),r=card.getBoundingClientRect();
     var L=r.right-hr.left-W-(small?18:34),T=r.top-hr.top-H+8;
