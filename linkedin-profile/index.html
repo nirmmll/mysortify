@@ -33,10 +33,10 @@ try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.d
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
 :root{
-  --bg:#050607;--bg2:#0a0d0e;--card:rgba(16,20,21,.62);
+  --bg:#060913;--bg2:#0b1020;--card:rgba(16,20,21,.62);
   --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
   --tx:#eef2ea;--mut:#8a938b;--mut2:#5e665f;
-  --lime:#9fbcec;--lime-d:#7c9fd8;--lime-tx:#a9c4f2;--acc:159,188,236;--teal:#3ee0c8;
+  --lime:#e5484d;--lime-d:#c2363b;--lime-tx:#ff7b80;--acc:229,72,77;--teal:#4a7bff;--blue:#3d6df2;
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -47,7 +47,7 @@ try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.d
   --bg:#f5f6f1;--bg2:#eceee7;--card:rgba(255,255,255,.72);
   --line:rgba(20,30,15,.10);--line2:rgba(20,30,15,.18);
   --tx:#141813;--mut:#5b635a;--mut2:#8c938a;
-  --lime:#a7c1ee;--lime-d:#7f9fd6;--lime-tx:#2f58a6;--acc:79,122,200;--teal:#1f9d8b}
+  --lime:#dc3c42;--lime-d:#b52a30;--lime-tx:#c0262d;--acc:220,60,66;--teal:#2c5be0}
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--sans);word-spacing:.07em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -93,7 +93,7 @@ h1 em,h2 em{color:var(--lime-tx);font-size:1.06em}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 14px var(--sans);padding:13px 20px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.035);color:var(--tx);cursor:pointer;transition:background .35s,border-color .35s,box-shadow .5s,color .35s,transform .45s var(--ease);white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
 .btn.lime{background:var(--lime);border-color:var(--lime);color:#0b1426}
-.btn.lime:hover{background:#b9cff4;box-shadow:0 10px 40px -8px rgba(var(--acc),.6)}
+.btn.lime:hover{background:#ee5f64;box-shadow:0 10px 40px -8px rgba(var(--acc),.6)}
 .btn.sm{padding:9px 14px;font-size:13px;border-radius:10px}
 .btn .ar{display:inline-block;transition:transform .45s var(--ease)}
 .btn:hover .ar{transform:translateX(4px)}
@@ -177,8 +177,8 @@ main.sp{position:relative;padding-top:104px}
 .ck{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .ck li{position:relative;padding:11px 0 11px 34px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
 .ck li:first-child{border-top:0}
-.ck li:before{content:"";position:absolute;left:0;top:13px;width:20px;height:20px;border-radius:7px;background:rgba(var(--acc),.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%239fbcec' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid rgba(var(--acc),.3)}
-[data-mode=light] .ck li:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%232f58a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ck li:before{content:"";position:absolute;left:0;top:13px;width:20px;height:20px;border-radius:7px;background:rgba(var(--acc),.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23ff7b80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid rgba(var(--acc),.3)}
+[data-mode=light] .ck li:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23c0262d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .ck.dash li:before{border-radius:50%;background:rgba(var(--acc),.08);border-style:dashed;background-image:none}
 .ck.dash li:after{content:"";position:absolute;left:7px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
 
@@ -384,8 +384,8 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 <div class="bgfallback" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="mk" viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#9fbcec"/><path d="M24 33h48M33 48h30M42 63h12" fill="none" stroke="#0b1426" stroke-width="8" stroke-linecap="round"/></symbol>
-<symbol id="mkd" viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#0b1426"/><path d="M24 33h48M33 48h30M42 63h12" fill="none" stroke="#9fbcec" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="mk" viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#e5484d"/><path d="M24 33h48M33 48h30M42 63h12" fill="none" stroke="#0b1426" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="mkd" viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#0b1426"/><path d="M24 33h48M33 48h30M42 63h12" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round"/></symbol>
 </defs></svg>
 <nav class="nav" id="nav" aria-label="Main">
   <a href="/" class="brand" aria-label="mysortify home"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg>mysortify</a>
@@ -717,31 +717,35 @@ document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+bo
 @media (max-width:700px){.sorti .bub{font-size:11.5px;padding:7px 10px}}
 @media (prefers-reduced-motion:reduce){.sorti .eye{animation:none}}
 </style>
-<div class="sorti" id="sorti" role="button" tabindex="0" aria-label="Chat with Sorti">
+<div class="sorti" id="sorti" role="button" tabindex="0" aria-label="Chat with Sorti, the mysortify helper robot">
 <div class="bub">Hi, I am Sorti. Ask me!</div>
 <svg viewBox="0 66 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <path d="M64 270 C 64 250 98 244 150 244 C 202 244 236 250 236 270 Z" fill="#eef5ff"/>
- <ellipse cx="150" cy="252" rx="46" ry="15" fill="#d3e4f8"/>
- <circle cx="78" cy="150" r="26" fill="#8a5a3c"/><circle cx="78" cy="150" r="14" fill="#f0c9a0"/>
- <circle cx="222" cy="150" r="26" fill="#8a5a3c"/><circle cx="222" cy="150" r="14" fill="#f0c9a0"/>
- <circle cx="150" cy="150" r="72" fill="#8a5a3c"/>
- <circle cx="125" cy="146" r="33" fill="#f3d3ae"/><circle cx="175" cy="146" r="33" fill="#f3d3ae"/>
- <ellipse cx="150" cy="184" rx="42" ry="33" fill="#f3d3ae"/>
- <g class="eye"><circle cx="127" cy="146" r="8.5" fill="#1b2430"/><circle cx="130" cy="143" r="3" fill="#fff"/></g>
- <g class="eye"><circle cx="173" cy="146" r="8.5" fill="#1b2430"/><circle cx="176" cy="143" r="3" fill="#fff"/></g>
- <path d="M113 127 Q127 118 141 126 M159 126 Q173 118 187 127" stroke="#5a361f" stroke-width="4" fill="none" stroke-linecap="round"/>
- <ellipse cx="150" cy="176" rx="6" ry="4" fill="#5a361f"/>
- <path d="M130 192 Q150 214 170 192" stroke="#5a361f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
- <path d="M82 146 C 82 74 218 74 218 146" fill="none" stroke="#04223f" stroke-width="8" stroke-linecap="round"/>
- <rect x="66" y="134" width="20" height="38" rx="10" fill="#04223f"/><rect x="214" y="134" width="20" height="38" rx="10" fill="#04223f"/>
- <path d="M72 168 Q 88 206 124 208" stroke="#04223f" stroke-width="5" fill="none" stroke-linecap="round"/>
- <circle cx="127" cy="208" r="7" fill="#14f5c0"/>
+ <defs><linearGradient id="bh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3560"/><stop offset="1" stop-color="#18203d"/></linearGradient>
+ <linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1430"/><stop offset="1" stop-color="#05081a"/></linearGradient></defs>
+ <path d="M66 270 C 66 246 102 236 150 236 C 198 236 234 246 234 270 Z" fill="url(#bh)"/>
+ <path d="M104 244 Q150 232 196 244" stroke="#3a4880" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="150" cy="256" r="13" fill="#e5484d"/>
+ <path d="M143 251h14M145 256h10M147 261h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+ <rect x="138" y="210" width="24" height="30" rx="8" fill="#141b36"/>
+ <line x1="150" y1="98" x2="150" y2="76" stroke="#8d98bb" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="150" cy="71" r="8" fill="#e5484d"/><circle cx="147.5" cy="68.5" r="2.5" fill="#ff9a9d"/>
+ <circle cx="75" cy="152" r="17" fill="#e5484d"/><circle cx="75" cy="152" r="7" fill="#b52a30"/>
+ <circle cx="225" cy="152" r="17" fill="#e5484d"/><circle cx="225" cy="152" r="7" fill="#b52a30"/>
+ <rect x="80" y="96" width="140" height="118" rx="36" fill="url(#bh)"/>
+ <rect x="86" y="101" width="128" height="10" rx="5" fill="#3a4880" opacity=".6"/>
+ <rect x="95" y="120" width="110" height="62" rx="28" fill="url(#bv)" stroke="#3d6df2" stroke-width="2.5"/>
+ <g class="eye"><rect x="117" y="134" width="20" height="26" rx="10" fill="#cfe0ff"/><circle cx="131" cy="140" r="3.2" fill="#fff"/></g>
+ <g class="eye"><rect x="163" y="134" width="20" height="26" rx="10" fill="#cfe0ff"/><circle cx="177" cy="140" r="3.2" fill="#fff"/></g>
+ <path d="M136 168 Q150 177 164 168" stroke="#7fa6ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <circle cx="106" cy="164" r="4" fill="#e5484d" opacity=".75"/><circle cx="194" cy="164" r="4" fill="#e5484d" opacity=".75"/>
+ <path d="M228 166 Q 230 200 190 202" stroke="#dfe6f5" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <rect x="178" y="196" width="14" height="11" rx="5.5" fill="#e5484d"/>
 </svg></div>
 <div class="sorti-h" id="sortiH"><svg viewBox="0 66 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <path d="M70 270 C 66 252 80 244 100 246" stroke="#eef5ff" stroke-width="26" fill="none" stroke-linecap="round"/>
- <path d="M230 270 C 234 252 220 244 200 246" stroke="#eef5ff" stroke-width="26" fill="none" stroke-linecap="round"/>
- <ellipse cx="104" cy="262" rx="19" ry="13" fill="#8a5a3c"/><ellipse cx="196" cy="262" rx="19" ry="13" fill="#8a5a3c"/>
- <path d="M94 258 q4 -8 8 0 M104 257 q4 -8 8 0 M184 258 q4 -8 8 0 M194 257 q4 -8 8 0" stroke="#6b4129" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M72 270 C 68 254 82 246 102 248" stroke="#1f2849" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <path d="M228 270 C 232 254 218 246 198 248" stroke="#1f2849" stroke-width="22" fill="none" stroke-linecap="round"/>
+ <rect x="86" y="250" width="36" height="22" rx="11" fill="#e5484d"/><rect x="178" y="250" width="36" height="22" rx="11" fill="#e5484d"/>
+ <path d="M97 254v10M104 253v11M111 254v10M189 254v10M196 253v11M203 254v10" stroke="#b52a30" stroke-width="2.2" stroke-linecap="round"/>
 </svg></div>
 <script>
 (function(){
