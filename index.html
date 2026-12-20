@@ -761,12 +761,12 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   #dashb>.bx{flex:0 0 86%;scroll-snap-align:center;min-height:0}
 }
 </style>
-<link rel="stylesheet" href="/cinema.css?v=59047a7d">
+<link rel="stylesheet" href="/cinema.css?v=8948d515">
 </head>
 <body class="pre">
 <div id="intro" aria-hidden="true"><div class="ib t"></div><div class="ib b"></div><div class="ic"><div class="iw"></div></div></div>
 <script>(function(){var d=document,de=d.documentElement,el=d.getElementById('intro');try{var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,inner=false;try{inner=d.referrer&&new URL(d.referrer).host===location.host&&nav!=='reload'}catch(e){}
-if(inner||/[?&]nointro/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#top')){el.remove();return}
+if(inner||de.classList.contains('lite')||/[?&]nointro/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#top')){el.remove();return}
 de.classList.add('intro-on');var W='mysortify',G='#%&$@*/<>[]{}=+01',w=el.querySelector('.iw'),sp=[],done=false,T=[],t0=performance.now();
 for(var i=0;i<W.length;i++){var c=d.createElement('span');c.className='x';c.textContent=G[(Math.random()*G.length)|0];w.appendChild(c);sp.push(c)}
 (function f(now){if(done)return;var k=((now||t0)-t0)/1000;for(var i=0;i<sp.length;i++){if(k>=.08+i*.055){if(sp[i].className){sp[i].className='';sp[i].textContent=W[i]}}else if(Math.random()<.5)sp[i].textContent=G[(Math.random()*G.length)|0]}if(k<.7)requestAnimationFrame(f)})();
@@ -2182,6 +2182,6 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
 })();
 </script>
 <script src="/site-nav.js?v=35f5e06f" defer></script>
-<script src="/cinema.js?v=b1a64eb7" defer></script>
+<script src="/cinema.js?v=95f1677b" defer></script>
 </body>
 </html>

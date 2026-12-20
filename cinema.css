@@ -328,3 +328,21 @@ body{font-variant-numeric:tabular-nums}
   .bento:not(#dashb){display:grid!important;grid-template-columns:1fr!important}
   .bento:not(#dashb)>.bx{grid-column:auto!important}
 }
+
+/* ---------- stability: tablets, touch screens and low-spec devices ---------- */
+html.lite .cine-film,html.lite .cine-vig,html.lite .cine-hud,html.lite .proj .dust{display:none!important}
+html.lite #intro{display:none!important}
+html.lite.intro-on .hero .split .wi{transform:none!important}
+html.lite.intro-on .hero .rv{opacity:1!important}
+html.lite .hero.cine .hgrid{animation:none!important}
+html.lite .cine-on .fp{filter:none!important;transition:none!important}
+html.lite .cine-on .eyebrow[data-sc]:after{transform:none!important;transition:none!important}
+html.lite .cr-list div{opacity:1!important;transform:none!important;transition:none!important}
+html.lite .cr-word{background-size:100% 100%!important;transition:none!important}
+html.lite .rf{filter:none!important;transform:none!important;transition:opacity .45s ease!important}
+html.lite .proj .beam,html.lite .proj .glow{will-change:auto!important}
+/* every device: headings come into focus quickly and never stay blurred */
+.cine-on .fp{transition:filter .55s var(--ease)}
+html.noanim .cine-on .fp,html.noanim .fp{filter:none!important}
+html.noanim .cr-list div{opacity:1!important;transform:none!important}
+html.noanim .cr-word{background-size:100% 100%!important}

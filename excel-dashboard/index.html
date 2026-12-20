@@ -382,7 +382,7 @@ header>div>a[aria-label]{font-size:20px!important;gap:8px!important}
 header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 }
 </style>
-<link rel="stylesheet" href="/cinema.css?v=59047a7d">
+<link rel="stylesheet" href="/cinema.css?v=8948d515">
 </head>
 <body data-svc="Excel dashboard">
 <div class="bgfallback" aria-hidden="true"></div>
@@ -775,6 +775,7 @@ place();addEventListener('resize',place);addEventListener('load',place);
 })();
 </script>
 <script src="/site-nav.js?v=35f5e06f" defer></script>
-<script src="/cinema.js?v=b1a64eb7" defer></script>
+<script src="/cinema.js?v=95f1677b" defer></script>
+<script>/* safety sweep: after a quick scroll, show everything on screen or already passed */(function(){var t;function sweep(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*1.02)e.classList.add("in")})}addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(sweep,100)},{passive:true});addEventListener("load",sweep);})();</script>
 </body>
 </html>

@@ -25,6 +25,7 @@
   // reveal hooks: eyebrows, headings (focus pull), credits
   var watch = [].slice.call(d.querySelectorAll('.eyebrow[data-sc], .credits'));
   [].forEach.call(d.querySelectorAll('main section h2'), function (h) { if (!h.closest('.lin')) { h.classList.add('fp'); watch.push(h); } });
+  var pend = watch.slice();
   if ('IntersectionObserver' in window && !RM) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('cine-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
     watch.forEach(function (el) { io.observe(el); });
@@ -43,6 +44,8 @@
   var busy = false, lastName = '';
   function frame() {
     busy = false;
+    // fast scroll or jump: reveal anything on screen or already passed, even if the observer is late
+    if (pend.length) pend = pend.filter(function (el) { if (el.classList.contains('cine-in')) return false; if (el.getBoundingClientRect().top < innerHeight * 1.02) { el.classList.add('cine-in'); return false; } return true; });
     var y = scrollY, H = de.scrollHeight - innerHeight, p = H > 0 ? Math.min(1, Math.max(0, y / H)) : 0;
     var t = p * RUN, fr = Math.floor((t % 1) * 24);
     tcEl.textContent = '00:' + pad(Math.floor(t / 60)) + ':' + pad(Math.floor(t % 60)) + ':' + pad(fr);
