@@ -1688,15 +1688,8 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   $$('svg').forEach(function (svg) {
     if (!svg.querySelector('animateMotion') || !svg.pauseAnimations) return;
     var rec = { svg: svg, vis: false }; animSvgs.push(rec);
-    new IntersectionObserver(function (e) { rec.vis = e[0].isIntersecting; if (rec.vis && !scrolling) svg.unpauseAnimations(); else svg.pauseAnimations(); }).observe(svg.parentNode);
+    new IntersectionObserver(function (e) { rec.vis = e[0].isIntersecting; if (rec.vis) svg.unpauseAnimations(); else svg.pauseAnimations(); }).observe(svg.parentNode);
   });
-  // touch devices: freeze SVG motion while the page is being scrolled, so all drawing time goes to the scroll
-  var scrolling = false, scrollIdle = 0;
-  if (LITE) addEventListener('scroll', function () {
-    if (!scrolling) { scrolling = true; animSvgs.forEach(function (r) { r.svg.pauseAnimations(); }); }
-    clearTimeout(scrollIdle);
-    scrollIdle = setTimeout(function () { scrolling = false; animSvgs.forEach(function (r) { if (r.vis) r.svg.unpauseAnimations(); }); }, 220);
-  }, { passive: true });
   document.addEventListener('visibilitychange', function () { hidden = document.hidden; });
   var heroH = innerHeight;
   function frame(now) {
