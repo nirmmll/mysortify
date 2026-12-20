@@ -744,6 +744,20 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 .qf .pay-link{color:#fff;text-decoration:underline;background:none;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:0}
 </style>
 
+<style>
+/* mobile refinements */
+@media(max-width:880px){.ord-side{order:0!important}}
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr 1fr!important;gap:10px}
+  .stat{padding:16px 14px 18px}
+  .stat .v{font-size:40px;margin:10px 0 4px}
+  .stat .d{font-size:10px;margin-bottom:12px}
+  .stat p{font-size:12.5px;margin-top:12px}
+  .bento{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bento::-webkit-scrollbar{display:none}
+  .bento>.bx{flex:0 0 86%;scroll-snap-align:center;min-height:0}
+}
+</style>
 </head>
 <body class="pre">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -779,6 +793,7 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
         <a href="#" data-wa class="btn mag"><span class="lbl">Chat on WhatsApp</span></a>
       </div>
       <div class="trust mono rv d4" data-hero><span><span class="dot"></span>fixed price</span><span><span class="dot"></span>UPI · 50% upfront</span><span><span class="dot"></span>files deleted in 7 days</span></div>
+      <div class="rv d4" data-hero data-ms-finder></div>
     </div>
 
     <div class="glass flow rv d2" id="flow" data-hero aria-label="How a job moves through mysortify">
@@ -1987,7 +2002,7 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   document.getElementById('payCopy').addEventListener('click',function(){var b=this;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(UPI).then(done,done);}else{done();}});
   Array.prototype.forEach.call(document.querySelectorAll('[data-paynow]'),function(b){b.addEventListener('click',open);});
-  var f=document.querySelector('footer');if(f){var fl=document.createElement('button');fl.type='button';fl.className='pay-link';fl.style.cssText='display:block;margin:6px auto 18px;font-size:13px';fl.textContent='Pay your advance';fl.addEventListener('click',open);f.appendChild(fl);}
+  var f=[].filter.call(document.querySelectorAll('footer h4'),function(x){return x.textContent==='Company'})[0];if(f){var fl=document.createElement('button');fl.type='button';fl.className='lk';fl.textContent='Pay your advance';fl.addEventListener('click',open);f.parentNode.appendChild(fl);}
   if(location.hash==='#pay')setTimeout(open,400);
 })();
 </script>
@@ -2055,5 +2070,6 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   b.addEventListener('click',function(){root.dataset.mode=root.dataset.mode==='light'?'dark':'light';try{localStorage.setItem('ms-theme',root.dataset.mode)}catch(e){}sync();});
 })();
 </script>
+<script src="/site-nav.js" defer></script>
 </body>
 </html>
