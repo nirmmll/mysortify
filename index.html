@@ -138,7 +138,7 @@ section{position:relative}
 .flow{aspect-ratio:600/440;width:100%;overflow:hidden}
 .flow .grid{position:absolute;inset:49px 0 0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
 .flow svg.wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-.wire{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.2}
+.wire{fill:none;stroke:rgba(var(--acc),.5);stroke-width:1.3;stroke-dasharray:4 5}
 .wire.live{stroke:url(#wg);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
 .flow.on .wire.live{stroke-dashoffset:0}
 .node{position:absolute;transform:translate(-50%,-50%) scale(.85);opacity:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(14,17,18,.92);min-width:120px;transition:transform .9s var(--ease),opacity .9s var(--ease),border-color .4s,box-shadow .4s;font-size:12.5px;line-height:1.35;white-space:nowrap}
@@ -781,7 +781,7 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
       <div class="grid"></div>
       <svg class="wires" viewBox="0 0 600 440" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#9fbcec" stop-opacity=".2"/><stop offset=".5" stop-color="#9fbcec"/><stop offset="1" stop-color="#3ee0c8" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#9fbcec" stop-opacity=".2"/><stop offset=".5" stop-color="#9fbcec"/><stop offset="1" stop-color="#3ee0c8" stop-opacity=".6"/></linearGradient>
           <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
         </defs>
         <path id="w1" class="wire live" pathLength="1" data-a="n1" data-b="mid"/>
@@ -794,7 +794,7 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
         <circle r="2.4" fill="#9fbcec"><animateMotion dur="3.2s" begin="1.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w2"/></animateMotion></circle>
         <circle r="2.4" fill="#9fbcec"><animateMotion dur="3.2s" begin="1.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w3"/></animateMotion></circle>
         <circle r="2.4" fill="#3ee0c8"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w4"/></animateMotion></circle>
-        <circle r="2" fill="rgba(255,255,255,.5)"><animateMotion dur="4s" begin=".6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+        <circle r="2.2" fill="#9fbcec"><animateMotion dur="4s" begin=".6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
       </svg>
       <div class="node" id="n1" style="left:17%;top:30%;transition-delay:.15s"><b><span class="ic">▤</span>register.jpg</b><small>handwritten · 4 pages</small></div>
       <div class="node" id="n2" style="left:17%;top:68%;transition-delay:.25s"><b><span class="ic">✎</span>old_cv.docx</b><small>2 pages</small></div>
@@ -1237,6 +1237,7 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   function layoutWires() {
     var W = flowEl.clientWidth, H = flowEl.clientHeight;
     wiresSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var wg = document.getElementById('wg'); if (wg) wg.setAttribute('x2', W);
     $$('path[data-a]', wiresSvg).forEach(function (pth) {
       var a = document.getElementById(pth.dataset.a), b = document.getElementById(pth.dataset.b);
       var ax = a.offsetLeft + a.offsetWidth / 2, ay = a.offsetTop, bx = b.offsetLeft - b.offsetWidth / 2, by = b.offsetTop;
