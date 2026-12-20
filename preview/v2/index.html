@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>mysortify — the messy work, sorted</title>
 <meta name="claude:search" content="A cinematic dark landing page for mysortify, a fixed-price service for Excel and Power BI dashboards, data clean-up, websites, CVs and LinkedIn profiles. Flowing neon-lime light ribbons drift behind the page while a spreadsheet sorts itself as you scroll, a lime card expands to fill the screen, and glass mockups, isometric charts, a price estimator and an FAQ follow. Styled like a premium SaaS launch site.">
 <meta name="description" content="ATS-friendly CVs from ₹349, Excel data cleaning, Excel & Power BI dashboards and business websites. Fixed price, most jobs ready in 1 to 2 days.">
@@ -432,6 +433,128 @@ section{position:relative}
   .grain{display:none}
 }
 </style>
+<style id="ms-chat">
+#chatBtn{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(200,255,62,.55);background:rgba(14,18,19,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#ffffff;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 12px 28px -12px rgba(0,0,0,.55)}
+#chatBtn svg{color:#c8ff3e;flex:none}
+#chatBtn:hover{border-color:#c8ff3e}
+#chatBtn[aria-expanded=true]{display:none}
+.hic{display:inline-flex;align-items:center;gap:2px;margin-left:-8px}
+.hic a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#e6ebe2;text-decoration:none;border-radius:50%}
+.hic a:hover{color:#c8ff3e}
+#chatPanel,#chatPanel *{font-family:var(--sans)}
+#chatPanel{position:fixed;right:16px;bottom:16px;z-index:50;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;background:#111516;border:1px solid rgba(200,255,62,.3);border-radius:18px;box-shadow:0 24px 60px -16px rgba(0,0,0,.6);overflow:hidden}
+#chatPanel[hidden]{display:none}
+.ch-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid #262d2e}
+.ch-head b{display:block;font-size:15px;color:#ffffff}.ch-head span{font-size:12px;color:#8a938b}
+#chatClose{width:32px;height:32px;font-size:24px;line-height:1;background:none;border:0;color:#c7cfc3;cursor:pointer;border-radius:50%}
+.ch-log{scroll-behavior:smooth;flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.ch-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.ch-m.a{align-self:flex-start;background:#151a1b;color:#ffffff;border-bottom-left-radius:4px}
+.ch-m.u{align-self:flex-end;background:#c8ff3e;color:#0b1200;border-bottom-right-radius:4px}
+.ch-cards{align-self:stretch;display:flex;flex-direction:column;gap:8px}
+.ch-card{background:#07090a;border:1px solid #323a3b;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px}
+.ch-card.best{border-color:rgba(200,255,62,.7)}
+.ch-card .t{flex:1;min-width:0}
+.ch-card b{display:block;font-size:14px;color:#ffffff}
+.ch-card em{display:block;font-style:normal;font-size:12px;color:#8a938b;margin-top:2px}
+.ch-card .p{font-size:15px;font-weight:700;color:#c8ff3e;white-space:nowrap}
+.ch-card button{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;border:0;background:#c8ff3e;color:#0b1200;cursor:pointer;white-space:nowrap}
+.ch-note{align-self:flex-start;font-size:12px;color:#8a938b;padding:0 4px}
+.ch-m,.ch-card,.ch-note{animation:chIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes chIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ch-typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.ch-typing i{width:7px;height:7px;border-radius:50%;background:#8a938b;animation:chDot 1.2s infinite ease-in-out}
+.ch-typing i:nth-child(2){animation-delay:.18s}.ch-typing i:nth-child(3){animation-delay:.36s}
+@keyframes chDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.ch-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.ch-chips button{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:999px;background:none;border:1px solid rgba(200,255,62,.45);color:#c8ff3e;cursor:pointer}
+.ch-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #262d2e}
+.ch-form input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:1px solid #323a3b;background:#0a0d0e;color:#ffffff;font-size:16px}
+.ch-form #chatMic{background:none;border:1px solid rgba(200,255,62,.55);color:#c8ff3e;display:flex;align-items:center;justify-content:center;flex:none}
+.ch-form #chatMic[hidden]{display:none}
+.ch-form #chatMic.on{background:#c8ff3e;color:#0b1200;animation:chPulse 1.2s infinite}
+@keyframes chPulse{0%{box-shadow:0 0 0 0 rgba(200,255,62,.55)}100%{box-shadow:0 0 0 12px rgba(200,255,62,0)}}
+.ch-form button{width:42px;height:42px;border-radius:50%;border:0;background:#c8ff3e;color:#0b1200;font-size:16px;cursor:pointer}
+#chatPanel{background:linear-gradient(180deg,#262d39 0%,#1d232c 100%);border:1px solid rgba(200,255,62,.22);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03) inset,0 0 60px -30px rgba(200,255,62,.35)}
+.ch-head{justify-content:flex-start;gap:12px;padding:16px 16px 14px;background:radial-gradient(120% 140% at 0% 0%,rgba(200,255,62,.16),rgba(200,255,62,0) 60%);border-bottom:1px solid rgba(200,255,62,.14)}
+.ch-mark{width:38px;height:38px;border-radius:11px;background:#c8ff3e;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 22px -8px rgba(200,255,62,.7)}
+.ch-id{flex:1;min-width:0}
+.ch-id b{display:block;font-size:17px;letter-spacing:.02em;color:#ffffff}
+.ch-id span{display:flex;align-items:center;gap:6px;font-size:12px;color:#8a938b;margin-top:1px}
+.ch-dot{width:6px;height:6px;border-radius:50%;background:#c8ff3e;box-shadow:0 0 0 3px rgba(200,255,62,.18);display:inline-block}
+#chatClose{width:34px;height:34px;background:rgba(255,255,255,.05);color:#e6ebe2}
+#chatClose:hover{background:rgba(255,255,255,.1)}
+.ch-m{font-size:14.5px;line-height:1.6;border-radius:16px}
+.ch-m.a{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06);color:#ffffff;border-bottom-left-radius:5px}
+.ch-m.u{background:linear-gradient(135deg,#e6f7c8,#d4f59a);color:#0b1200;border-bottom-right-radius:5px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px}
+.ch-card.best{border-color:rgba(200,255,62,.6);background:rgba(200,255,62,.07)}
+.ch-card button,.ch-form button#chatSend{background:linear-gradient(135deg,#e6f7c8,#d4f59a)}
+.ch-chips button{border-color:rgba(200,255,62,.35);background:rgba(200,255,62,.05)}
+.ch-form{border-top:1px solid rgba(200,255,62,.14);padding:12px 14px 14px}
+.ch-form input{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12)}
+.ch-form input:focus{outline:none;border-color:rgba(200,255,62,.7)}
+#chatBtn{background:linear-gradient(135deg,rgba(54,63,78,.92),rgba(34,40,51,.92));border-color:rgba(200,255,62,.5)}
+@media (max-width:820px){
+#chatPanel{right:8px;left:8px;bottom:8px;width:auto;height:min(78vh,600px)}
+#chatBtn{right:12px;bottom:12px;height:40px;font-size:13px}
+.hic{margin-left:6px;gap:0}.hic a{width:34px;height:34px}
+header>div{padding:12px 14px!important;gap:8px!important;flex-wrap:nowrap!important}
+header nav{gap:0!important;flex-wrap:nowrap!important}
+header a.btn{padding:10px 13px!important;white-space:nowrap;font-size:14px}
+header>div>a[aria-label]{font-size:20px!important;gap:8px!important}
+header>div>a[aria-label]>span{width:30px!important;height:30px!important}
+}
+</style>
+<style id="ms-pay">
+.pay-bd{position:fixed;inset:0;background:rgba(3,4,5,.7);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.pay-m{position:fixed;left:50%;top:50%;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;transform:translate(-50%,-46%) scale(.98);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .25s;z-index:71;background:#20262f;border:1px solid #323a3b;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);color:#ffffff;font-family:var(--sans)}
+.pay-bd.open{opacity:1;pointer-events:auto}.pay-m.open{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.pay-m *{box-sizing:border-box;font-family:inherit}
+.pay-h{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px 6px}
+.pay-h b{font-size:19px;letter-spacing:-.01em;display:block}.pay-h span{font-size:13px;color:#8a938b;display:block;margin-top:3px;line-height:1.45}
+.pay-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #323a3b;background:transparent;color:#e6ebe2;font-size:18px;cursor:pointer}
+.pay-b{padding:12px 22px 22px;display:grid;gap:14px}
+.pay-note{font-size:12.5px;line-height:1.55;color:#e6ebe2;background:rgba(200,255,62,.07);border:1px solid rgba(200,255,62,.2);border-radius:12px;padding:10px 12px}
+.pay-lab{font-size:13px;font-weight:600;display:grid;gap:6px}
+.pay-amt{display:flex;align-items:center;gap:8px;border:1px solid #323a3b;background:#0a0d0e;border-radius:12px;padding:0 14px}
+.pay-amt:focus-within{border-color:#c8ff3e;box-shadow:0 0 0 3px rgba(200,255,62,.16)}
+.pay-amt i{font-style:normal;color:#c8ff3e;font-weight:700}
+.pay-amt input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ffffff;font-size:18px;font-weight:600;padding:13px 0}
+.pay-row{display:flex;gap:12px;align-items:center}
+.pay-qr{flex:none;width:132px;height:132px;background:#fff;border-radius:12px;padding:6px}.pay-qr svg{width:100%;height:100%;display:block}
+.pay-upi{flex:1;min-width:0;display:grid;gap:8px}
+.pay-id{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1px dashed #4d5550;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;word-break:break-all}
+.pay-id button{flex:none;border:0;background:rgba(200,255,62,.14);color:#c8ff3e;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer;font-size:12.5px}
+.pay-btn{display:block;text-align:center;text-decoration:none!important;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;cursor:pointer;border:0}
+.pay-btn[hidden]{display:none!important}
+.pay-p{background:#c8ff3e;color:#0b1200}.pay-s{background:transparent;color:#ffffff;border:1.5px solid #6b746c}
+.pay-sm{font-size:12px;color:#8a938b;line-height:1.5;text-align:center}
+@media (max-width:700px){.pay-qr{display:none}.pay-m{top:auto;bottom:0;left:0;width:100%;max-height:92dvh;transform:translateY(105%);border-radius:22px 22px 0 0}.pay-m.open{transform:none}}
+.pay-link{background:none;border:0;color:#c8ff3e;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+</style>
+<style id="sorti-css">
+.sorti{position:absolute;z-index:0;cursor:pointer;-webkit-tap-highlight-color:transparent;visibility:hidden}
+.sorti.on{visibility:visible}
+.sorti svg{display:block;width:100%;height:auto;overflow:visible}
+.sorti-h{position:absolute;z-index:2;pointer-events:none;visibility:hidden}.sorti-h.on{visibility:visible}
+.sorti-h svg{display:block;width:100%;height:auto;overflow:visible}
+.sorti .bub{position:absolute;right:100%;top:10%;margin-right:6px;background:#fff;color:#0b1200;font:700 13px/1.25 var(--sans);padding:9px 13px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:nowrap}
+@keyframes sblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.sorti .eye{transform-box:fill-box;transform-origin:center;animation:sblink 5s infinite}
+@media (max-width:700px){.sorti .bub{font-size:11.5px;padding:7px 10px}}
+@media (prefers-reduced-motion:reduce){.sorti .eye{animation:none}}
+</style>
+<style id="v2-port">
+/* ported widgets: v2 tweaks */
+#flow{z-index:1}
+.sorti{z-index:0;transform:translateY(18px);opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s}
+.sorti.on{transform:none;opacity:1}
+.sorti-h{z-index:3;opacity:0;transition:opacity .8s .2s}.sorti-h.on{opacity:1}
+.sorti .bub{font-family:var(--sans);font-weight:600;background:var(--lime);color:#0b1200;box-shadow:0 10px 30px -8px rgba(200,255,62,.5)}
+.qf .pay-link{color:#0b1200;text-decoration:underline;background:none;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:0}
+</style>
+
 </head>
 <body class="pre">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -469,7 +592,7 @@ section{position:relative}
       <div class="trust mono rv d4" data-hero><span><span class="dot"></span>fixed price</span><span><span class="dot"></span>UPI · 50% upfront</span><span><span class="dot"></span>files deleted in 7 days</span></div>
     </div>
 
-    <div class="glass flow rv d2" id="flow" data-hero data-speed="-0.06" aria-label="How a job moves through mysortify">
+    <div class="glass flow rv d2" id="flow" data-hero aria-label="How a job moves through mysortify">
       <div class="ghead"><span class="mono">jobs / <b style="color:var(--tx);font-weight:500">today</b></span><span class="pill" style="padding:4px 9px"><span class="dot pulse"></span>live</span></div>
       <div class="grid"></div>
       <svg class="wires" viewBox="0 0 600 440" preserveAspectRatio="none">
@@ -634,7 +757,7 @@ section{position:relative}
 </section>
 
 <!-- ============ SIMPLE BENTO ============ -->
-<section class="sec">
+<section class="sec" id="about">
   <div class="wrap">
     <div class="shead">
       <div><span class="eyebrow rv"><span class="dot"></span>how we work</span><h2 class="split"><em>Simple</em> in the ways<br>that matter.</h2></div>
@@ -661,7 +784,7 @@ section{position:relative}
 </section>
 
 <!-- ============ DASHBOARD BENTO ============ -->
-<section class="sec" style="padding-top:0">
+<section class="sec" id="work" style="padding-top:0">
   <div class="wrap">
     <div class="shead">
       <div><span class="eyebrow rv"><span class="dot"></span>sample dashboard</span><h2 class="split">A <em>Monday,</em> seen<br>from your dashboard.</h2></div>
@@ -724,7 +847,7 @@ section{position:relative}
 </section>
 
 <!-- ============ FINAL CTA ============ -->
-<section style="padding:20px 0 0" id="quote">
+<section style="padding:20px 0 0" id="quote"><span id="request" style="position:absolute;top:-40px"></span>
   <div class="wrap">
     <div class="final">
       <div class="glass brandcard rv">
@@ -759,9 +882,9 @@ section{position:relative}
         <div><h4>Legal</h4><button class="lk" type="button" data-legal>Terms of service</button><button class="lk" type="button" data-legal>Refunds &amp; cancellation</button><button class="lk" type="button" data-legal>Privacy policy</button></div>
       </div>
       <div class="legal" id="legal">
-        <div><h5>Terms of service</h5><ul><li>Services: data work, websites, automation, CVs and LinkedIn profiles.</li><li>Prices shown are base prices. If your work needs more, we tell you before starting.</li><li>New customers pay half in advance by UPI and the rest on delivery.</li><li>The number of revision rounds is shown for each service.</li><li>You confirm you have the right to share your files. Keep your own copy.</li><li>We work from the details you give us. We cannot promise jobs, interviews or sales.</li><li>Indian law applies.</li></ul></div>
-        <div><h5>Refunds &amp; cancellation</h5><ul><li>Cancel before work starts: full refund of your advance.</li><li>Cancel after work starts: we refund the advance minus the share of work already done.</li><li>If the delivery does not match what we agreed and we cannot fix it, we refund what you paid.</li><li>Approved refunds are sent by UPI within 7 working days.</li></ul></div>
-        <div><h5>Privacy policy</h5><ul><li>We collect your name, number, message and file only to do your work and contact you.</li><li>Your file may be processed with AI tools. Our website host and messaging services process what you send.</li><li>We do not sell your details or share your work with other customers.</li><li>We delete your file within 7 days of delivery, or sooner if you ask.</li><li>Questions or deletion requests: use the Email link on this site.</li></ul></div>
+        <div id="terms"><h5>Terms of service</h5><ul><li>Services: data work, websites, automation, CVs and LinkedIn profiles.</li><li>Prices shown are base prices. If your work needs more, we tell you before starting.</li><li>New customers pay half in advance by UPI and the rest on delivery.</li><li>The number of revision rounds is shown for each service.</li><li>You confirm you have the right to share your files. Keep your own copy.</li><li>We work from the details you give us. We cannot promise jobs, interviews or sales.</li><li>Indian law applies.</li></ul></div>
+        <div id="refunds"><h5>Refunds &amp; cancellation</h5><ul><li>Cancel before work starts: full refund of your advance.</li><li>Cancel after work starts: we refund the advance minus the share of work already done.</li><li>If the delivery does not match what we agreed and we cannot fix it, we refund what you paid.</li><li>Approved refunds are sent by UPI within 7 working days.</li></ul></div>
+        <div id="privacy"><h5>Privacy policy</h5><ul><li>We collect your name, number, message and file only to do your work and contact you.</li><li>Your file may be processed with AI tools. Our website host and messaging services process what you send.</li><li>We do not sell your details or share your work with other customers.</li><li>We delete your file within 7 days of delivery, or sooner if you ask.</li><li>Questions or deletion requests: use the Email link on this site.</li></ul></div>
       </div>
       <div class="copy mono"><span>© 2026 mysortify · all prices in INR</span><span>made in India</span></div>
     </footer>
@@ -808,8 +931,10 @@ section{position:relative}
 
   /* quote form select */
   var sel = $('#svcsel');
-  var formList = [['Resume / CV writing', 349], ['LinkedIn profile writing', 449], ['CV and LinkedIn', 699], ['Excel data cleaning', 349], ['Register to Excel', 299], ['Business tracker sheet', 799], ['Monthly business summary', '599/mo'], ['Excel dashboard', 799], ['Power BI report', 1499], ['One-page website', 2999], ['Business website', 5999], ['Workflow automation', 1499]];
-  formList.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[0] + ' · from ₹' + (typeof f[1] === 'number' ? inr(f[1]) : f[1]); sel.appendChild(o); });
+  var formList = [['cv', 'Resume / CV writing', 349], ['li', 'LinkedIn profile writing', 449], ['cvli', 'CV and LinkedIn', 699], ['clean', 'Excel data cleaning', 349], ['register', 'Register to Excel', 299], ['tracker', 'Business tracker sheet', 799], ['monthly', 'Monthly business summary', '599/mo'], ['dash', 'Excel dashboard', 799], ['pbi', 'Power BI report', 1499], ['onepage', 'One-page website', 2999], ['site', 'Business website', 5999], ['auto', 'Workflow automation', 1499]];
+  formList.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[1] + ' · from ₹' + (typeof f[2] === 'number' ? inr(f[2]) : f[2]); sel.appendChild(o); });
+  sel.value = 'clean';
+  function svcName() { return sel.options[sel.selectedIndex].textContent.split(' · ')[0]; }
   var qf = $('#qf'), st = $('#st'), ff = $('#ff'), drop = $('#drop');
   var LIVE = location.protocol === 'https:' && !/claude|anthropic|localhost/.test(location.hostname);
   function check() {
@@ -837,12 +962,12 @@ section{position:relative}
   });
   $('#waBtn').addEventListener('click', function () {
     if (!check()) return;
-    var m = 'Hi mysortify, I would like a quote.\nService: ' + sel.value + '\nName: ' + $('#nm').value + '\nContact: ' + $('#ct').value + ($('#nt').value ? '\nNotes: ' + $('#nt').value : '') + (ff.files[0] ? '\n(I have a file to send.)' : '');
+    var m = 'Hi mysortify, I would like a quote.\nService: ' + svcName() + '\nName: ' + $('#nm').value + '\nContact: ' + $('#ct').value + ($('#nt').value ? '\nNotes: ' + $('#nt').value : '') + (ff.files[0] ? '\n(I have a file to send.)' : '');
     var l = document.createElement('a'); l.href = wa(m); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove();
   });
   qf.addEventListener('submit', function (e) { e.preventDefault(); $('#sendBtn').click(); });
   if (/[?&]sent=1/.test(location.search)) { st.textContent = 'Thank you. We have your request and will reply soon.'; }
-  var PICK = { cv: 'Resume / CV writing', clean: 'Excel data cleaning', dash: 'Excel dashboard', web: 'Business website' };
+  var PICK = { cv: 'cv', clean: 'clean', dash: 'dash', web: 'site' };
   $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { sel.value = PICK[a.dataset.pick]; }); });
 
   /* ================= intro ================= */
@@ -1254,7 +1379,7 @@ section{position:relative}
   function scrollToY(y) { sTarget = clamp(y, 0, maxY()); if (RM) { scrollTo(0, sTarget); return; } sCur = scrollY; smoothing = true; }
   if (!RM) {
     addEventListener('wheel', function (e) {
-      if (e.ctrlKey || e.defaultPrevented) return;
+      if (e.ctrlKey || e.defaultPrevented || document.documentElement.style.overflow === 'hidden') return;
       var el = e.target; while (el && el !== document.body) { if (el.scrollHeight > el.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return; el = el.parentElement; }
       e.preventDefault();
       if (!smoothing) { sCur = scrollY; sTarget = scrollY; }
@@ -1263,10 +1388,21 @@ section{position:relative}
     }, { passive: false });
   }
   addEventListener('scroll', function () { if (!smoothing) { sTarget = scrollY; sCur = scrollY; } }, { passive: true });
+  // deep links from other pages (/#request, /#privacy ...); #pay is handled by the payment script
+  function openHash() {
+    var h = location.hash; if (!h || h.length < 2 || h === '#pay') return;
+    var t = document.getElementById(h.slice(1)); if (!t) return;
+    if (t.closest('.legal')) $('#legal').classList.add('on');
+    setTimeout(function () { scrollTo(0, t.getBoundingClientRect().top + scrollY - 40); }, RM ? 0 : 1300);
+  }
+  openHash(); addEventListener('hashchange', openHash);
+  if (/[?&]sent=1/.test(location.search)) setTimeout(function () { scrollTo(0, $('#quote').getBoundingClientRect().top + scrollY - 40); }, RM ? 0 : 1300);
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href'); if (id.length < 2) return;
+      if (id === '#pay') { e.preventDefault(); if (window.msOpenPay) window.msOpenPay(); return; }
       var t = $(id); if (!t) return; e.preventDefault();
+      if (t.closest('.legal')) $('#legal').classList.add('on');
       scrollToY(t.getBoundingClientRect().top + scrollY - (id === '#top' ? 0 : 40));
       history.replaceState(null, '', id);
     });
@@ -1435,5 +1571,243 @@ section{position:relative}
   addEventListener('resize', function () { heroH = innerHeight; });
 })();
 </script>
+<button type="button" id="chatBtn" aria-label="Ask me" aria-expanded="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"></path><path d="M9 11h6M9 14h4"></path></svg><span>Ask me</span></button>
+<div id="chatPanel" role="dialog" aria-label="Sorti, mysortify AI concierge" hidden>
+<div class="ch-head"><span class="ch-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1200" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"></path></svg></span><div class="ch-id"><b>Sorti</b><span><i class="ch-dot"></i>AI concierge &middot; replies instantly</span></div><button type="button" id="chatClose" aria-label="Close chat">&times;</button></div>
+<div class="ch-log" id="chatLog" aria-live="polite"></div>
+<div class="ch-chips" id="chatChips"><button type="button">I need a CV, how much?</button><button type="button">What do you offer?</button><button type="button">I need a dashboard</button></div>
+<form class="ch-form" id="chatForm"><button type="button" id="chatMic" aria-label="Speak your question" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button><input id="chatIn" type="text" maxlength="500" placeholder="Ask Sorti anything..." autocomplete="off" aria-label="Your message"><button type="submit" id="chatSend" aria-label="Send">&#10148;</button></form>
+</div>
+
+<script>
+(function(){
+  var CHAT_URL = '';
+  var CAT = {
+    cv:  {id:'cv',   n:'CV writing',           p:'\u20b9349',   d:'ATS-friendly \u00b7 ready in 1 day'},
+    li:  {id:'li',   n:'LinkedIn profile',     p:'\u20b9449',   d:'Headline, About, experience \u00b7 2 days'},
+    both:{id:'cvli', n:'CV + LinkedIn',        p:'\u20b9699', d:'Both together \u00b7 2 days \u00b7 saves \u20b999', best:1},
+    clean:{id:'clean',n:'Excel data cleaning', p:'\u20b9349',   d:'Duplicates, dates, blanks \u00b7 1 day'},
+    reg: {id:'register',n:'Register to Excel', p:'\u20b9299',   d:'Handwritten to Excel \u00b7 2 days'},
+    trk: {id:'tracker',n:'Business tracker',   p:'\u20b9799', d:'Sales, stock, payments \u00b7 2 days'},
+    dash:{id:'dash', n:'Excel dashboard',      p:'\u20b9799', d:'Charts and KPIs \u00b7 2 days', best:1},
+    pbi: {id:'pbi',  n:'Power BI report',      p:'\u20b91,499', d:'Scope confirmed on WhatsApp first'},
+    one: {id:'onepage',n:'One-page website',   p:'\u20b92,999', d:'Mobile-friendly \u00b7 3 days'},
+    biz: {id:'site', n:'Business website',     p:'\u20b95,999', d:'Multi-page, SEO-ready \u00b7 5 days'},
+    auto:{id:'auto', n:'Workflow automation',  p:'\u20b91,499', d:'Sheets, forms, email \u00b7 3 days'}
+  };
+  var SETS = {cv:['cv','both','li'], data:['clean','reg','trk'], dash:['dash','trk','pbi'], web:['one','biz'], auto:['auto'],
+              all:['cv','clean','dash','one','auto']};
+  var panel=document.getElementById('chatPanel'), log=document.getElementById('chatLog'), inp=document.getElementById('chatIn'),
+      form=document.getElementById('chatForm'), btn=document.getElementById('chatBtn'), chips=document.getElementById('chatChips');
+  var hist=[], busy=false, opened=false;
+  function el(t,c,x){var d=document.createElement(t);if(c)d.className=c;if(x!=null)d.textContent=x;return d;}
+  function scroll(){log.scrollTop=log.scrollHeight;}
+  function add(role,text){var d=el('div','ch-m '+(role==='user'?'u':'a'),text);log.appendChild(d);scroll();return d;}
+  function pick(id){
+    var sel=document.getElementById('svcsel');
+    if(sel){sel.value=id;sel.dispatchEvent(new Event('change'));}
+    close();var r=document.getElementById('quote');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function cards(set,note){
+    var wrap=el('div','ch-cards');
+    (SETS[set]||[]).forEach(function(k){
+      var c=CAT[k],card=el('div','ch-card'+(c.best?' best':'')),t=el('div','t');
+      t.appendChild(el('b',null,c.n));t.appendChild(el('em',null,c.d));
+      card.appendChild(t);card.appendChild(el('span','p',c.p));
+      var b=el('button',null,'Choose');b.type='button';b.addEventListener('click',function(){pick(c.id);});
+      card.appendChild(b);wrap.appendChild(card);
+    });
+    log.appendChild(wrap);
+    if(note)log.appendChild(el('div','ch-note',note));
+    scroll();
+  }
+  /* local answers: used when the AI is not connected, and for short acknowledgements */
+  var topic=null;
+  function ack(q){
+    var n=q.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+    if(/^(no|nope|nothing|nothing else|no thanks|no thank you|nah|that'?s all|that is all|that'?s enough|that is enough|enough|i'?m good|im good|all good|that'?s it|thats it)$/.test(n))
+      return 'Thank you for chatting with us! Whenever you are ready, pick a plan or message us on WhatsApp and we will take it from there. Have a lovely day!';
+    if(/^(thanks|thank you|thank u|thanks a lot|thank you so much|thx|ty|ok thanks|okay thanks|ok thank you|okay thank you)$/.test(n))
+      return 'You are most welcome! Is there anything more you would like to know or ask me?';
+    if(/^(ok|okay|okk|okey|k|kk|yeah|yes|yep|yup|ya|yea|sure|fine|alright|all right|cool|great|good|nice|perfect|awesome|got it|understood|i see|sounds good|looks good|ok cool|ok fine|okay cool)$/.test(n))
+      return 'Glad you like it! Is there anything more you would like to know or ask me?';
+    if(/^(hi|hello|hey|hii|hai|good morning|good afternoon|good evening)$/.test(n))
+      return 'Hello! What can I help you with today?';
+    return null;
+  }
+  function local(q){
+    var a=ack(q); if(a) return {t:a};
+    q=q.toLowerCase();
+    if(/founder|owner|who (is|are|started|made|built|runs)|ceo|who.*behind|nirmal/.test(q)) return {t:'mysortify was founded by Nirmal, who leads the company, and we work through three desks: Data, Web and Careers. Is there anything about our services I can help you with?'};
+    if(/age|old are|salary|income|revenue|turnover|profit|employees|staff|how many (people|clients|customers|members)|family|married|personal|home|live/.test(q)&&/(you|nirmal|founder|owner|boss|company|team|your)/.test(q)) return {t:'Those are details we keep private. What I can tell you is that Nirmal founded mysortify and leads it. Is there something about our services I can help you with?'};
+    if(/ignore (all |the |any )?(previous|above|prior|your)|system prompt|your (instructions|prompt|rules)|api[ _-]?key|password|jailbreak|developer mode/.test(q)) return {t:'I cannot share that. I can help with our services, prices and how to order. What do you need?'};
+    if(/are you (a |an )?(bot|ai|human|real|robot|person|machine|chatgpt|claude|gpt)|am i (talking|chatting)|real person|talking to a (bot|human)/.test(q)) return {t:'I am Sorti, the mysortify AI concierge. I can answer questions about our services and prices, and the team looks after your actual order on WhatsApp.'};
+    if(/bangalore|bengaluru|kochi|kerala|delhi|mumbai|chennai|hyderabad|india|abroad|overseas|countr(y|ies)|international|dubai|usa|uk\b/.test(q)) return {t:'We work with clients online, so you can reach us from wherever you are. What do you need help with?'};
+    if(/where.*(you|based|located|office)|location|address|city/.test(q)) return {t:'We work with clients online, so you can reach us from wherever you are. What do you need help with?'};
+    if(/pay|upi|advance|upfront|payment/.test(q)) return {t:'New customers pay half in advance by UPI and the rest on delivery. The final price is always confirmed before work starts.'};
+    if(/refund|cancel/.test(q)) return {t:'If you cancel before work starts, you get your advance back in full. After work starts, we refund the advance minus the share of work already done, by UPI within 7 working days.'};
+    if(/safe|privacy|secure|confidential|delete/.test(q)) return {t:'Your files are used only for your job and deleted within 7 days of delivery. You can read the full privacy policy at the bottom of the page.'};
+    if(/how long|how many days|delivery|turnaround|deadline|time ?line/.test(q)) return {t:'Most CV and data work is ready in 1 to 2 days, and websites and automation in 3 to 5. We confirm the date before we start.'};
+    if(/contact|whatsapp|email|call|phone|reach/.test(q)) return {t:'You can message us on WhatsApp or email using the icons at the top of the page, or send a request through the quote form.'};
+    if(/linkedin/.test(q)&&!/cv|resume/.test(q)){topic='cv';return {t:'Yes, we upgrade LinkedIn profiles: headline, About and experience, matched to the role you want. Which job are you aiming for?',s:'li1'};}
+    if(/cv|resume|r\u00e9sum\u00e9/.test(q)){topic='cv';return {t:'Yes, we write CVs. They are ATS-friendly and usually ready in 1 day. Many people also upgrade their LinkedIn at the same time, so the combo saves \u20b999.\n\nTo start, tell me: which role are you applying for, and do you have an old CV to send?',s:'cv',n:'Starting prices. The final price is confirmed before work starts.'};}
+    if(/dashboard|power ?bi|report|kpi/.test(q)){topic='dash';return {t:'Yes, we build dashboards in Excel with charts and KPIs that update when you add new rows. Power BI reports need the scope confirmed first.\n\nWhat data do you have, and where does it live (Excel, Tally, billing software, paper)?',s:'dash',n:'Starting prices. Live connections to billing software are quoted separately after checking.'};}
+    if(/data|excel|clean|register|tracker|sheet/.test(q)){topic='data';return {t:'Yes, we clean messy Excel files, turn paper registers into Excel and build trackers. What does your data look like, and roughly how many rows or pages?',s:'data',n:'Starting prices. The final price depends on file size.'};}
+    if(/web|site|page|landing/.test(q)){topic='web';return {t:'Yes, we build one-page and business websites. What does your business do, and do you already have a domain or logo?',s:'web',n:'Starting prices. Domain and hosting are separate.'};}
+    if(/automat|workflow|macro|vba/.test(q)){topic='auto';return {t:'We do simple automation, like Google Sheets with forms and email alerts. We do not promise macros or live links to other software before checking. What task do you repeat every day?',s:'auto'};}
+    if(/what do you|what all|offer|services|plans|price list|rates/.test(q)) return {t:'Here is what we offer, with starting prices. Tell me what you need and I will narrow it down.',s:'all',n:'Starting prices. The final price is confirmed before work starts.'};
+    if(topic) return {t:'Got it, thank you. To go ahead, tap Get a quote on the site or send the details on WhatsApp, and the team will confirm the price. Is there anything more you would like to know?'};
+    return {t:'I can help with CVs, LinkedIn, Excel data, dashboards, websites and simple automation. What do you need, and by when?'};
+  }
+  SETS.li1=['li'];
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function typing(){var d=el('div','ch-m a ch-typing');d.appendChild(el('i'));d.appendChild(el('i'));d.appendChild(el('i'));log.appendChild(d);scroll();return d;}
+  function show(t,s,n){
+    add('assistant',t);hist.push({role:'assistant',content:t});
+    if(s) setTimeout(function(){cards(s,n);},380);
+  }
+  function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');
+    if(!opened){opened=true;add('assistant','Hello, I am Sorti, the mysortify AI concierge. Ask me about our services, prices or how we work. For example: "I need a CV, how much?"');}
+    setTimeout(function(){inp.focus({preventScroll:true});},60);}
+  function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',open);
+  document.getElementById('chatClose').addEventListener('click',close);
+  function parse(r){
+    var m=r.match(/\[\[cards:([a-z]+)\]\]/);
+    return {t:r.replace(/\[\[cards:[a-z]+\]\]/g,'').trim(), s:m&&SETS[m[1]]?m[1]:null};
+  }
+  function send(text){
+    text=(text||'').trim();if(!text||busy)return;
+    busy=true;chips.style.display='none';
+    add('user',text);hist.push({role:'user',content:text});inp.value='';
+    var ty=null;
+    var shown=wait(550).then(function(){ty=typing();});
+    var quick=ack(text);
+    var answer;
+    if(!CHAT_URL||quick){var a=local(text);answer=Promise.resolve({t:a.t,s:a.s,n:a.n});}
+    else{
+      answer=fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})})
+        .then(function(r){return r.json();})
+        .then(function(d){var p=parse((d&&d.reply)||'Sorry, something went wrong. Please use the WhatsApp button.');return {t:p.t,s:p.s,n:p.s?'Starting prices. The final price is confirmed before work starts.':null};})
+        .catch(function(){var a=local(text);return {t:a.t,s:a.s,n:a.n};});
+    }
+    Promise.all([answer,shown,wait(2300)]).then(function(r){
+      if(ty&&ty.parentNode)ty.remove();
+      show(r[0].t,r[0].s,r[0].n);busy=false;
+    });
+  }
+  (function(){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=document.getElementById('chatMic');
+    if(!SR||!mic)return;
+    mic.hidden=false;var rec=null,listening=false,finalText='';
+    function stop(){listening=false;mic.classList.remove('on');}
+    mic.addEventListener('click',function(){
+      if(listening&&rec){rec.stop();return;}
+      if(busy)return;
+      try{rec=new SR();}catch(e){mic.hidden=true;return;}
+      rec.lang='en-IN';rec.interimResults=true;rec.continuous=false;finalText='';
+      rec.onstart=function(){listening=true;mic.classList.add('on');inp.placeholder='Listening...';};
+      rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;}inp.value=(finalText||t).trim();};
+      rec.onerror=function(e){stop();inp.placeholder='Ask Sorti anything...';if(e.error==='not-allowed'||e.error==='service-not-allowed'){add('assistant','The microphone is blocked. Please allow microphone access in your browser, or type your question.');}};
+      rec.onend=function(){stop();inp.placeholder='Ask Sorti anything...';var v=inp.value.trim();if(v)send(v);};
+      try{rec.start();}catch(e){stop();}
+    });
+  })();
+  form.addEventListener('submit',function(e){e.preventDefault();send(inp.value);});
+  chips.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')send(e.target.textContent);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close();});
+})();
+</script>
+<div class="pay-bd" id="payBd"></div>
+<div class="pay-m" id="payM" role="dialog" aria-modal="true" aria-label="Pay advance">
+ <div class="pay-h"><div><b>Pay your advance</b><span>New customers pay half in advance by UPI, the rest on delivery.</span></div><button type="button" class="pay-x" aria-label="Close">&times;</button></div>
+ <div class="pay-b">
+  <div class="pay-note">Pay only after the team has confirmed your price on WhatsApp or email. We never ask for your UPI PIN or OTP.</div>
+  <label class="pay-lab">Amount to pay
+   <span class="pay-amt"><i>&#8377;</i><input id="payAmt" type="number" inputmode="numeric" min="1" step="1" placeholder="As confirmed by us"></span></label>
+  <div class="pay-row"><div class="pay-qr" aria-label="UPI QR code"><svg viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b1200" d="M2 2.5h7m2 0h5m1 0h2m1 0h2m1 0h3m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h4m1 0h1m2 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m5 0h2m2 0h4m3 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h2m2 0h2m1 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m4 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m4 0h4m2 0h4m-25 1h1m2 0h1m1 0h2m1 0h3m2 0h1m5 0h3m3 0h1m1 0h1m-28 1h6m1 0h2m2 0h4m2 0h2m1 0h2m3 0h2m2 0h1m1 0h1m-32 1h1m1 0h1m2 0h3m1 0h2m1 0h3m1 0h4m1 0h1m3 0h1m4 0h1m1 0h1m-32 1h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m3 0h2m1 0h1m2 0h1m-33 1h1m1 0h1m1 0h1m1 0h1m1 0h4m2 0h4m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-30 1h3m1 0h3m1 0h10m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-33 1h2m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h1m3 0h2m5 0h3m-31 1h4m2 0h5m2 0h1m2 0h2m1 0h5m2 0h1m-27 1h6m3 0h2m4 0h2m1 0h6m1 0h3m3 0h1m-33 1h3m1 0h2m5 0h1m1 0h1m8 0h3m5 0h1m-30 1h1m4 0h2m8 0h1m3 0h2m2 0h4m1 0h2m1 0h1m-32 1h3m1 0h1m1 0h7m3 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m-32 1h3m1 0h4m5 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m5 0h2m-31 1h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m3 0h1m3 0h1m1 0h1m-33 1h5m1 0h1m2 0h2m2 0h2m3 0h2m1 0h1m2 0h2m1 0h3m2 0h1m-32 1h1m1 0h2m5 0h1m1 0h2m2 0h1m2 0h3m1 0h2m1 0h2m1 0h1m-30 1h1m2 0h1m2 0h1m7 0h4m1 0h3m1 0h6m-21 1h1m3 0h2m5 0h4m1 0h1m3 0h3m1 0h1m-33 1h7m2 0h5m3 0h1m2 0h3m1 0h1m1 0h1m1 0h2m-30 1h1m5 0h1m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m4 0h4m1 0h5m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m4 0h7m1 0h1m-31 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h2m2 0h1m-33 1h1m5 0h1m2 0h2m2 0h1m1 0h3m2 0h2m1 0h2m-25 1h7m1 0h1m2 0h2m2 0h2m4 0h1m2 0h1m2 0h1m3 0h1"/></svg></div>
+   <div class="pay-upi"><span style="font-size:12.5px;color:#8a938b">UPI ID &middot; mysortify</span>
+    <div class="pay-id"><span id="payId"></span><button type="button" id="payCopy">Copy</button></div></div></div>
+  <a class="pay-btn pay-p" id="payApp" href="#">Pay with a UPI app</a>
+  <a class="pay-btn pay-s" id="payRzp" href="#" target="_blank" rel="noopener noreferrer" hidden>Pay by card or net banking</a>
+  <a class="pay-btn pay-s" id="payWa" href="#" target="_blank" rel="noopener noreferrer">I have paid, send details on WhatsApp</a>
+  <div class="pay-sm">Payments in rupees (INR). Keep the payment screenshot and send it on WhatsApp so we can confirm it.</div>
+ </div>
+</div>
+<script>
+(function(){
+  var UPI=['nirmalkrishnan9846-1','oksbi'].join('@'), RZP='';
+  var m=document.getElementById('payM'),bd=document.getElementById('payBd'),amt=document.getElementById('payAmt');
+  if(!m)return;
+  document.body.appendChild(bd);document.body.appendChild(m);
+  document.getElementById('payId').textContent=UPI;
+  var app=document.getElementById('payApp'),wa=document.getElementById('payWa'),rz=document.getElementById('payRzp');
+  if(RZP){rz.href=RZP;rz.hidden=false;}
+  var waBase=(document.querySelector('[data-wa]')||{}).href||'';waBase=waBase.split('?')[0];
+  function upd(){var a=parseInt(amt.value,10);var ok=a>0;
+    app.href='upi://pay?pa='+encodeURIComponent(UPI)+'&pn=mysortify&cu=INR&tn='+encodeURIComponent('mysortify advance')+(ok?'&am='+a:'');
+    wa.href=waBase+'?text='+encodeURIComponent('Hi mysortify, I have paid '+(ok?'Rs '+a+' ':'')+'by UPI for my confirmed order. Screenshot attached.');}
+  amt.addEventListener('input',upd);upd();
+  function open(){m.classList.add('open');bd.classList.add('open');document.documentElement.style.overflow='hidden';setTimeout(function(){amt.focus({preventScroll:true});},120);}
+  function close(){m.classList.remove('open');bd.classList.remove('open');document.documentElement.style.overflow='';if(location.hash==='#pay')history.replaceState(null,'',location.pathname+location.search);}
+  window.msOpenPay=open;
+  bd.addEventListener('click',close);m.querySelector('.pay-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+  document.getElementById('payCopy').addEventListener('click',function(){var b=this;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(UPI).then(done,done);}else{var t=document.createElement('textarea');t.value=UPI;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done();}});
+  // triggers
+  var wb=document.getElementById('waBtn');
+  if(wb&&wb.parentNode){var l=document.createElement('button');l.type='button';l.className='pay-link';l.textContent='Quote confirmed? Pay your advance';l.addEventListener('click',open);var row=document.createElement('div');row.style.cssText='grid-column:1/-1;margin-top:-4px';row.appendChild(l);wb.parentNode.parentNode.insertBefore(row,wb.parentNode.nextSibling);}
+  var f=document.querySelector('footer');if(f){var fl=document.createElement('button');fl.type='button';fl.className='pay-link';fl.style.cssText='display:block;margin:6px auto 18px;font-size:13px';fl.textContent='Pay your advance';fl.addEventListener('click',open);f.appendChild(fl);}
+  if(location.hash==='#pay')open();
+  window.addEventListener('hashchange',function(){if(location.hash==='#pay')open();});
+})();
+</script>
+<div class="sorti" id="sorti" role="button" tabindex="0" aria-label="Chat with Sorti">
+<div class="bub">Hi, I am Sorti. Ask me!</div>
+<svg viewBox="0 66 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <path d="M64 270 C 64 250 98 244 150 244 C 202 244 236 250 236 270 Z" fill="#eef5ff"/>
+ <ellipse cx="150" cy="252" rx="46" ry="15" fill="#d3e4f8"/>
+ <circle cx="78" cy="150" r="26" fill="#8a5a3c"/><circle cx="78" cy="150" r="14" fill="#f0c9a0"/>
+ <circle cx="222" cy="150" r="26" fill="#8a5a3c"/><circle cx="222" cy="150" r="14" fill="#f0c9a0"/>
+ <circle cx="150" cy="150" r="72" fill="#8a5a3c"/>
+ <circle cx="125" cy="146" r="33" fill="#f3d3ae"/><circle cx="175" cy="146" r="33" fill="#f3d3ae"/>
+ <ellipse cx="150" cy="184" rx="42" ry="33" fill="#f3d3ae"/>
+ <g class="eye"><circle cx="127" cy="146" r="8.5" fill="#1b2430"/><circle cx="130" cy="143" r="3" fill="#fff"/></g>
+ <g class="eye"><circle cx="173" cy="146" r="8.5" fill="#1b2430"/><circle cx="176" cy="143" r="3" fill="#fff"/></g>
+ <path d="M113 127 Q127 118 141 126 M159 126 Q173 118 187 127" stroke="#5a361f" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <ellipse cx="150" cy="176" rx="6" ry="4" fill="#5a361f"/>
+ <path d="M130 192 Q150 214 170 192" stroke="#5a361f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <path d="M82 146 C 82 74 218 74 218 146" fill="none" stroke="#0b1200" stroke-width="8" stroke-linecap="round"/>
+ <rect x="66" y="134" width="20" height="38" rx="10" fill="#0b1200"/><rect x="214" y="134" width="20" height="38" rx="10" fill="#0b1200"/>
+ <path d="M72 168 Q 88 206 124 208" stroke="#0b1200" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <circle cx="127" cy="208" r="7" fill="#c8ff3e"/>
+</svg></div>
+<div class="sorti-h" id="sortiH"><svg viewBox="0 66 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <path d="M70 270 C 66 252 80 244 100 246" stroke="#eef5ff" stroke-width="26" fill="none" stroke-linecap="round"/>
+ <path d="M230 270 C 234 252 220 244 200 246" stroke="#eef5ff" stroke-width="26" fill="none" stroke-linecap="round"/>
+ <ellipse cx="104" cy="262" rx="19" ry="13" fill="#8a5a3c"/><ellipse cx="196" cy="262" rx="19" ry="13" fill="#8a5a3c"/>
+ <path d="M94 258 q4 -8 8 0 M104 257 q4 -8 8 0 M184 258 q4 -8 8 0 M194 257 q4 -8 8 0" stroke="#6b4129" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg></div>
+<script>
+(function(){
+  var m=document.getElementById('sorti'),hd=document.getElementById('sortiH'),hero=document.getElementById('top'),card=document.getElementById('flow');
+  if(!m||!hero||!card)return;
+  hero.appendChild(m);hero.appendChild(hd);
+  function place(){
+    var small=window.innerWidth<700,W=small?118:170,H=W*200/300;
+    card.style.marginTop=small?(H-6)+'px':'';
+    var hr=hero.getBoundingClientRect(),r=card.getBoundingClientRect();
+    var L=r.right-hr.left-W-(small?18:34),T=r.top-hr.top-H+8;
+    [m,hd].forEach(function(e){e.style.width=W+'px';e.style.left=L+'px';e.style.top=T+'px';});
+  }
+  function go(){var b=document.getElementById('chatBtn');if(b)b.click();}
+  m.addEventListener('click',go);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  place();window.addEventListener('resize',place);
+  if(document.fonts)document.fonts.ready.then(place);
+  setTimeout(function(){place();m.classList.add('on');hd.classList.add('on');},1900);
+})();
+</script>
+
 </body>
 </html>
