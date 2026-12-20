@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#060913">
 <script>try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.documentElement.dataset.mode=t}catch(e){}</script>
 <style>
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
 :root{--bg:#060913;--side:#080c18;--card:#0e1426;--card2:#131b33;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.14);
   --tx:#eef1f7;--mut:#8f98ad;--mut2:#5f6880;--red:#e5484d;--red-tx:#ff7b80;--acc:229,72,77;--blue:#5b8cff;--ok:#2fbf71;--warn:#f0a83c;
   --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
@@ -627,7 +627,7 @@ function route(){
       saveSettings({upi_id:upi,payee:$('#sPayee').value.trim()||'mysortify',upi_on:$('#sUpiOn').checked,rzp_key:key,rzp_on:$('#sRzpOn').checked,rzp_mode:mode,note:$('#sNote').value.trim()});
     });
     const qr=$('#pvQr');if(qr){const mk=()=>{try{const g=qrcode(0,'M');g.addData('upi://pay?pa='+encodeURIComponent(PS.upi_id)+'&pn='+encodeURIComponent(PS.payee)+'&am=500.00&cu=INR');g.make();qr.innerHTML=g.createSvgTag({cellSize:3,margin:0,scalable:true});}catch(e){}};
-      if(window.qrcode)mk();else if(!document.getElementById('qrlib')){const sc=document.createElement('script');sc.id='qrlib';sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=mk;document.head.appendChild(sc);}}
+      if(window.qrcode)mk();else if(!document.getElementById('qrlib')){const sc=document.createElement('script');sc.id='qrlib';sc.src='/vendor/qrcode.min.js';sc.onload=mk;document.head.appendChild(sc);}}
   }
 }
 function exportCsv(){

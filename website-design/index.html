@@ -10,6 +10,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#050607">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.addEventListener("error",function(){document.documentElement.classList.add("noanim")});setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.documentElement.classList.add("noanim")},4000);
 (function(){var n=navigator,d=document.documentElement;if((n.maxTouchPoints||0)>0||"ontouchstart" in window||(window.matchMedia&&matchMedia("(any-pointer:coarse)").matches)||(n.hardwareConcurrency||8)<=2||(n.deviceMemory&&n.deviceMemory<=4))d.classList.add("lite")})();
 try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.documentElement.dataset.mode=t}catch(e){}</script>
@@ -29,9 +32,9 @@ try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.d
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"mysortify","item":"https://mysortify.com/"},{"@type":"ListItem","position":2,"name":"Website design","item":"https://mysortify.com/website-design/"}]}
 </script>
 <style>
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
 :root{
   --bg:#060913;--bg2:#0b1020;--card:rgba(16,20,21,.62);
   --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
@@ -379,6 +382,7 @@ header>div>a[aria-label]{font-size:20px!important;gap:8px!important}
 header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 }
 </style>
+<link rel="stylesheet" href="/cinema.css">
 </head>
 <body data-svc="website design">
 <div class="bgfallback" aria-hidden="true"></div>
@@ -800,5 +804,6 @@ place();addEventListener('resize',place);addEventListener('load',place);
 })();
 </script>
 <script src="/site-nav.js" defer></script>
+<script src="/cinema.js" defer></script>
 </body>
 </html>

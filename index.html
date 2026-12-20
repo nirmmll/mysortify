@@ -10,6 +10,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#060913">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.addEventListener("error",function(){document.documentElement.classList.add("noanim")});setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.documentElement.classList.add("noanim")},4000);
 (function(){var n=navigator,d=document.documentElement;if((n.maxTouchPoints||0)>0||"ontouchstart" in window||(window.matchMedia&&matchMedia("(any-pointer:coarse)").matches)||(n.hardwareConcurrency||8)<=2||(n.deviceMemory&&n.deviceMemory<=4))d.classList.add("lite")})();
 try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.documentElement.dataset.mode=t}catch(e){}</script>
@@ -26,9 +29,9 @@ try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.d
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does CV writing cost?", "acceptedAnswer": {"@type": "Answer", "text": "CV writing at mysortify starts at ₹349 and is usually ready in 1 to 2 days. LinkedIn profile writing is also available."}}, {"@type": "Question", "name": "How much does a small business website cost?", "acceptedAnswer": {"@type": "Answer", "text": "A one-page website starts at ₹2,999. A multi-page business website starts at ₹5,999."}}, {"@type": "Question", "name": "What files can I send for data cleaning?", "acceptedAnswer": {"@type": "Answer", "text": "Excel, CSV, PDF, Word or photos of handwritten registers, up to 7 MB. For bigger files, share a Google Drive or WeTransfer link."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most data and CV work is ready in 1 to 2 days, websites and automation in 3 to 5. Larger jobs can take longer, and we tell you before we start."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "By UPI. New customers pay half in advance and the rest on delivery."}}, {"@type": "Question", "name": "Can I ask for changes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One round of changes is included, and two for a business website. Extra changes are quoted before we start them."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Your files are used only for your job and deleted within 7 days of delivery. Read the privacy policy below."}}]}
 </script>
 <style>
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
 
 :root{
   --bg:#060913; --bg2:#0b1020; --card:rgba(16,20,21,.62);
@@ -758,8 +761,21 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   .bento>.bx{flex:0 0 86%;scroll-snap-align:center;min-height:0}
 }
 </style>
+<link rel="stylesheet" href="/cinema.css">
 </head>
 <body class="pre">
+<div id="intro" aria-hidden="true"><div class="ib t"></div><div class="ib b"></div><div class="ic"><div class="iw"></div><div class="is">a mysortify production</div></div><i class="if"></i><span class="skip">tap to skip</span></div>
+<script>(function(){var d=document,de=d.documentElement,el=d.getElementById('intro');try{var seen;try{seen=sessionStorage.getItem('ms-intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#top')){el.remove();return}
+try{sessionStorage.setItem('ms-intro','1')}catch(e){}
+de.classList.add('intro-on');var W='mysortify',G='#%&$@*/<>[]{}=+01',w=el.querySelector('.iw'),sp=[],done=false,T=[],t0=performance.now();
+for(var i=0;i<W.length;i++){var c=d.createElement('span');c.className='x';c.textContent=G[(Math.random()*G.length)|0];w.appendChild(c);sp.push(c)}
+(function f(now){if(done)return;var k=((now||t0)-t0)/1000;for(var i=0;i<sp.length;i++){if(k>=.25+i*.09){if(sp[i].className){sp[i].className='';sp[i].textContent=W[i]}}else if(Math.random()<.5)sp[i].textContent=G[(Math.random()*G.length)|0]}if(k<1.4)requestAnimationFrame(f)})();
+function end(){if(done)return;done=true;T.forEach(clearTimeout);sp.forEach(function(c,i){c.className='';c.textContent=W[i]});el.classList.add('s2','s3');de.classList.remove('intro-on');de.classList.add('intro-open');setTimeout(function(){el.remove()},1100);setTimeout(function(){de.classList.remove('intro-open')},2400)}
+T.push(setTimeout(function(){el.classList.add('s2')},1250));T.push(setTimeout(end,2600));
+el.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchmove',end,{once:true,passive:true});
+}catch(e){de.classList.remove('intro-on');el.remove()}})();</script>
+<style>#intro{animation:introKill 0s 5s forwards}@keyframes introKill{to{visibility:hidden;pointer-events:none}}</style>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="bgfallback" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -782,11 +798,14 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 
 <main>
 <!-- ============ HERO ============ -->
-<header class="hero" id="top" data-glow="1">
+<header class="hero cine" id="top" data-glow="1">
   <div class="wrap hgrid">
-    <div>
-      <span class="pill rv" data-hero><span class="dot pulse"></span>new customers pay 50% upfront · from ₹299</span>
-      <h1 class="split" data-hero>The messy work<br>gets <em>sorted.</em></h1>
+    <div class="h-title">
+      <div class="h-meta rv" data-hero><span class="rec">now showing</span><span>new customers pay <b>50% upfront</b></span><span>jobs from <b>₹299</b></span><span>ready in <b>1–2 days</b></span></div>
+      <h1 class="split" data-hero>The messy work <span class="l2">gets <em>sorted.</em></span></h1>
+      <i class="h-flare" aria-hidden="true"></i>
+    </div>
+    <div class="h-copy">
       <p class="sub rv d2" data-hero>Dashboards, clean data, websites and CVs for small businesses and job seekers. You see a fixed price before we start, and most jobs are ready in one or two days.</p>
       <div class="ctas rv d3" data-hero>
         <a href="#quote" class="btn lime mag"><span class="lbl">Get a free quote</span> <span class="ar">→</span></a>
@@ -1085,6 +1104,20 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 
     <div class="status mono"><span><span class="dot pulse"></span>replies the same day</span><span><span class="dot"></span>files deleted within 7 days</span><span><span class="dot"></span>UPI · half upfront, half on delivery</span></div>
 
+    <section class="credits" aria-label="Credits">
+      <p class="cr-pre">— the end credits —</p>
+      <div class="cr-word" aria-hidden="true">mysortify</div>
+      <dl class="cr-list">
+        <div><dt>Founded &amp; directed by</dt><dd>Nirmal</dd></div>
+        <div style="transition-delay:.12s"><dt>CVs &amp; LinkedIn</dt><dd>Nirmal</dd></div>
+        <div style="transition-delay:.24s"><dt>Data &amp; dashboards</dt><dd>Nirmal</dd></div>
+        <div style="transition-delay:.36s"><dt>Websites &amp; automation</dt><dd>Nirmal</dd></div>
+        <div style="transition-delay:.48s"><dt>Customer support</dt><dd>Also <em>Nirmal</em></dd></div>
+        <div style="transition-delay:.6s"><dt>Powered by</dt><dd>Chai, mostly</dd></div>
+      </dl>
+      <p class="cr-note">One person, every job, start to finish. No spreadsheets were harmed in the making of this website.</p>
+      <a href="#quote" class="btn lime mag"><span class="lbl">Start your story</span> <span class="ar">→</span></a>
+    </section>
     <footer>
       <div class="foot">
         <div><div class="brand"><svg class="mark"><use href="#mk"/></svg>mysortify</div><p>CV writing, data clean-up, Excel and Power BI dashboards, and website design for small businesses and job seekers.</p></div>
@@ -1965,7 +1998,7 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   <div class="pay-sm">Pay only after we confirm your quote. If your confirmed quote is different, pay half of that amount instead and tell us on WhatsApp. We never ask for your UPI PIN or OTP.</div>
  </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script src="/vendor/qrcode.min.js" defer></script>
 <script>
 (function(){
   var UPI=['nirmalkrishnan9846-1','oksbi'].join('@'), RZP='';
@@ -2048,7 +2081,8 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
     var top0=card.getBoundingClientRect().top+window.scrollY-H+8-34;   /* 34 = speech bubble above the head */
     var need=Math.ceil(navB+28-top0);
     /* stacked layout (phones and portrait tablets): keep Sorti and the bubble below the buttons and trust line */
-    if(window.matchMedia('(max-width:960px)').matches){var txt=card.parentNode.firstElementChild;if(txt&&txt!==card)need=Math.max(need,Math.ceil(txt.getBoundingClientRect().bottom+window.scrollY+14-top0));}
+    var h1=hero.querySelector('h1');if(h1)need=Math.max(need,Math.ceil(h1.getBoundingClientRect().bottom+window.scrollY+14-top0));
+    if(window.matchMedia('(max-width:960px)').matches){var txt=card.previousElementSibling||card.parentNode.firstElementChild;if(txt&&txt!==card)need=Math.max(need,Math.ceil(txt.getBoundingClientRect().bottom+window.scrollY+14-top0));}
     card.style.marginTop=(small?Math.max(H-6,need):Math.max(0,need))+'px';
     var hr=hero.getBoundingClientRect(),r=card.getBoundingClientRect();
     var L=r.right-hr.left-W-(small?18:34),T=r.top-hr.top-H+8;
@@ -2071,5 +2105,6 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 })();
 </script>
 <script src="/site-nav.js" defer></script>
+<script src="/cinema.js" defer></script>
 </body>
 </html>
