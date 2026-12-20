@@ -199,3 +199,30 @@ html:not([data-mode=light]){--card:rgba(13,16,25,.96)}
 .rf.on .phone{transform:none;opacity:1}
 @media(max-width:560px){.reel{aspect-ratio:auto}.reel-stage{height:300px;flex:none}.rf{inset:12px}.kpis small{font-size:9px}.kpis div{padding:8px}.rdots button{width:26px}}
 @media(prefers-reduced-motion:reduce){.rf,.bars span,.spark path,.ats circle.v,.tr s,.tr em,.phone{transition:none!important}}
+
+/* ---------- projector background (replaces the WebGL ribbon) ---------- */
+#bg{display:none!important}
+.proj{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;contain:strict;background:var(--bg)}
+.proj i{position:absolute;display:block;will-change:transform,opacity}
+.proj .beam{left:50%;top:-12vh;width:180vmax;height:130vh;transform:translateX(-50%);
+  background:conic-gradient(from 180deg at 50% 0%,transparent 0deg 158deg,rgba(255,255,255,.05) 166deg,rgba(170,190,255,.13) 176deg,rgba(255,235,235,.16) 180deg,rgba(255,170,175,.13) 184deg,rgba(255,255,255,.05) 194deg,transparent 202deg 360deg);
+  -webkit-mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 92%);mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 92%);
+  animation:projBreathe 9s ease-in-out infinite alternate}
+.proj .glow{border-radius:50%;width:80vmax;height:80vmax}
+.proj .g1{left:-30vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(229,72,77,.26),rgba(229,72,77,.08) 55%,transparent);animation:projDrift1 26s ease-in-out infinite alternate}
+.proj .g2{right:-34vmax;top:18vh;background:radial-gradient(closest-side,rgba(61,109,242,.22),rgba(61,109,242,.06) 55%,transparent);animation:projDrift2 32s ease-in-out infinite alternate}
+.proj .g3{left:20vw;bottom:-50vmax;width:70vmax;height:70vmax;background:radial-gradient(closest-side,rgba(229,72,77,.12),transparent);animation:projDrift1 38s ease-in-out infinite alternate-reverse}
+.proj .dust{left:50%;top:0;width:70vmax;height:200%;margin-left:-35vmax;opacity:.5;
+  background-image:radial-gradient(1.2px 1.2px at 20px 30px,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 120px 80px,rgba(255,220,220,.6),transparent),radial-gradient(1.4px 1.4px at 200px 160px,rgba(200,215,255,.6),transparent),radial-gradient(1px 1px at 70px 210px,rgba(255,255,255,.5),transparent),radial-gradient(1.1px 1.1px at 170px 250px,rgba(255,255,255,.55),transparent);
+  background-size:260px 280px;
+  -webkit-mask:radial-gradient(40% 55% at 50% 22%,#000,transparent);mask:radial-gradient(40% 55% at 50% 22%,#000,transparent);
+  animation:projDust 60s linear infinite}
+@keyframes projBreathe{from{opacity:.75}to{opacity:1}}
+@keyframes projDrift1{from{transform:translate3d(0,0,0)}to{transform:translate3d(12vw,8vh,0)}}
+@keyframes projDrift2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-10vw,-6vh,0)}}
+@keyframes projDust{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-280px,0)}}
+[data-mode=light] .proj .beam{display:none}
+[data-mode=light] .proj .g1{background:radial-gradient(closest-side,rgba(229,72,77,.14),transparent)}
+[data-mode=light] .proj .g2{background:radial-gradient(closest-side,rgba(61,109,242,.12),transparent)}
+[data-mode=light] .proj .dust{display:none}
+@media(prefers-reduced-motion:reduce){.proj i{animation:none!important}}

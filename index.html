@@ -776,6 +776,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
 }catch(e){de.classList.remove('intro-on');el.remove()}})();</script>
 <style>#intro{animation:introKill 0s 3.5s forwards}@keyframes introKill{to{visibility:hidden;pointer-events:none}}</style>
 <canvas id="bg" aria-hidden="true"></canvas>
+<div class="proj" aria-hidden="true"><i class="beam"></i><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><i class="dust"></i></div>
 <div class="bgfallback" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cur" aria-hidden="true"></div>
@@ -1664,7 +1665,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   /* ================= WebGL ribbons ================= */
   var canvas = $('#bg'), gl = null, prog, uRes, uT, uM, uS, uI, uL, glW = 0, glH = 0;
   var LITE = document.documentElement.classList.contains('lite');
-  try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+  gl = null; /* ribbon retired: replaced by the CSS projector background (.proj) */
   if (LITE) document.documentElement.classList.add('lite');
   var FS = [
     'precision highp float;',
