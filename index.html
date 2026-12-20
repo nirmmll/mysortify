@@ -765,17 +765,16 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
 </head>
 <body class="pre">
 <div id="intro" aria-hidden="true"><div class="ib t"></div><div class="ib b"></div><div class="ic"><div class="iw"></div><div class="is">a mysortify production</div></div><i class="if"></i><span class="skip">tap to skip</span></div>
-<script>(function(){var d=document,de=d.documentElement,el=d.getElementById('intro');try{var seen;try{seen=sessionStorage.getItem('ms-intro')}catch(e){}
-if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#top')){el.remove();return}
-try{sessionStorage.setItem('ms-intro','1')}catch(e){}
+<script>(function(){var d=document,de=d.documentElement,el=d.getElementById('intro');try{var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,inner=false;try{inner=d.referrer&&new URL(d.referrer).host===location.host&&nav!=='reload'}catch(e){}
+if(inner||/[?&]nointro/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#top')){el.remove();return}
 de.classList.add('intro-on');var W='mysortify',G='#%&$@*/<>[]{}=+01',w=el.querySelector('.iw'),sp=[],done=false,T=[],t0=performance.now();
 for(var i=0;i<W.length;i++){var c=d.createElement('span');c.className='x';c.textContent=G[(Math.random()*G.length)|0];w.appendChild(c);sp.push(c)}
-(function f(now){if(done)return;var k=((now||t0)-t0)/1000;for(var i=0;i<sp.length;i++){if(k>=.25+i*.09){if(sp[i].className){sp[i].className='';sp[i].textContent=W[i]}}else if(Math.random()<.5)sp[i].textContent=G[(Math.random()*G.length)|0]}if(k<1.4)requestAnimationFrame(f)})();
+(function f(now){if(done)return;var k=((now||t0)-t0)/1000;for(var i=0;i<sp.length;i++){if(k>=.12+i*.06){if(sp[i].className){sp[i].className='';sp[i].textContent=W[i]}}else if(Math.random()<.5)sp[i].textContent=G[(Math.random()*G.length)|0]}if(k<.9)requestAnimationFrame(f)})();
 function end(){if(done)return;done=true;T.forEach(clearTimeout);sp.forEach(function(c,i){c.className='';c.textContent=W[i]});el.classList.add('s2','s3');de.classList.remove('intro-on');de.classList.add('intro-open');setTimeout(function(){el.remove()},1100);setTimeout(function(){de.classList.remove('intro-open')},2400)}
-T.push(setTimeout(function(){el.classList.add('s2')},1250));T.push(setTimeout(end,2600));
+T.push(setTimeout(function(){el.classList.add('s2')},700));T.push(setTimeout(end,1650));
 el.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchmove',end,{once:true,passive:true});
 }catch(e){de.classList.remove('intro-on');el.remove()}})();</script>
-<style>#intro{animation:introKill 0s 5s forwards}@keyframes introKill{to{visibility:hidden;pointer-events:none}}</style>
+<style>#intro{animation:introKill 0s 3.5s forwards}@keyframes introKill{to{visibility:hidden;pointer-events:none}}</style>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="bgfallback" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -815,34 +814,37 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
       <div class="rv d4" data-hero data-ms-finder></div>
     </div>
 
-    <div class="glass flow rv d2" id="flow" data-hero aria-label="How a job moves through mysortify">
-      <div class="ghead"><span class="mono">jobs / <b style="color:var(--tx);font-weight:500">today</b></span><span class="pill" style="padding:4px 9px"><span class="dot pulse"></span>live</span></div>
-      <div class="grid"></div>
-      <svg class="wires" viewBox="0 0 600 440" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#e5484d" stop-opacity=".2"/><stop offset=".5" stop-color="#e5484d"/><stop offset="1" stop-color="#3ee0c8" stop-opacity=".6"/></linearGradient>
-          <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-        </defs>
-        <path id="w1" class="wire live" pathLength="1" data-a="n1" data-b="mid"/>
-        <path id="w2" class="wire live" pathLength="1" data-a="mid" data-b="n3"/>
-        <path id="w3" class="wire live" pathLength="1" data-a="mid" data-b="n4"/>
-        <path id="w4" class="wire live" pathLength="1" data-a="mid" data-b="n5"/>
-        <path id="w5" class="wire" data-a="n2" data-b="mid"/>
-        <g filter="url(#gl)" opacity=".9"><circle r="5" fill="#e5484d"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w1"/></animateMotion></circle></g>
-        <circle r="2.4" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w1"/></animateMotion></circle>
-        <circle r="2.4" fill="#e5484d"><animateMotion dur="3.2s" begin="1.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w2"/></animateMotion></circle>
-        <circle r="2.4" fill="#e5484d"><animateMotion dur="3.2s" begin="1.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w3"/></animateMotion></circle>
-        <circle r="2.4" fill="#3ee0c8"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .3 1"><mpath href="#w4"/></animateMotion></circle>
-        <circle r="2.2" fill="#e5484d"><animateMotion dur="4s" begin=".6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
-      </svg>
-      <div class="node" id="n1" style="left:17%;top:30%;transition-delay:.15s"><b><span class="ic">▤</span>register.jpg</b><small>handwritten · 4 pages</small></div>
-      <div class="node" id="n2" style="left:17%;top:68%;transition-delay:.25s"><b><span class="ic">✎</span>old_cv.docx</b><small>2 pages</small></div>
-      <div class="node hot" style="left:50%;top:50%;transition-delay:.4s" id="mid"><b><span class="ic">✓</span>Fixed quote sent</b><small id="midsub">₹349 · ready tomorrow</small></div>
-      <div class="node" id="n3" style="left:83%;top:28%;transition-delay:.55s"><b><span class="ic">▥</span>Clean Excel</b><small>4,812 rows checked</small></div>
-      <div class="node" id="n4" style="left:83%;top:50%;transition-delay:.65s"><b><span class="ic">◔</span>Dashboard</b><small>Excel · Power BI</small></div>
-      <div class="node lime" id="n5" style="left:83%;top:72%;transition-delay:.75s"><b><span class="ic">↗</span>Delivered</b><small>on WhatsApp</small></div>
-      <div class="toast" id="toast"><span class="dot"></span><span id="toastt">New request · Excel data cleaning</span><span id="toastp">₹349</span></div>
-      <span class="mono flowfoot">sample</span>
+    <div class="glass reel rv d2" id="flow" data-hero aria-label="Now showing: examples of our work" aria-roledescription="carousel">
+      <div class="ghead"><span class="mono">now showing · <b style="color:var(--tx);font-weight:500">sample work</b></span><span class="mono rtc" id="rtc">reel 01 / 04</span></div>
+      <div class="reel-stage">
+        <a class="rf rf-dash on" href="/excel-dashboard/" aria-label="Excel dashboard example">
+          <div class="kpis"><div><small>sales this month</small><b>₹4.8L</b><i>▲ 12%</i></div><div><small>bills</small><b>1,284</b><i>▲ 8%</i></div><div><small>repeat buyers</small><b>64%</b><i>▲ 5%</i></div></div>
+          <div class="bars"><span style="--h:38%"></span><span style="--h:52%"></span><span style="--h:46%"></span><span style="--h:64%"></span><span style="--h:58%"></span><span style="--h:72%"></span><span style="--h:94%" class="hi"></span></div>
+          <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C40 44 60 30 90 34 S150 50 180 30 S240 8 300 12"/></svg>
+        </a>
+        <a class="rf rf-cv" href="/cv-writing/" aria-label="CV writing example">
+          <div class="paper"><div class="pn"></div><div class="pr"></div><div class="pl w9"></div><div class="pl w7"></div><div class="ph"></div><div class="pl w8"></div><div class="pl w6"></div><div class="ph"></div><div class="pl w9"></div><div class="pl w5"></div></div>
+          <div class="ats"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33"/><circle class="v" cx="40" cy="40" r="33"/></svg><b>92</b><small>ATS score</small></div>
+          <div class="kw"><span>SQL</span><span>Power BI</span><span>Excel</span><span>Stakeholders</span></div>
+        </a>
+        <a class="rf rf-clean" href="/excel-data-cleaning/" aria-label="Data clean-up example">
+          <div class="tb"><div class="tr th"><span>name</span><span>date</span><span>amount</span></div>
+            <div class="tr"><span><s>RAVI KUMAR</s><em>Ravi Kumar</em></span><span><s>12/3/24</s><em>12 Mar 2024</em></span><span><s>1.2k</s><em>₹1,240</em></span></div>
+            <div class="tr"><span><s>meena .s</s><em>Meena S</em></span><span><s>3-4-2024</s><em>03 Apr 2024</em></span><span><s>— blank —</s><em>₹860</em></span></div>
+            <div class="tr"><span><s>john d'souza</s><em>John D'Souza</em></span><span><s>5 apr</s><em>05 Apr 2024</em></span><span><s>Rs 2100</s><em>₹2,100</em></span></div>
+            <div class="tr"><span><s>PRIYA</s><em>Priya</em></span><span><s>28-03-2024</s><em>28 Mar 2024</em></span><span><s>₹ 640</s><em>₹640</em></span></div></div>
+          <div class="cl-chips"><span>4,812 rows checked</span><span>37 duplicates removed</span></div>
+        </a>
+        <a class="rf rf-web" href="/website-design/" aria-label="Website design example">
+          <div class="br"><i></i><i></i><i></i><span>yourclinic.in</span></div>
+          <div class="site"><div class="sh"><b></b><span></span><span></span><span></span></div><div class="shero"><div><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="cta">Book a visit</div></div><div class="img"></div></div><div class="cards"><span></span><span></span><span></span></div></div>
+          <div class="phone"><div class="img"></div><div class="t2"></div><div class="t3"></div><div class="cta"></div></div>
+        </a>
+      </div>
+      <div class="reel-foot">
+        <div class="rt"><b id="rtT">Excel dashboard</b><span id="rtS">from ₹799 · ready in 2 days</span></div>
+        <div class="rdots" role="tablist"><button type="button" role="tab" aria-label="Dashboard"><i></i></button><button type="button" role="tab" aria-label="CV"><i></i></button><button type="button" role="tab" aria-label="Data clean-up"><i></i></button><button type="button" role="tab" aria-label="Website"><i></i></button></div>
+      </div>
     </div>
   </div>
 </header>
@@ -1109,11 +1111,11 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
       <div class="cr-word" aria-hidden="true">mysortify</div>
       <dl class="cr-list">
         <div><dt>Starring</dt><dd>Your messy files</dd></div>
-        <div style="transition-delay:.12s"><dt>Directed by</dt><dd>Your brief</dd></div>
-        <div style="transition-delay:.24s"><dt>CVs &amp; LinkedIn</dt><dd>from ₹349</dd></div>
-        <div style="transition-delay:.36s"><dt>Data &amp; dashboards</dt><dd>from ₹299</dd></div>
-        <div style="transition-delay:.48s"><dt>Websites &amp; automation</dt><dd>from ₹1,499</dd></div>
-        <div style="transition-delay:.6s"><dt>Running time</dt><dd>1–2 days, <em>usually</em></dd></div>
+        <div><dt>Directed by</dt><dd>Your brief</dd></div>
+        <div><dt>Running time</dt><dd>1–2 days, <em>usually</em></dd></div>
+        <div><dt>CVs &amp; LinkedIn</dt><dd>from ₹349</dd></div>
+        <div><dt>Data &amp; dashboards</dt><dd>from ₹299</dd></div>
+        <div><dt>Websites &amp; automation</dt><dd>from ₹1,499</dd></div>
       </dl>
       <p class="cr-note">One contact, every job, start to finish. No spreadsheets were harmed in the making of this website.</p>
       <a href="#quote" class="btn lime mag"><span class="lbl">Start your story</span> <span class="ar">→</span></a>
@@ -1288,6 +1290,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   /* ================= hero wires (computed from node positions) ================= */
   var flowEl = $('#flow'), wiresSvg = $('.wires', flowEl);
   function layoutWires() {
+    if (!wiresSvg) return;
     var W = flowEl.clientWidth, H = flowEl.clientHeight;
     wiresSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var wg = document.getElementById('wg'); if (wg) wg.setAttribute('x2', W);
@@ -1313,7 +1316,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
       setTimeout(function () { $('#midsub').textContent = r[2]; var m = $('#mid'); m.style.transform = 'translate(-50%,-50%) scale(1.06)'; setTimeout(function () { m.style.transform = ''; }, 380); }, 900);
     }, 600);
   }
-  setTimeout(function () { cycleToast(); if (!RM) setInterval(cycleToast, 4200); }, 2200);
+  if (toast) setTimeout(function () { cycleToast(); if (!RM) setInterval(cycleToast, 4200); }, 2200);
 
   /* ================= services tabs ================= */
   var tabs = $$('.tab'), pvs = $$('.pv'), cur = 0, tabT = 0, TAB_MS = 5200, svcVisible = false, userPicked = false;
@@ -1823,8 +1826,8 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
       sS = lerp(sS, max > 0 ? y / max : 0, .06);
       var inHero = clamp(1 - y / (heroH * .9), 0, 1);
       var nearEnd = clamp((y - (max - vh * 1.5)) / (vh * 1.5), 0, 1);
-      var base = innerWidth < 700 ? .3 : .34;
-      var targetI = Math.max(base + (1 - base) * inHero, base + .35 * nearEnd);
+      var base = innerWidth < 700 ? .14 : .16;
+      var targetI = Math.max(base + (1 - base) * inHero, base + .2 * nearEnd);
       glI = lerp(glI, targetI, .05);
       gl.uniform2f(uRes, glW, glH); gl.uniform1f(uT, now / 1000); gl.uniform2f(uM, smx, smy); gl.uniform1f(uS, sS); gl.uniform1f(uI, glI); gl.uniform1f(uL, lightMode); gl.uniform1f(uP, glP);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -2039,36 +2042,6 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   if(location.hash==='#pay')setTimeout(open,400);
 })();
 </script>
-<div class="sorti" id="sorti" role="button" tabindex="0" aria-label="Chat with Sorti, the mysortify helper robot">
-<div class="bub">Hi, I am Sorti. Ask me!</div>
-<svg viewBox="0 66 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <defs><linearGradient id="bh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3560"/><stop offset="1" stop-color="#18203d"/></linearGradient>
- <linearGradient id="bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1430"/><stop offset="1" stop-color="#05081a"/></linearGradient></defs>
- <path d="M66 270 C 66 246 102 236 150 236 C 198 236 234 246 234 270 Z" fill="url(#bh)"/>
- <path d="M104 244 Q150 232 196 244" stroke="#3a4880" stroke-width="3" fill="none" stroke-linecap="round"/>
- <circle cx="150" cy="256" r="13" fill="#e5484d"/>
- <path d="M143 251h14M145 256h10M147 261h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
- <rect x="138" y="210" width="24" height="30" rx="8" fill="#141b36"/>
- <line x1="150" y1="98" x2="150" y2="76" stroke="#8d98bb" stroke-width="4" stroke-linecap="round"/>
- <circle cx="150" cy="71" r="8" fill="#e5484d"/><circle cx="147.5" cy="68.5" r="2.5" fill="#ff9a9d"/>
- <circle cx="75" cy="152" r="17" fill="#e5484d"/><circle cx="75" cy="152" r="7" fill="#b52a30"/>
- <circle cx="225" cy="152" r="17" fill="#e5484d"/><circle cx="225" cy="152" r="7" fill="#b52a30"/>
- <rect x="80" y="96" width="140" height="118" rx="36" fill="url(#bh)"/>
- <rect x="86" y="101" width="128" height="10" rx="5" fill="#3a4880" opacity=".6"/>
- <rect x="95" y="120" width="110" height="62" rx="28" fill="url(#bv)" stroke="#3d6df2" stroke-width="2.5"/>
- <g class="eye"><rect x="117" y="134" width="20" height="26" rx="10" fill="#cfe0ff"/><circle cx="131" cy="140" r="3.2" fill="#fff"/></g>
- <g class="eye"><rect x="163" y="134" width="20" height="26" rx="10" fill="#cfe0ff"/><circle cx="177" cy="140" r="3.2" fill="#fff"/></g>
- <path d="M136 168 Q150 177 164 168" stroke="#7fa6ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
- <circle cx="106" cy="164" r="4" fill="#e5484d" opacity=".75"/><circle cx="194" cy="164" r="4" fill="#e5484d" opacity=".75"/>
- <path d="M228 166 Q 230 200 190 202" stroke="#dfe6f5" stroke-width="4.5" fill="none" stroke-linecap="round"/>
- <rect x="178" y="196" width="14" height="11" rx="5.5" fill="#e5484d"/>
-</svg></div>
-<div class="sorti-h" id="sortiH"><svg viewBox="0 66 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <path d="M72 270 C 68 254 82 246 102 248" stroke="#1f2849" stroke-width="22" fill="none" stroke-linecap="round"/>
- <path d="M228 270 C 232 254 218 246 198 248" stroke="#1f2849" stroke-width="22" fill="none" stroke-linecap="round"/>
- <rect x="86" y="250" width="36" height="22" rx="11" fill="#e5484d"/><rect x="178" y="250" width="36" height="22" rx="11" fill="#e5484d"/>
- <path d="M97 254v10M104 253v11M111 254v10M189 254v10M196 253v11M203 254v10" stroke="#b52a30" stroke-width="2.2" stroke-linecap="round"/>
-</svg></div>
 <script>
 (function(){
   var m=document.getElementById('sorti'),hd=document.getElementById('sortiH'),hero=document.getElementById('top'),card=document.getElementById('flow');

@@ -57,6 +57,31 @@
       titleEl.style.opacity = (1 - hp * 0.75).toFixed(3);
     }
   }
+  // hero reel: "now showing"
+  var reel = d.querySelector('.reel');
+  if (reel) {
+    var frames = [].slice.call(reel.querySelectorAll('.rf')), dots = [].slice.call(reel.querySelectorAll('.rdots button'));
+    var INFO = [['Excel dashboard', 'from ₹799 · ready in 2 days'], ['CV that gets shortlisted', 'from ₹349 · ready in 1 day'], ['Messy sheet, cleaned', 'from ₹299 · ready in 1 day'], ['Website for your business', 'from ₹2,999 · ready in 3–5 days']];
+    var ri = 0, DUR = 4200, timer = 0, left = DUR, started = 0, paused = false;
+    var rtT = d.getElementById('rtT'), rtS = d.getElementById('rtS'), rtc = d.getElementById('rtc');
+    reel.style.setProperty('--rd', DUR + 'ms');
+    function show(i) {
+      ri = (i + frames.length) % frames.length;
+      frames.forEach(function (f, k) { f.classList.toggle('on', k === ri); f.setAttribute('aria-hidden', k === ri ? 'false' : 'true'); f.tabIndex = k === ri ? 0 : -1; });
+      dots.forEach(function (b, k) { b.classList.toggle('done', k < ri); b.classList.remove('cur'); b.setAttribute('aria-selected', String(k === ri)); });
+      void reel.offsetWidth; if (dots[ri]) dots[ri].classList.add('cur');
+      rtT.textContent = INFO[ri][0]; rtS.textContent = INFO[ri][1]; rtc.textContent = 'reel 0' + (ri + 1) + ' / 0' + frames.length;
+      left = DUR; arm();
+    }
+    function arm() { clearTimeout(timer); if (paused || RM) return; started = Date.now(); timer = setTimeout(function () { show(ri + 1); }, left); }
+    function pause(on) { if (on === paused) return; paused = on; reel.classList.toggle('paused', on); if (on) { clearTimeout(timer); left = Math.max(300, left - (Date.now() - started)); } else arm(); }
+    dots.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    reel.addEventListener('mouseenter', function () { pause(true); }); reel.addEventListener('mouseleave', function () { pause(false); });
+    reel.addEventListener('focusin', function () { pause(true); }); reel.addEventListener('focusout', function () { pause(false); });
+    d.addEventListener('visibilitychange', function () { pause(d.hidden); });
+    show(0);
+  }
+
   addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame);
   frame();
