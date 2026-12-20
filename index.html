@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#060913">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com; frame-src https://*.razorpay.com; media-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.addEventListener("error",function(){document.documentElement.classList.add("noanim")});setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.documentElement.classList.add("noanim")},4000);
@@ -26,7 +26,7 @@ try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.d
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"mysortify","url":"https://mysortify.com/","priceRange":"₹299 - ₹5,999"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does CV writing cost?", "acceptedAnswer": {"@type": "Answer", "text": "CV writing at mysortify starts at ₹349 and is usually ready in 1 to 2 days. LinkedIn profile writing is also available."}}, {"@type": "Question", "name": "How much does a small business website cost?", "acceptedAnswer": {"@type": "Answer", "text": "A one-page website starts at ₹2,999. A multi-page business website starts at ₹5,999."}}, {"@type": "Question", "name": "What files can I send for data cleaning?", "acceptedAnswer": {"@type": "Answer", "text": "Excel, CSV, PDF, Word or photos of handwritten registers, up to 7 MB. For bigger files, share a Google Drive or WeTransfer link."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most data and CV work is ready in 1 to 2 days, websites and automation in 3 to 5. Larger jobs can take longer, and we tell you before we start."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "By UPI. New customers pay half in advance and the rest on delivery."}}, {"@type": "Question", "name": "Can I ask for changes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One round of changes is included, and two for a business website. Extra changes are quoted before we start them."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Your files are used only for your job and deleted within 7 days of delivery. Read the privacy policy below."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does CV writing cost?", "acceptedAnswer": {"@type": "Answer", "text": "CV writing at mysortify starts at ₹349 and is usually ready in 1 to 2 days. LinkedIn profile writing is also available."}}, {"@type": "Question", "name": "How much does a small business website cost?", "acceptedAnswer": {"@type": "Answer", "text": "A one-page website starts at ₹2,999. A multi-page business website starts at ₹5,999."}}, {"@type": "Question", "name": "What files can I send for data cleaning?", "acceptedAnswer": {"@type": "Answer", "text": "Excel, CSV, PDF, Word or photos of handwritten registers, up to 7 MB. For bigger files, share a Google Drive or WeTransfer link."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most data and CV work is ready in 1 to 2 days, websites and automation in 3 to 5. Larger jobs can take longer, and we tell you before we start."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Online, when you place your order: UPI, cards or net banking. You see the full price before paying, and get a full refund if you cancel before we start."}}, {"@type": "Question", "name": "Can I ask for changes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One round of changes is included, and two for a business website. Extra changes are quoted before we start them."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Your files are used only for your job and deleted within 7 days of delivery. Read the privacy policy below."}}]}
 </script>
 <style>
 @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
@@ -756,22 +756,22 @@ header>div>a[aria-label]>span{width:30px!important;height:30px!important}
   .stat .v{font-size:40px;margin:10px 0 4px}
   .stat .d{font-size:10px;margin-bottom:12px}
   .stat p{font-size:12.5px;margin-top:12px}
-  .bento{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .bento::-webkit-scrollbar{display:none}
-  .bento>.bx{flex:0 0 86%;scroll-snap-align:center;min-height:0}
+  #dashb{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #dashb::-webkit-scrollbar{display:none}
+  #dashb>.bx{flex:0 0 86%;scroll-snap-align:center;min-height:0}
 }
 </style>
-<link rel="stylesheet" href="/cinema.css">
+<link rel="stylesheet" href="/cinema.css?v=59047a7d">
 </head>
 <body class="pre">
-<div id="intro" aria-hidden="true"><div class="ib t"></div><div class="ib b"></div><div class="ic"><div class="iw"></div><div class="is">a mysortify production</div></div><i class="if"></i><span class="skip">tap to skip</span></div>
+<div id="intro" aria-hidden="true"><div class="ib t"></div><div class="ib b"></div><div class="ic"><div class="iw"></div></div></div>
 <script>(function(){var d=document,de=d.documentElement,el=d.getElementById('intro');try{var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,inner=false;try{inner=d.referrer&&new URL(d.referrer).host===location.host&&nav!=='reload'}catch(e){}
 if(inner||/[?&]nointro/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#top')){el.remove();return}
 de.classList.add('intro-on');var W='mysortify',G='#%&$@*/<>[]{}=+01',w=el.querySelector('.iw'),sp=[],done=false,T=[],t0=performance.now();
 for(var i=0;i<W.length;i++){var c=d.createElement('span');c.className='x';c.textContent=G[(Math.random()*G.length)|0];w.appendChild(c);sp.push(c)}
-(function f(now){if(done)return;var k=((now||t0)-t0)/1000;for(var i=0;i<sp.length;i++){if(k>=.12+i*.06){if(sp[i].className){sp[i].className='';sp[i].textContent=W[i]}}else if(Math.random()<.5)sp[i].textContent=G[(Math.random()*G.length)|0]}if(k<.9)requestAnimationFrame(f)})();
+(function f(now){if(done)return;var k=((now||t0)-t0)/1000;for(var i=0;i<sp.length;i++){if(k>=.08+i*.055){if(sp[i].className){sp[i].className='';sp[i].textContent=W[i]}}else if(Math.random()<.5)sp[i].textContent=G[(Math.random()*G.length)|0]}if(k<.7)requestAnimationFrame(f)})();
 function end(){if(done)return;done=true;T.forEach(clearTimeout);sp.forEach(function(c,i){c.className='';c.textContent=W[i]});el.classList.add('s2','s3');de.classList.remove('intro-on');de.classList.add('intro-open');setTimeout(function(){el.remove()},1100);setTimeout(function(){de.classList.remove('intro-open')},2400)}
-T.push(setTimeout(function(){el.classList.add('s2')},700));T.push(setTimeout(end,1650));
+T.push(setTimeout(end,1150));
 el.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchmove',end,{once:true,passive:true});
 }catch(e){de.classList.remove('intro-on');el.remove()}})();</script>
 <style>#intro{animation:introKill 0s 3.5s forwards}@keyframes introKill{to{visibility:hidden;pointer-events:none}}</style>
@@ -801,7 +801,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
 <header class="hero cine" id="top" data-glow="1">
   <div class="wrap hgrid">
     <div class="h-title">
-      <div class="h-meta rv" data-hero><span class="rec">now showing</span><span>new customers pay <b>50% upfront</b></span><span>jobs from <b>₹299</b></span><span>ready in <b>1–2 days</b></span></div>
+      <div class="h-meta rv" data-hero><span class="rec">now showing</span><span>pay <b>securely online</b></span><span>jobs from <b>₹299</b></span><span>ready in <b>1–2 days</b></span></div>
       <h1 class="split" data-hero>The messy work <span class="l2">gets <em>sorted.</em></span></h1>
       <i class="h-flare" aria-hidden="true"></i>
     </div>
@@ -811,7 +811,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
         <a href="#quote" class="btn lime mag"><span class="lbl">Get a free quote</span> <span class="ar">→</span></a>
         <a href="#" data-wa class="btn mag"><span class="lbl">Chat on WhatsApp</span></a>
       </div>
-      <div class="trust mono rv d4" data-hero><span><span class="dot"></span>fixed price</span><span><span class="dot"></span>UPI · 50% upfront</span><span><span class="dot"></span>files deleted in 7 days</span></div>
+      <div class="trust mono rv d4" data-hero><span><span class="dot"></span>fixed price</span><span><span class="dot"></span>secure online payment</span><span><span class="dot"></span>files deleted in 7 days</span></div>
       <div class="rv d4" data-hero data-ms-finder></div>
     </div>
 
@@ -905,8 +905,8 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
 <section class="sec" id="how" style="padding-top:20px">
   <div class="wrap rows">
     <div class="row">
-      <div class="rtx"><span class="eyebrow rv"><span class="dot"></span>01 · quote</span><h3 class="split">Quotes where you<br><em>already</em> chat.</h3><p class="rv d2">Send your file on WhatsApp or through the form. You get a fixed price and a delivery date, usually the same day. Nothing starts until you say yes.</p>
-        <ul class="rv d3"><li>Files up to 7 MB, or a Drive link</li><li>New customers pay half by UPI</li><li>The rest only on delivery</li></ul></div>
+      <div class="rtx"><span class="eyebrow rv"><span class="dot"></span>01 · ask</span><h3 class="split">Questions? Ask where<br>you <em>already</em> chat.</h3><p class="rv d2">Not sure what you need? Message us on WhatsApp and we reply the same day. When you are ready, order and pay right here.</p>
+        <ul class="rv d3"><li>Files up to 7 MB, or a Drive link</li><li>Pay securely when you order</li><li>Full refund before we start</li></ul></div>
       <div class="glass chat rv d2" id="chat" data-speed="-0.04">
         <div class="ghead"><span style="display:flex;align-items:center;gap:10px"><svg class="mark" style="width:22px;height:22px"><use href="#mk"/></svg><b style="font-weight:550;font-size:14px">mysortify</b><span class="mono">· typically replies the same day</span></span><span class="mono">sample</span></div>
         <div class="msgs">
@@ -914,7 +914,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
           <div class="msg us">Sure, send your current CV and a job link. Here's your quote:
             <div class="quote"><span>service</span><span>Resume / CV writing</span><span>price</span><span><b>₹349</b> fixed</span><span>ready</span><span>tomorrow evening</span></div>
             <div class="qbtn"><button class="ok" type="button" tabindex="-1">✓ Approve</button><button class="q" type="button" tabindex="-1">Ask a question</button></div><span class="meta">10:44</span></div>
-          <div class="msg me">Approved 👍 Paying ₹175 by UPI now.<span class="meta">10:46</span></div>
+          <div class="msg me">Approved 👍 Paying ₹349 by UPI now.<span class="meta">10:46</span></div>
           <div class="msg us typing" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
       </div>
@@ -996,14 +996,14 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
         <svg class="hub" viewBox="0 0 520 220" id="hub" aria-hidden="true"></svg>
       </div>
       <div class="glass bx c6 rv d1" id="tlbox">
-        <h3>The price comes first</h3><p>A fixed quote before anything starts. Half upfront for new customers, half on delivery.</p>
+        <h3>The price comes first</h3><p>The full price before you pay. If a job needs more, we ask first.</p>
         <div class="tl">
           <div class="tlr"><span>you send a file</span><div class="tk"><i style="--l:0%;--w:10%"></i></div><span>day 0</span></div>
           <div class="tlr"><span>fixed quote</span><div class="tk"><i style="--l:8%;--w:14%;transition-delay:.15s"></i></div><span>same day</span></div>
-          <div class="tlr"><span>50% by UPI</span><div class="tk"><i style="--l:20%;--w:8%;transition-delay:.3s"></i></div><span>₹ half</span></div>
+          <div class="tlr"><span>pay online</span><div class="tk"><i style="--l:20%;--w:8%;transition-delay:.3s"></i></div><span>secure</span></div>
           <div class="tlr"><span>we do the work</span><div class="tk"><i class="g" style="--l:26%;--w:56%;transition-delay:.45s"></i></div><span>1–2 days</span></div>
           <div class="tlr"><span>review + changes</span><div class="tk"><i style="--l:80%;--w:12%;transition-delay:.6s"></i></div><span>1 round</span></div>
-          <div class="tlr"><span>rest on delivery</span><div class="tk"><i style="--l:90%;--w:10%;transition-delay:.75s"></i></div><span>done</span></div>
+          <div class="tlr"><span>delivered</span><div class="tk"><i style="--l:90%;--w:10%;transition-delay:.75s"></i></div><span>done</span></div>
         </div>
       </div>
     </div>
@@ -1038,7 +1038,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
     <div class="stats" id="stats">
       <div class="glass stat rv"><span class="k">starting price</span><div class="v"><small>₹</small><span data-count="299">0</span></div><span class="d">cheapest job: register to Excel</span><svg class="spark" viewBox="0 0 200 30" preserveAspectRatio="none"><path pathLength="1" d="M0 26 L28 24 L56 22 L84 20 L112 18 L140 12 L170 8 L200 3"/></svg><p>Every service shows its base price. Nothing hidden.</p></div>
       <div class="glass stat rv d1"><span class="k">typical delivery</span><div class="v"><span data-count="2">0</span><small>days</small></div><span class="d">or less, for CVs, data and dashboards</span><div class="seg" data-fill="2" data-n="12"></div><p>Websites and automation take 3 to 5 days.</p></div>
-      <div class="glass stat rv d2"><span class="k">upfront</span><div class="v"><span data-count="50">0</span><small>%</small></div><span class="d">for new customers, by UPI</span><div class="hbar"><div><i style="--w:50%"></i></div></div><p>The other half only when you get your files.</p></div>
+      <div class="glass stat rv d2"><span class="k">refund</span><div class="v"><span data-count="100">0</span><small>%</small></div><span class="d">if you cancel before we start</span><div class="hbar"><div><i style="--w:100%"></i></div></div><p>Pay once. Get every rupee back if we have not started.</p></div>
       <div class="glass stat rv d3"><span class="k">file deletion</span><div class="v"><span data-count="7">0</span><small>days</small></div><span class="d">after delivery, or sooner</span><div class="seg" data-fill="7" data-n="12"></div><p>Used only for your job, then gone.</p></div>
     </div>
   </div>
@@ -1058,7 +1058,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
         <div class="big" id="esttot">₹0</div>
         <span class="mono" id="estdays">pick a service to start</span>
         <div class="rows2" id="estrows"></div>
-        <a href="#" class="btn lime mag" id="estgo"><span class="lbl">Send this on WhatsApp</span> <span class="ar">→</span></a>
+        <a href="#quote" class="btn lime mag" id="estgo"><span class="lbl">Order these</span> <span class="ar">→</span></a>
         <p class="note">Starting prices. 1 round of changes included (2 for a business website).</p>
       </div>
     </div>
@@ -1081,31 +1081,33 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
         <span class="mono">how ordering works</span>
         <h2>Order in <em>three</em> easy steps.</h2>
         <ol class="steps">
-          <li><i>1</i><div><b>Send your request</b><span>Pick a service and add your file. Takes a minute.</span></div></li>
-          <li><i>2</i><div><b>Get a fixed quote</b><span>We reply on WhatsApp or email, usually the same day.</span></div></li>
-          <li><i>3</i><div><b>Pay half, get your work</b><span>50% by UPI to start. The rest only on delivery.</span></div></li>
+          <li><i>1</i><div><b>Choose &amp; add your file</b><span>Pick a service and add your file. Takes a minute.</span></div></li>
+          <li><i>2</i><div><b>Pay securely</b><span>UPI, cards or net banking. Full refund before we start.</span></div></li>
+          <li><i>3</i><div><b>Get your work</b><span>Most jobs are ready in 1–2 days, on WhatsApp or email.</span></div></li>
         </ol>
-        <button type="button" class="paynow" data-paynow>Already have a quote? <b>Pay your advance →</b></button>
+        <button type="button" class="paynow" data-paynow>Already have a confirmed quote? <b>Pay it here →</b></button>
         <div class="socials"><span class="mono">or reach us on</span><div><a href="#" data-wa>whatsapp</a><a href="#" data-mail>email</a></div></div>
       </aside>
-      <form class="qf glass" id="qf" name="enquiry" enctype="multipart/form-data" novalidate>
-        <input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://mysortify.com/?sent=1"><input type="hidden" name="_subject" value="New mysortify request"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <div class="qh"><i>1</i>Choose a service</div>
-        <div class="svcgrid" id="svcgrid" role="radiogroup" aria-label="Service"></div>
-        <select id="svcsel" name="service" aria-label="Service" class="full" hidden></select>
-        <div class="qh"><i>2</i>Your details</div>
+      <form class="qf glass" id="qf" name="order" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mysortify.com/?sent=1#quote"><input type="hidden" name="_subject" value="New mysortify order"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="services"><input type="hidden" name="amount_paid"><input type="hidden" name="payment"><input type="hidden" name="delivery">
+        <div class="qh"><i>1</i>Choose your service <small>tap one or more</small></div>
+        <div class="svcgrid" id="svcgrid" role="group" aria-label="Services"></div>
+        <select id="svcsel" aria-label="Service" hidden></select>
+        <div class="qh"><i>2</i>Add your file <small>optional</small></div>
+        <label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">↑</span><span id="ffl"><b>Tap to add your file</b> · up to 7 MB</span></label>
+        <input id="lk" name="file_link" class="full" placeholder="Or paste a Google Drive link" aria-label="Google Drive or other file link" inputmode="url">
+        <div class="qh"><i>3</i>Your details</div>
         <input id="nm" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
-        <input id="ct" name="contact" placeholder="WhatsApp number or email" autocomplete="tel" aria-label="WhatsApp number or email" required>
-        <textarea id="nt" name="notes" placeholder="What do you need? A line or two is enough (optional)" aria-label="Notes"></textarea>
-        <div class="qh"><i>3</i>Add your file <small>optional</small></div>
-        <label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">↑</span><span id="ffl"><b>Tap to choose a file</b> · up to 7 MB, or paste a Drive link above</span></label>
-        <label class="ok"><input type="checkbox" id="fok" name="consent" required><span>I agree my file can be used to do this work, including with AI tools. See the <button type="button" class="lk2" data-legal>privacy policy</button>.</span></label>
-        <div class="send"><button type="button" id="sendBtn">Send request →</button><button type="button" id="waBtn" class="alt">Send on WhatsApp</button></div>
+        <input id="ct" name="contact" placeholder="WhatsApp number or email" autocomplete="email" aria-label="WhatsApp number or email" required>
+        <textarea id="nt" name="notes" placeholder="Anything we should know? (optional)" aria-label="Notes"></textarea>
+        <label class="ok"><input type="checkbox" id="fok" name="consent" required><span>I agree my file is used only to do this work. See the <button type="button" class="lk2" data-legal>privacy policy</button>.</span></label>
+        <div class="qtotal"><div><span>Total</span><b id="qTot">₹0</b><small id="qDays"></small></div><button type="button" id="sendBtn">Review &amp; pay <span aria-hidden="true">→</span></button></div>
         <p class="st" id="st" aria-live="polite"></p>
       </form>
     </div>
 
-    <div class="status mono"><span><span class="dot pulse"></span>replies the same day</span><span><span class="dot"></span>files deleted within 7 days</span><span><span class="dot"></span>UPI · half upfront, half on delivery</span></div>
+    <div class="status mono"><span><span class="dot pulse"></span>replies the same day</span><span><span class="dot"></span>files deleted within 7 days</span><span><span class="dot"></span>full refund before we start</span></div>
 
     <section class="credits" aria-label="Credits">
       <p class="cr-pre">— the end credits —</p>
@@ -1129,8 +1131,8 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
         <div><h4>Legal</h4><button class="lk" type="button" data-legal>Terms of service</button><button class="lk" type="button" data-legal>Refunds &amp; cancellation</button><button class="lk" type="button" data-legal>Privacy policy</button></div>
       </div>
       <div class="legal" id="legal">
-        <div id="terms"><h5>Terms of service</h5><ul><li>Services: data work, websites, automation, CVs and LinkedIn profiles.</li><li>Prices shown are base prices. If your work needs more, we tell you before starting.</li><li>New customers pay half in advance by UPI and the rest on delivery.</li><li>The number of revision rounds is shown for each service.</li><li>You confirm you have the right to share your files. Keep your own copy.</li><li>We work from the details you give us. We cannot promise jobs, interviews or sales.</li><li>Indian law applies.</li></ul></div>
-        <div id="refunds"><h5>Refunds &amp; cancellation</h5><ul><li>Cancel before work starts: full refund of your advance.</li><li>Cancel after work starts: we refund the advance minus the share of work already done.</li><li>If the delivery does not match what we agreed and we cannot fix it, we refund what you paid.</li><li>Approved refunds are sent by UPI within 7 working days.</li></ul></div>
+        <div id="terms"><h5>Terms of service</h5><ul><li>Services: data work, websites, automation, CVs and LinkedIn profiles.</li><li>Prices shown are base prices. If your work needs more, we tell you before starting.</li><li>You pay the full price when you place your order. If your work needs more, we tell you before starting and you pay the difference only if you agree.</li><li>The number of revision rounds is shown for each service.</li><li>You confirm you have the right to share your files. Keep your own copy.</li><li>We work from the details you give us. We cannot promise jobs, interviews or sales.</li><li>Indian law applies.</li></ul></div>
+        <div id="refunds"><h5>Refunds &amp; cancellation</h5><ul><li>Cancel before work starts: full refund.</li><li>Cancel after work starts: we refund your payment minus the share of work already done.</li><li>If the delivery does not match what we agreed and we cannot fix it, we refund what you paid.</li><li>Approved refunds are sent by UPI within 7 working days.</li></ul></div>
         <div id="privacy"><h5>Privacy policy</h5><ul><li>We collect your name, number, message and file only to do your work and contact you.</li><li>Your file may be processed with AI tools. Our website host and messaging services process what you send.</li><li>We do not sell your details or share your work with other customers.</li><li>We delete your file within 7 days of delivery, or sooner if you ask.</li><li>Questions or deletion requests: use the Email link on this site.</li></ul></div>
       </div>
       <div class="copy mono"><span>© 2026 mysortify · all prices in INR</span><span>made in India</span></div>
@@ -1176,55 +1178,156 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   ];
   var byId = {}; SV.forEach(function (s) { byId[s.id] = s; });
 
-  /* quote form select */
-  var sel = $('#svcsel');
-  var formList = [['cv', 'Resume / CV writing', 349], ['li', 'LinkedIn profile writing', 449], ['cvli', 'CV and LinkedIn', 699], ['clean', 'Excel data cleaning', 349], ['register', 'Register to Excel', 299], ['tracker', 'Business tracker sheet', 799], ['monthly', 'Monthly business summary', '599/mo'], ['dash', 'Excel dashboard', 799], ['pbi', 'Power BI report', 1499], ['onepage', 'One-page website', 2999], ['site', 'Business website', 5999], ['auto', 'Workflow automation', 1499]];
-  formList.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[1] + ' · from ₹' + (typeof f[2] === 'number' ? inr(f[2]) : f[2]); o.dataset.name = f[1]; o.dataset.price = f[2]; sel.appendChild(o); });
-  sel.value = 'clean';
-  var grid = $('#svcgrid');
-  formList.forEach(function (f) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sv'; b.setAttribute('role', 'radio'); b.dataset.v = f[0];
-    b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = f[1]; b.lastChild.textContent = 'from ₹' + (typeof f[2] === 'number' ? inr(f[2]) : f[2]);
-    b.addEventListener('click', function () { sel.value = f[0]; syncSv(); });
+  /* ================= order: choose -> file -> details -> pay -> email ================= */
+  var ORDER_TO = ['nirmalkrishnan9847', 'gmail.com'].join('@');
+  /* Razorpay: paste your key id (rzp_live_...) here to switch on automatic card / UPI checkout. */
+  var RZP_KEY = '';
+  var UPI_ID = ['nirmalkrishnan9846-1', 'oksbi'].join('@');
+  var OS = [
+    ['cv', 'Resume / CV writing', 349, 1], ['li', 'LinkedIn profile', 449, 2], ['cvli', 'CV + LinkedIn', 699, 2],
+    ['reg', 'Register to Excel', 299, 2], ['clean', 'Excel data cleaning', 349, 1], ['track', 'Business tracker', 799, 2], ['month', 'Monthly summary', 599, 1],
+    ['dash', 'Excel dashboard', 799, 2], ['pbi', 'Power BI report', 1499, 2],
+    ['auto', 'Workflow automation', 1499, 3], ['one', 'One-page website', 2999, 3], ['web', 'Business website', 5999, 5]
+  ];
+  var OBY = {}; OS.forEach(function (o) { OBY[o[0]] = o; });
+  var sel = $('#svcsel'); /* kept for the "pay a confirmed quote" panel */
+  OS.forEach(function (o) { var x = document.createElement('option'); x.value = o[0]; x.textContent = o[1]; x.dataset.name = o[1]; x.dataset.price = o[2]; sel.appendChild(x); });
+  var picked = [], grid = $('#svcgrid');
+  OS.forEach(function (o) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sv'; b.dataset.v = o[0]; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = o[1]; b.lastChild.textContent = '₹' + inr(o[2]) + (o[0] === 'month' ? '/mo' : '');
+    b.addEventListener('click', function () { togglePick(o[0]); });
     grid.appendChild(b);
   });
-  function syncSv() { $$('.sv', grid).forEach(function (b) { b.setAttribute('aria-checked', b.dataset.v === sel.value ? 'true' : 'false'); }); }
-  syncSv();
-  function svcName() { return sel.options[sel.selectedIndex].textContent.split(' · ')[0]; }
+  function without(list, ids) { return list.filter(function (x) { return ids.indexOf(x) < 0; }); }
+  function togglePick(id) {
+    if (picked.indexOf(id) > -1) picked = without(picked, [id]);
+    else {
+      picked.push(id);
+      if (id === 'cvli') picked = without(picked, ['cv', 'li']);
+      if (id === 'cv' || id === 'li') { picked = without(picked, ['cvli']); if (picked.indexOf('cv') > -1 && picked.indexOf('li') > -1) { picked = without(picked, ['cv', 'li']); picked.push('cvli'); } }
+    }
+    syncPick();
+  }
+  function setPicks(ids) { picked = []; ids.forEach(function (id) { if (OBY[id] && picked.indexOf(id) < 0) togglePick(id); }); syncPick(); }
+  window.msSetOrder = setPicks;
+  function order() { var items = picked.map(function (id) { return OBY[id]; }), tot = 0, days = 0; items.forEach(function (o) { tot += o[2]; days = Math.max(days, o[3]); }); return { items: items, total: tot, days: days }; }
+  function svcName() { return order().items.map(function (o) { return o[1]; }).join(', '); }
+  function syncPick() {
+    $$('.sv', grid).forEach(function (b) { b.setAttribute('aria-pressed', picked.indexOf(b.dataset.v) > -1 ? 'true' : 'false'); });
+    if (picked[0]) sel.value = picked[0];
+    var o = order();
+    $('#qTot').textContent = '₹' + inr(o.total);
+    $('#qDays').textContent = o.items.length ? o.items.length + (o.items.length > 1 ? ' services' : ' service') + ' · ready in about ' + o.days + (o.days === 1 ? ' day' : ' days') : 'Pick a service above';
+    $('#sendBtn').classList.toggle('off', !o.items.length);
+  }
+  var qo = (location.search.match(/[?&]order=([a-z,]+)/) || [])[1];
+  setPicks(qo ? qo.split(',') : ['clean']);
+
   var qf = $('#qf'), st = $('#st'), ff = $('#ff'), drop = $('#drop');
   var LIVE = location.protocol === 'https:' && !/claude|anthropic|localhost/.test(location.hostname);
+  function contactOk(v) { v = v.trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.replace(/\D/g, '').length >= 10; }
   function check() {
-    var ok = true;
-    ['#nm', '#ct'].forEach(function (id) { var el = $(id), bad = !el.value.trim(); el.classList.toggle('bad', bad); if (bad) ok = false; });
-    if (!ok) { st.textContent = 'Please add your name and a WhatsApp number or email.'; return false; }
+    if (!picked.length) { st.textContent = 'Pick at least one service.'; grid.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
+    var nm = $('#nm'), ct = $('#ct'), bad = false;
+    nm.classList.toggle('bad', !nm.value.trim()); ct.classList.toggle('bad', !contactOk(ct.value));
+    if (!nm.value.trim()) { st.textContent = 'Please add your name.'; nm.focus(); return false; }
+    if (!contactOk(ct.value)) { st.textContent = 'Please add a WhatsApp number (10 digits) or an email.'; ct.focus(); return false; }
     if (!$('#fok').checked) { st.textContent = 'Please tick the box to agree to how your file is used.'; return false; }
-    if (ff.files[0] && ff.files[0].size > 7 * 1024 * 1024) { st.textContent = 'That file is over 7 MB. Share a Drive or WeTransfer link in the notes instead.'; return false; }
-    st.textContent = ''; return true;
+    if (ff.files[0] && ff.files[0].size > 7 * 1024 * 1024) { st.textContent = 'That file is over 7 MB. Paste a Google Drive link instead.'; return false; }
+    st.textContent = ''; return !bad;
   }
   ff.addEventListener('change', function () {
     var f = ff.files[0];
     drop.classList.toggle('has', !!f);
-    $('#ffl').innerHTML = f ? '<b>' + f.name.replace(/[<>&"]/g, '') + '</b> · ' + (f.size < 102400 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + (f.size > 7340032 ? ' · too big' : ' · tap to change') : '<b>Tap to choose a file</b> · up to 7 MB, or paste a Drive link above';
+    $('#ffl').innerHTML = f ? '<b>' + f.name.replace(/[<>&"]/g, '') + '</b> · ' + (f.size < 102400 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + (f.size > 7340032 ? ' · too big' : ' · tap to change') : '<b>Tap to add your file</b> · up to 7 MB';
   });
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
   drop.addEventListener('drop', function (e) { if (e.dataTransfer.files.length) { ff.files = e.dataTransfer.files; ff.dispatchEvent(new Event('change')); } });
-  $('#sendBtn').addEventListener('click', function () {
-    if (!check()) return;
-    if (!LIVE) { st.textContent = 'Preview only: the form sends once this is on mysortify.com.'; return; }
-    st.textContent = 'Sending…';
-    qf.action = 'https://formsubmit.co/' + BOX; qf.method = 'POST';
-    HTMLFormElement.prototype.submit.call(qf);
-  });
-  $('#waBtn').addEventListener('click', function () {
-    if (!check()) return;
-    var m = 'Hi mysortify, I would like a quote.\nService: ' + svcName() + '\nName: ' + $('#nm').value + '\nContact: ' + $('#ct').value + ($('#nt').value ? '\nNotes: ' + $('#nt').value : '') + (ff.files[0] ? '\n(I have a file to send.)' : '');
-    var l = document.createElement('a'); l.href = wa(m); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove();
-  });
   qf.addEventListener('submit', function (e) { e.preventDefault(); $('#sendBtn').click(); });
-  if (/[?&]sent=1/.test(location.search)) { st.textContent = 'Thank you. We have your request and will reply soon.'; }
-  var PICK = { cv: 'cv', clean: 'clean', dash: 'dash', web: 'site' };
-  $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { sel.value = PICK[a.dataset.pick]; syncSv(); }); });
+  var PICK = { cv: 'cv', clean: 'clean', dash: 'dash', web: 'one' };
+  $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { setPicks([PICK[a.dataset.pick]]); }); });
+
+  /* ---- checkout window ---- */
+  var ck = document.createElement('div'); ck.className = 'ckw'; ck.id = 'ck';
+  ck.innerHTML = '<div class="ck-bd" data-x></div><div class="ck-m" role="dialog" aria-modal="true" aria-labelledby="ckT">' +
+    '<div class="ck-h"><div><b id="ckT">Review &amp; pay</b><span>Your order reaches us the moment you pay.</span></div><button type="button" class="ck-x" data-x aria-label="Close">&times;</button></div>' +
+    '<div class="ck-b"><div class="ck-items" id="ckItems"></div><div class="ck-tot"><span>Total</span><b id="ckTot"></b></div>' +
+    '<p class="ck-note">If your file needs more work than usual, we message you before starting. You pay the difference only if you agree. Cancel before we start for a full refund.</p>' +
+    '<button type="button" class="ck-pay" id="ckRzp" hidden>Pay <span class="amt"></span> securely</button><button type="button" class="ck-alt" id="ckAlt" hidden>Pay by UPI ID instead</button>' +
+    '<div class="ck-upi" id="ckUpi"><a class="ck-pay" id="ckApp" href="#">Pay <span class="amt"></span> with a UPI app</a>' +
+    '<div class="ck-qrw"><div class="ck-qr" id="ckQr" aria-label="UPI QR code"></div><div class="ck-or"><small>Or scan / pay to this UPI ID</small><div class="ck-id"><span id="ckUpiId"></span><button type="button" id="ckCopy">Copy</button></div></div></div>' +
+    '<label class="ck-utr"><span>After paying, type the 12-digit UPI transaction ID (UTR) from your payment app</span><input id="ckRef" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="12-digit UTR, e.g. 412345678901"></label>' +
+    '<button type="button" class="ck-send" id="ckSend">Send my order <span aria-hidden="true">→</span></button></div>' +
+    '<p class="ck-st" id="ckSt" aria-live="polite"></p><p class="ck-safe">We never ask for your UPI PIN or OTP · files deleted 7 days after delivery</p></div></div>';
+  document.body.appendChild(ck);
+  $('#ckUpiId').textContent = UPI_ID;
+  var ckSt = $('#ckSt'), ckLast = null;
+  function ckOpen() {
+    var o = order();
+    $('#ckItems').innerHTML = o.items.map(function (x) { return '<div><span>' + x[1] + '</span><span>₹' + inr(x[2]) + (x[0] === 'month' ? ' <small>1st month</small>' : '') + '</span></div>'; }).join('') +
+      '<div class="ck-meta"><span>Ready in about ' + o.days + (o.days === 1 ? ' day' : ' days') + '</span><span>' + (ff.files[0] ? '1 file attached' : ($('#lk').value.trim() ? 'File link added' : 'No file yet')) + '</span></div>';
+    $('#ckTot').textContent = '₹' + inr(o.total);
+    $$('.amt', ck).forEach(function (a) { a.textContent = '₹' + inr(o.total); });
+    var link = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=mysortify&am=' + o.total + '.00&cu=INR&tn=' + encodeURIComponent('mysortify order');
+    $('#ckApp').href = link;
+    var qr = $('#ckQr'); qr.innerHTML = '';
+    if (window.qrcode) { try { var q = qrcode(0, 'M'); q.addData(link); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {} }
+    $('#ckRzp').hidden = !RZP_KEY; $('#ckAlt').hidden = !RZP_KEY; $('#ckUpi').hidden = !!RZP_KEY;
+    ckSt.textContent = '';
+    ckLast = document.activeElement;
+    ck.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    setTimeout(function () { $('.ck-x', ck).focus(); }, 60);
+  }
+  function ckClose() { ck.classList.remove('open'); document.documentElement.style.overflow = ''; if (ckLast && ckLast.focus) ckLast.focus(); }
+  $$('[data-x]', ck).forEach(function (x) { x.addEventListener('click', ckClose); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ck.classList.contains('open')) ckClose(); });
+  $('#ckAlt').addEventListener('click', function () { $('#ckUpi').hidden = false; $('#ckAlt').hidden = true; });
+  $('#ckCopy').addEventListener('click', function () { var b = this; function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(UPI_ID).then(done, done); else done(); });
+  $('#sendBtn').addEventListener('click', function () { if (check()) ckOpen(); });
+  function hid(n, v) { var i = qf.querySelector('[name="' + n + '"]'); if (i) i.value = v; }
+  function sendOrder(method, ref) {
+    var o = order();
+    hid('services', o.items.map(function (x) { return x[1] + ' (₹' + inr(x[2]) + ')'; }).join(', '));
+    hid('amount_paid', '₹' + inr(o.total));
+    hid('payment', method + ' · ' + ref);
+    hid('delivery', 'about ' + o.days + (o.days === 1 ? ' day' : ' days'));
+    hid('_subject', 'PAID ₹' + inr(o.total) + ' · ' + svcName() + ' · ' + $('#nm').value.trim());
+    if (!LIVE) { ckSt.textContent = 'Preview only: on mysortify.com this sends your order and file to us.'; window.msLastOrder = new FormData(qf); return; }
+    ckSt.textContent = 'Sending your order…'; $('#ckSend').disabled = true;
+    qf.action = 'https://formsubmit.co/' + ORDER_TO; qf.method = 'POST';
+    HTMLFormElement.prototype.submit.call(qf);
+  }
+  $('#ckSend').addEventListener('click', function () {
+    var ref = $('#ckRef').value.replace(/\s/g, '');
+    if (!/^\d{12}$/.test(ref)) { ckSt.textContent = 'Please enter the 12-digit UPI transaction ID (UTR) shown in your payment app.'; $('#ckRef').focus(); return; }
+    sendOrder('UPI', 'UTR ' + ref);
+  });
+  $('#ckRzp').addEventListener('click', function () {
+    var o = order(), ct = $('#ct').value.trim(), mail = /@/.test(ct);
+    function go() {
+      new window.Razorpay({
+        key: RZP_KEY, amount: o.total * 100, currency: 'INR', name: 'mysortify', description: svcName().slice(0, 250),
+        prefill: { name: $('#nm').value.trim(), email: mail ? ct : '', contact: mail ? '' : ct.replace(/\D/g, '').slice(-10) },
+        notes: { services: svcName().slice(0, 250) }, theme: { color: '#e5484d' },
+        handler: function (r) { sendOrder('Razorpay', r.razorpay_payment_id); },
+        modal: { ondismiss: function () { ckSt.textContent = 'Payment cancelled. Nothing was charged.'; } }
+      }).open();
+    }
+    if (window.Razorpay) return go();
+    ckSt.textContent = 'Opening secure payment…';
+    var sc = document.createElement('script'); sc.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    sc.onload = function () { ckSt.textContent = ''; go(); };
+    sc.onerror = function () { ckSt.textContent = 'Card payment could not open. Please pay by UPI below.'; $('#ckUpi').hidden = false; $('#ckAlt').hidden = true; };
+    document.head.appendChild(sc);
+  });
+  if (/[?&]sent=1/.test(location.search)) {
+    qf.classList.add('done');
+    var ok = document.createElement('div'); ok.className = 'qdone'; ok.setAttribute('role', 'status');
+    ok.innerHTML = '<span class="qd-ic">✓</span><b>Order received</b><p>Thank you. Your order and file have reached us. We will message you on WhatsApp or email, usually the same day.</p>';
+    qf.parentNode.insertBefore(ok, qf);
+  }
 
   /* ================= intro ================= */
   var curtain = document.createElement('div');
@@ -1591,9 +1694,9 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
     $('#estdays').textContent = on.length ? 'from · ready in about ' + days + (days === 1 ? ' day' : ' days') + (mo ? ' · + ₹' + inr(mo) + '/mo' : '') : 'pick a service to start';
     $('#estrows').innerHTML = lines.map(function (l) { return '<div><span>' + l[0] + '</span><span>' + l[1] + '</span></div>'; }).join('');
     var msg = on.length ? 'Hi mysortify, I need a quote for: ' + lines.map(function (l) { return l[0]; }).join(', ') + '. Estimate on the site: from ₹' + inr(one) + (mo ? ' + ₹' + inr(mo) + '/mo' : '') + '.' : 'Hi mysortify, I need help with ';
-    $('#estgo').href = wa(msg); $('#estgo').target = '_blank'; $('#estgo').rel = 'noopener';
   }
   picks.addEventListener('change', updEst);
+  $('#estgo').addEventListener('click', function () { setPicks($$('#picks input:checked').map(function (i) { return i.value; })); });
   $('input[value="clean"]', picks).checked = true; $('input[value="dash"]', picks).checked = true;
   updEst();
 
@@ -1603,7 +1706,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
     ['How much does a small business website cost?', 'A one-page website starts at ₹2,999. A multi-page business website starts at ₹5,999.'],
     ['What files can I send for data cleaning?', 'Excel, CSV, PDF, Word or photos of handwritten registers, up to 7 MB. For bigger files, share a Google Drive or WeTransfer link.'],
     ['How long does it take?', 'Most data and CV work is ready in 1 to 2 days, websites and automation in 3 to 5. Larger jobs can take longer, and we tell you before we start.'],
-    ['How do I pay?', 'By UPI. New customers pay half in advance and the rest on delivery.'],
+    ['How do I pay?', 'Online, when you place your order: UPI, cards or net banking. Cancel before we start for a full refund.'],
     ['Can I ask for changes?', 'Yes. One round of changes is included, and two for a business website. Extra changes are quoted before we start them.'],
     ['Is my data safe?', 'Your files are used only for your job and deleted within 7 days of delivery, or sooner if you ask.']
   ];
@@ -1912,8 +2015,8 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
     if(/are you (a |an )?(bot|ai|human|real|robot|person|machine|chatgpt|claude|gpt)|am i (talking|chatting)|real person|talking to a (bot|human)/.test(q)) return {t:'I am Sorti, the mysortify AI concierge. I can answer questions about our services and prices, and the team looks after your actual order on WhatsApp.'};
     if(/bangalore|bengaluru|kochi|kerala|delhi|mumbai|chennai|hyderabad|india|abroad|overseas|countr(y|ies)|international|dubai|usa|uk\b/.test(q)) return {t:'We work with clients online, so you can reach us from wherever you are. What do you need help with?'};
     if(/where.*(you|based|located|office)|location|address|city/.test(q)) return {t:'We work with clients online, so you can reach us from wherever you are. What do you need help with?'};
-    if(/pay|upi|advance|upfront|payment/.test(q)) return {t:'New customers pay half in advance by UPI and the rest on delivery. The final price is always confirmed before work starts.'};
-    if(/refund|cancel/.test(q)) return {t:'If you cancel before work starts, you get your advance back in full. After work starts, we refund the advance minus the share of work already done, by UPI within 7 working days.'};
+    if(/pay|upi|advance|upfront|payment/.test(q)) return {t:'You pay online when you place your order: UPI, cards or net banking. If a job needs more work, we ask before starting. Cancel before we start for a full refund.'};
+    if(/refund|cancel/.test(q)) return {t:'If you cancel before work starts, you get your advance back in full. After work starts, we refund your payment minus the share of work already done, by UPI within 7 working days.'};
     if(/safe|privacy|secure|confidential|delete/.test(q)) return {t:'Your files are used only for your job and deleted within 7 days of delivery. You can read the full privacy policy at the bottom of the page.'};
     if(/how long|how many days|delivery|turnaround|deadline|time ?line/.test(q)) return {t:'Most CV and data work is ready in 1 to 2 days, and websites and automation in 3 to 5. We confirm the date before we start.'};
     if(/contact|whatsapp|email|call|phone|reach/.test(q)) return {t:'You can message us on WhatsApp or email using the icons at the top of the page, or send a request through the quote form.'};
@@ -1987,19 +2090,19 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
 })();
 </script>
 <div class="pay-bd" id="payBd"></div>
-<div class="pay-m" id="payM" role="dialog" aria-modal="true" aria-label="Pay advance">
- <div class="pay-h"><div><b>Pay your advance</b><span>Half now to start, the rest when you get your work.</span></div><button type="button" class="pay-x" aria-label="Close">&times;</button></div>
+<div class="pay-m" id="payM" role="dialog" aria-modal="true" aria-label="Pay a confirmed quote">
+ <div class="pay-h"><div><b>Pay a confirmed quote</b><span>Already agreed a price with us? Pay it here.</span></div><button type="button" class="pay-x" aria-label="Close">&times;</button></div>
  <div class="pay-b">
   <div class="pay-steps"><span><b>1</b>Pick your service</span><span><b>2</b>Scan or tap to pay</span><span><b>3</b>Send us the screenshot</span></div>
   <select id="paySvc" class="pay-sel" aria-label="Your service"></select>
-  <div class="pay-sum"><div><span>Package price</span><b id="payFull">₹0</b></div><div class="adv"><span>Pay now (50%)</span><b id="payAdv">₹0</b></div></div>
+  <div class="pay-sum"><div><span>Package price</span><b id="payFull">₹0</b></div><div class="adv"><span>Pay now</span><b id="payAdv">₹0</b></div></div>
   <div class="pay-row"><div class="pay-qr" id="payQr" aria-label="UPI QR code for the advance"></div>
    <div class="pay-upi"><span class="pay-hint">Scan with any UPI app. The amount is already filled in.</span>
     <div class="pay-id"><span id="payId"></span><button type="button" id="payCopy">Copy</button></div></div></div>
   <a class="pay-btn pay-p" id="payApp" href="#">Pay with a UPI app</a>
   <a class="pay-btn pay-s" id="payRzp" href="#" target="_blank" rel="noopener noreferrer" hidden>Pay by card or net banking</a>
   <a class="pay-btn pay-s" id="payWa" href="#" target="_blank" rel="noopener noreferrer">I have paid · send screenshot on WhatsApp</a>
-  <div class="pay-sm">Pay only after we confirm your quote. If your confirmed quote is different, pay half of that amount instead and tell us on WhatsApp. We never ask for your UPI PIN or OTP.</div>
+  <div class="pay-sm">Pay only a price we have confirmed with you. If it is different from the one shown, pay that amount and tell us on WhatsApp. We never ask for your UPI PIN or OTP.</div>
  </div>
 </div>
 <script src="/vendor/qrcode.min.js" defer></script>
@@ -2018,12 +2121,12 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   function inr(n){return '₹'+n.toLocaleString('en-IN');}
   function upd(){
     var o=ps.options[ps.selectedIndex];if(!o)return;
-    var full=+o.dataset.price, adv=Math.ceil(full/2), name=o.textContent.split(' · ')[0];
+    var full=+o.dataset.price, adv=full, name=o.textContent.split(' · ')[0];
     document.getElementById('payFull').textContent=inr(full);
     document.getElementById('payAdv').textContent=inr(adv);
-    var link='upi://pay?pa='+encodeURIComponent(UPI)+'&pn=mysortify&am='+adv+'.00&cu=INR&tn='+encodeURIComponent('mysortify advance '+name);
+    var link='upi://pay?pa='+encodeURIComponent(UPI)+'&pn=mysortify&am='+adv+'.00&cu=INR&tn='+encodeURIComponent('mysortify payment '+name);
     app.href=link;app.textContent='Pay '+inr(adv)+' with a UPI app';
-    wa.href=waBase+'?text='+encodeURIComponent('Hi mysortify, I have paid the advance of Rs '+adv+' by UPI for '+name+'. Screenshot attached.');
+    wa.href=waBase+'?text='+encodeURIComponent('Hi mysortify, I have paid Rs '+adv+' by UPI for '+name+'. Screenshot attached.');
     qr.innerHTML='';
     if(window.qrcode){try{var q=qrcode(0,'M');q.addData(link);q.make();qr.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(e){}}
     if(!qr.firstChild){qr.innerHTML='<span style="font-size:11px;color:#111;text-align:center;padding:8px">Use the UPI ID or the button below</span>';}
@@ -2039,7 +2142,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   document.getElementById('payCopy').addEventListener('click',function(){var b=this;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(UPI).then(done,done);}else{done();}});
   Array.prototype.forEach.call(document.querySelectorAll('[data-paynow]'),function(b){b.addEventListener('click',open);});
-  var f=[].filter.call(document.querySelectorAll('footer h4'),function(x){return x.textContent==='Company'})[0];if(f){var fl=document.createElement('button');fl.type='button';fl.className='lk';fl.textContent='Pay your advance';fl.addEventListener('click',open);f.parentNode.appendChild(fl);}
+  var f=[].filter.call(document.querySelectorAll('footer h4'),function(x){return x.textContent==='Company'})[0];if(f){var fl=document.createElement('button');fl.type='button';fl.className='lk';fl.textContent='Pay a confirmed quote';fl.addEventListener('click',open);f.parentNode.appendChild(fl);}
   if(location.hash==='#pay')setTimeout(open,400);
 })();
 </script>
@@ -2078,7 +2181,7 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
   b.addEventListener('click',function(){root.dataset.mode=root.dataset.mode==='light'?'dark':'light';try{localStorage.setItem('ms-theme',root.dataset.mode)}catch(e){}sync();});
 })();
 </script>
-<script src="/site-nav.js" defer></script>
-<script src="/cinema.js" defer></script>
+<script src="/site-nav.js?v=35f5e06f" defer></script>
+<script src="/cinema.js?v=b1a64eb7" defer></script>
 </body>
 </html>

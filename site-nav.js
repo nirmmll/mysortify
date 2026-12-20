@@ -97,7 +97,7 @@
     ['Data clean-up demo', 'Watch a messy sheet sort itself', '/#sort', 'demo example sample before after'],
     ['All services', 'Career, data, dashboards, web', '/#services', 'services list everything what do you do'],
     ['FAQ', 'Prices, timing, payment, privacy', '/#faq', 'faq questions help'],
-    ['Pay your advance', 'Already have a quote? Pay 50% by UPI', 'pay:', 'pay payment upi advance gpay phonepe paytm']
+    ['Pay a confirmed quote', 'Already agreed a price? Pay it here', 'pay:', 'pay payment upi advance gpay phonepe paytm card']
   ];
   var FAQ = [], LEGAL = [];
   function collect() {
