@@ -392,12 +392,22 @@ section{position:relative}
 .qf select:focus,.qf input:focus,.qf textarea:focus{background:#fff;border-color:#0b1200}
 .qf ::placeholder{color:rgba(11,18,0,.45)}
 .qf .send{grid-column:1/-1;display:flex;gap:8px}
-.qf .send button,.qf .send a{flex:1;border:0;padding:14px;border-radius:11px;font:600 14px var(--sans);cursor:pointer;text-align:center;transition:transform .4s var(--ease),box-shadow .4s}
-.qf .send button{background:#0b1200;color:var(--lime)}
-.qf .send a{background:rgba(11,18,0,.08);color:#0b1200;flex:.55}
-.qf .send button:hover,.qf .send a:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
-.qf small{grid-column:1/-1;font-size:12px;color:rgba(11,18,0,.6)}
-.qf small a{text-decoration:underline}
+.qf .send button{flex:1;border:0;padding:14px;border-radius:11px;font:600 14px var(--sans);cursor:pointer;text-align:center;transition:transform .4s var(--ease),box-shadow .4s}
+.qf .send button:first-child{background:#0b1200;color:var(--lime)}
+.qf .send button:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.qf .full{grid-column:1/-1}
+.drop{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:11px;border:1.5px dashed rgba(11,18,0,.3);background:rgba(255,255,255,.35);font-size:13px;color:rgba(11,18,0,.7);cursor:pointer;transition:background .3s,border-color .3s}
+.drop:hover,.drop.over{background:rgba(255,255,255,.7);border-color:#0b1200}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:2px solid #0b1200;outline-offset:2px}
+.drop .dic{width:28px;height:28px;border-radius:8px;background:#0b1200;color:var(--lime);display:grid;place-items:center;font-weight:700;flex:none}
+.drop.has .dic{background:#2f7d1a;color:#fff}
+.ok{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:rgba(11,18,0,.7);line-height:1.45}
+.ok input{width:17px;height:17px;margin:1px 0 0;accent-color:#0b1200;flex:none}
+.lk2{all:unset;text-decoration:underline;cursor:pointer}
+.qf .send .alt{background:rgba(11,18,0,.08);color:#0b1200;flex:.55}
+.qf .st{grid-column:1/-1;margin:0;font-size:13px;font-weight:600;min-height:1em}
+.qf .bad{border-color:#b3261e!important;background:#fff3f2!important}
 @media(max-width:860px){.final{grid-template-columns:1fr}.qf{grid-template-columns:1fr}}
 .status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 0;margin-top:36px;border-top:1px solid var(--line)}
 .status span{display:inline-flex;align-items:center;gap:8px}
@@ -718,20 +728,23 @@ section{position:relative}
   <div class="wrap">
     <div class="final">
       <div class="glass brandcard rv">
-        <svg class="ghost" viewBox="0 0 96 96" aria-hidden="true"><path d="M24 33h48M33 48h30M42 63h12" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
         <div><div class="brand"><svg class="mark"><use href="#mk"/></svg>mysortify</div><p>Data, dashboards, websites and CVs for the work that piles up between your bills.</p></div>
         <div class="socials"><span class="mono">stay in touch</span><div><a href="#" data-wa>whatsapp</a><a href="#" data-mail>email</a></div></div>
       </div>
       <div class="limecta rv d1">
         <span class="mono">what now</span>
         <h2>Pick the task you <em>hate</em> most.</h2>
-        <p>Tell us what it is. We reply with a fixed price and a delivery date, usually the same day.</p>
-        <form class="qf" id="qf">
-          <select id="svcsel" aria-label="Service"></select>
-          <input id="nm" placeholder="Your name" autocomplete="name" aria-label="Your name">
-          <textarea id="nt" placeholder="What do you need? (optional)" aria-label="Notes"></textarea>
-          <div class="send"><button type="submit">Send on WhatsApp →</button><a href="#" data-mail>Email</a></div>
-          <small>Have a file? Attach it in the WhatsApp chat or email, up to 7 MB, or share a Drive / WeTransfer link.</small>
+        <p>Tell us what it is and attach your file. We reply with a fixed price and a delivery date, usually the same day.</p>
+        <form class="qf" id="qf" name="enquiry" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://mysortify.com/?sent=1"><input type="hidden" name="_subject" value="New mysortify request"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <select id="svcsel" name="service" aria-label="Service" class="full"></select>
+          <input id="nm" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
+          <input id="ct" name="contact" placeholder="WhatsApp number or email" autocomplete="tel" aria-label="WhatsApp number or email" required>
+          <textarea id="nt" name="notes" placeholder="What do you need? (optional)" aria-label="Notes"></textarea>
+          <label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">↑</span><span id="ffl"><b>Attach a file</b> · up to 7 MB, or paste a Drive link in notes</span></label>
+          <label class="ok"><input type="checkbox" id="fok" name="consent" required><span>I agree my file can be used to do this work, including with AI tools. See the <button type="button" class="lk2" data-legal>privacy policy</button>.</span></label>
+          <div class="send"><button type="button" id="sendBtn">Send with file →</button><button type="button" id="waBtn" class="alt">WhatsApp</button></div>
+          <p class="st" id="st" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -797,11 +810,38 @@ section{position:relative}
   var sel = $('#svcsel');
   var formList = [['Resume / CV writing', 349], ['LinkedIn profile writing', 449], ['CV and LinkedIn', 699], ['Excel data cleaning', 349], ['Register to Excel', 299], ['Business tracker sheet', 799], ['Monthly business summary', '599/mo'], ['Excel dashboard', 799], ['Power BI report', 1499], ['One-page website', 2999], ['Business website', 5999], ['Workflow automation', 1499]];
   formList.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[0] + ' · from ₹' + (typeof f[1] === 'number' ? inr(f[1]) : f[1]); sel.appendChild(o); });
-  $('#qf').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var m = 'Hi mysortify, I need help with ' + sel.value + '.' + ($('#nm').value ? ' My name is ' + $('#nm').value + '.' : '') + ($('#nt').value ? ' ' + $('#nt').value : '');
-    var a = document.createElement('a'); a.href = wa(m); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  var qf = $('#qf'), st = $('#st'), ff = $('#ff'), drop = $('#drop');
+  var LIVE = location.protocol === 'https:' && !/claude|anthropic|localhost/.test(location.hostname);
+  function check() {
+    var ok = true;
+    ['#nm', '#ct'].forEach(function (id) { var el = $(id), bad = !el.value.trim(); el.classList.toggle('bad', bad); if (bad) ok = false; });
+    if (!ok) { st.textContent = 'Please add your name and a WhatsApp number or email.'; return false; }
+    if (!$('#fok').checked) { st.textContent = 'Please tick the box to agree to how your file is used.'; return false; }
+    if (ff.files[0] && ff.files[0].size > 7 * 1024 * 1024) { st.textContent = 'That file is over 7 MB. Share a Drive or WeTransfer link in the notes instead.'; return false; }
+    st.textContent = ''; return true;
+  }
+  ff.addEventListener('change', function () {
+    var f = ff.files[0];
+    drop.classList.toggle('has', !!f);
+    $('#ffl').innerHTML = f ? '<b>' + f.name.replace(/[<>&]/g, '') + '</b> · ' + (f.size < 102400 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + (f.size > 7340032 ? ' · too big' : '') : '<b>Attach a file</b> · up to 7 MB, or paste a Drive link in notes';
   });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files.length) { ff.files = e.dataTransfer.files; ff.dispatchEvent(new Event('change')); } });
+  $('#sendBtn').addEventListener('click', function () {
+    if (!check()) return;
+    if (!LIVE) { st.textContent = 'Preview only: the form sends once this is on mysortify.com.'; return; }
+    st.textContent = 'Sending…';
+    qf.action = 'https://formsubmit.co/' + BOX; qf.method = 'POST';
+    HTMLFormElement.prototype.submit.call(qf);
+  });
+  $('#waBtn').addEventListener('click', function () {
+    if (!check()) return;
+    var m = 'Hi mysortify, I would like a quote.\nService: ' + sel.value + '\nName: ' + $('#nm').value + '\nContact: ' + $('#ct').value + ($('#nt').value ? '\nNotes: ' + $('#nt').value : '') + (ff.files[0] ? '\n(I have a file to send.)' : '');
+    var l = document.createElement('a'); l.href = wa(m); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove();
+  });
+  qf.addEventListener('submit', function (e) { e.preventDefault(); $('#sendBtn').click(); });
+  if (/[?&]sent=1/.test(location.search)) { st.textContent = 'Thank you. We have your request and will reply soon.'; }
   var PICK = { cv: 'Resume / CV writing', clean: 'Excel data cleaning', dash: 'Excel dashboard', web: 'Business website' };
   $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { sel.value = PICK[a.dataset.pick]; }); });
 
