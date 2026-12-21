@@ -28,3 +28,44 @@
   // "Pay a confirmed quote" on pages without the pay window goes to the home page
   if (!d.getElementById('payM')) $$('[data-paylink]').forEach(function (a) { a.href = '/#pay'; });
 })();
+
+/* sample-work carousel: swipe or drag; moves on its own, pauses while touched and resumes a few seconds later */
+(function () {
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('[data-carousel]'), function (root) {
+    var tr = root.querySelector('.cr-track'), cards = [].slice.call(tr.children), dots = root.querySelector('.cr-dots');
+    if (!cards.length) return;
+    var EVERY = 3500, RESUME = 4000, resumeAt = 0, hover = false, visible = true, dragging = false;
+    function stepW() { var a = cards[0].getBoundingClientRect(), b = cards[1] ? cards[1].getBoundingClientRect() : a; return (b.left - a.left) || a.width; }
+    function maxL() { return tr.scrollWidth - tr.clientWidth; }
+    function idx() { return Math.min(cards.length - 1, Math.round(tr.scrollLeft / stepW())); }
+    function go(i) { var m = maxL(); var x = Math.max(0, Math.min(m, i * stepW())); tr.scrollTo({ left: x, behavior: RM ? 'auto' : 'smooth' }); }
+    function next(manual) { if (manual) hold(); if (tr.scrollLeft >= maxL() - 4) go(0); else go(idx() + 1); }
+    function prev() { hold(); if (tr.scrollLeft <= 4) go(cards.length - 1); else go(idx() - 1); }
+    function hold() { resumeAt = Date.now() + RESUME; }
+    // dots
+    cards.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Sample ' + (i + 1)); b.addEventListener('click', function () { hold(); go(i); }); dots.appendChild(b); });
+    var dbs = [].slice.call(dots.children);
+    function mark() { var i = tr.scrollLeft >= maxL() - 4 ? Math.max(idx(), dbs.length - 1 - Math.round((maxL() - tr.scrollLeft) / stepW())) : idx();
+      // when the last cards are all on screen, light the last dot
+      if (tr.scrollLeft >= maxL() - 4) i = dbs.length - 1;
+      dbs.forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-current', j === i ? 'true' : 'false'); }); }
+    tr.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true }); mark();
+    var pv = root.querySelector('[data-prev]'), nx = root.querySelector('[data-next]');
+    if (pv) pv.addEventListener('click', prev); if (nx) nx.addEventListener('click', function () { next(true); });
+    // pause while the visitor is touching, hovering or using the keyboard
+    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (e) { tr.addEventListener(e, hold, { passive: true }); });
+    ['pointerup', 'touchend', 'pointercancel'].forEach(function (e) { tr.addEventListener(e, hold, { passive: true }); });
+    root.addEventListener('mouseenter', function () { hover = true; }); root.addEventListener('mouseleave', function () { hover = false; hold(); });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); next(true); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); } });
+    // drag with a mouse (touch screens swipe natively)
+    var sx = 0, sl = 0, moved = false;
+    tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; dragging = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; });
+    addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; tr.classList.add('drag'); } if (moved) tr.scrollLeft = sl - dx; });
+    addEventListener('pointerup', function () { if (!dragging) return; dragging = false; if (moved) { tr.classList.remove('drag'); go(idx()); hold(); } });
+    tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // only move while on screen and the tab is open
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .35 }).observe(tr);
+    if (!RM) setInterval(function () { if (!visible || hover || dragging || document.hidden || Date.now() < resumeAt) return; next(false); }, EVERY);
+  });
+})();

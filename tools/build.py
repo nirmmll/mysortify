@@ -183,7 +183,6 @@ def build_home():
 <section class="hero"><div class="wrap">
   <div class="hero-g">
     <div>
-      <span class="kick">Fixed-price help · India</span>
       <h1>The messy work, <em>sorted.</em></h1>
       <p class="lead">CVs, clean Excel data, dashboards and websites for job seekers and small businesses. You see the full price before you pay, and most jobs are ready in one or two days.</p>
       <div class="cta"><a class="btn p" href="#order">Start an order {I['arrow']}</a><a class="btn s" href="#services">See services &amp; prices</a></div>
@@ -202,9 +201,38 @@ def build_home():
 </div></section>
 
 <section class="sec alt" id="services"><div class="wrap">
-  <div class="head"><span class="kick">Services &amp; prices</span><h2>Pick what you need. <em>The price is right there.</em></h2><p class="lead">Starting prices for every job. Your final price depends on file size and how much work is needed, and you approve it before anything begins.</p></div>
+  <div class="head"><span class="kick">Services &amp; prices</span><h2>Pick what you need. <em>The price is right there.</em></h2><p class="lead">Starting prices for every job. Your final price depends on file size and how much work is needed, and you approve it before anything begins. Tap what you need, then press Order now.</p></div>
   <div class="svc-g">{services_html()}</div>
   <p class="note">One round of changes included (two for a business website). Not sure which one? <a href="#" data-wa target="_blank" rel="noopener" style="color:var(--red-d);font-weight:600">Ask on WhatsApp</a>.</p>
+</div></section>
+
+<section class="sec tight" id="work"><div class="wrap" data-carousel>
+  <div class="cr-head"><div class="head"><span class="kick">Sample work</span><h2>See what you <em>get.</em></h2><p class="lead">Examples of each service. Swipe through, or tap a sample to order it.</p></div>
+    <div class="cr-nav"><button type="button" data-prev aria-label="Previous sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Next sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="cr-track" role="region" aria-label="Sample work, scrolls sideways" tabindex="0">
+    <article class="wk"><div class="wk-m m-cv" aria-hidden="true"><div class="cvp"><b>Priya Sharma</b><span>Data Analyst · Bengaluru · priya@mail.com</span><div class="sx">Summary</div><i style="width:96%"></i><i style="width:78%"></i><div class="sx">Experience</div><div class="rw">Analyst, Retail Co.<em>2023–26</em></div><i style="width:92%"></i><i style="width:70%"></i><div class="rw">Intern, FinServe<em>2022</em></div><i style="width:84%"></i><div class="sx">Skills</div><div class="ch"><span>SQL</span><span>Power BI</span><span>Excel</span><span>Python</span></div></div><div class="ats">ATS score<b>92</b></div></div>
+      <div class="wk-c"><span class="tg" style="color:var(--red-d)">CV writing</span><h3>A CV that gets read</h3><p>One clean column that job portals can read, with results first.</p><div class="wf"><span>from ₹349</span><a href="/?order=cv#order">Order this →</a></div></div></article>
+    <article class="wk"><div class="wk-m m-li" aria-hidden="true"><div class="lip"><div class="bn"></div><div class="av">PS</div><div class="bd"><b>Priya Sharma</b><div class="hl">Data Analyst | SQL · Power BI · Excel | Turning messy data into clear decisions</div><div class="mt">Bengaluru · 500+ connections</div><span class="ow">● Open to work</span><i style="width:94%"></i><i style="width:76%"></i></div></div></div>
+      <div class="wk-c"><span class="tg" style="color:var(--blue)">LinkedIn profile</span><h3>A profile recruiters understand</h3><p>Headline, About and experience written for you. No password needed.</p><div class="wf"><span>from ₹449</span><a href="/?order=li#order">Order this →</a></div></div></article>
+    <article class="wk"><div class="wk-m m-dash" aria-hidden="true"><div class="dbp"><div class="kp"><div><small>Sales</small><b>₹4.8L</b> <em>▲12%</em></div><div><small>Bills</small><b>1,284</b> <em>▲8%</em></div><div><small>Margin</small><b>32%</b></div></div>
+      <svg viewBox="0 0 270 120"><g fill="#c9d6fb"><rect x="8" y="62" width="22" height="48" rx="4"/><rect x="40" y="48" width="22" height="62" rx="4"/><rect x="72" y="56" width="22" height="54" rx="4"/><rect x="104" y="36" width="22" height="74" rx="4"/><rect x="136" y="44" width="22" height="66" rx="4"/><rect x="168" y="26" width="22" height="84" rx="4"/><rect x="200" y="32" width="22" height="78" rx="4"/></g><rect x="232" y="12" width="22" height="98" rx="4" fill="#3d6df2"/><path d="M19 70 L51 58 L83 62 L115 44 L147 50 L179 32 L211 36 L243 18" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="110.5" x2="270" y2="110.5" stroke="#e4e1da"/></svg></div></div>
+      <div class="wk-c"><span class="tg" style="color:var(--blue)">Excel dashboard</span><h3>Your numbers on one screen</h3><p>Sales, stock and dues in charts that update when you add rows.</p><div class="wf"><span>from ₹799</span><a href="/?order=dash#order">Order this →</a></div></div></article>
+    <article class="wk"><div class="wk-m m-cl" aria-hidden="true">
+      <div class="tbm bad"><div class="th"><span>Before</span><span>4 problems</span></div><div class="r"><span class="x">ravi KUMAR</span><span class="x">12/3/24</span><span class="x">1.2k</span></div><div class="r"><span>Meena s</span><span class="x">3-4-2024</span><span class="x">—</span></div><div class="r dup"><span>ravi KUMAR</span><span>12/3/24</span><span>1.2k</span></div></div>
+      <span class="dn">↓ sorted</span>
+      <div class="tbm good"><div class="th"><span>After</span><span>clean</span></div><div class="r"><span>Ravi Kumar</span><span>12 Mar 2024</span><span>₹1,200</span></div><div class="r"><span>Meena S</span><span>03 Apr 2024</span><span>₹860</span></div></div></div>
+      <div class="wk-c"><span class="tg" style="color:var(--green)">Data clean-up</span><h3>Messy sheets, sorted out</h3><p>Duplicates removed, dates and names fixed, blanks filled from your bills.</p><div class="wf"><span>from ₹299</span><a href="/?order=clean#order">Order this →</a></div></div></article>
+    <article class="wk"><div class="wk-m m-web" aria-hidden="true"><div class="brp"><div class="bar"><i></i><i></i><i></i><span>sharmadental.in</span></div><div class="nv">Sharma Dental <em>Services · Timings · Contact</em></div><div class="hr"><div><b>Gentle care for the whole family</b><p>Open all week · Koramangala</p><span class="bk">Book a visit</span></div><div class="ph"></div></div><div class="st3"><div></div><div></div><div></div></div></div></div>
+      <div class="wk-c"><span class="tg" style="color:#b9770e">Website</span><h3>A site that brings customers</h3><p>Mobile-friendly pages with your prices, photos and a WhatsApp button.</p><div class="wf"><span>from ₹2,999</span><a href="/?order=one#order">Order this →</a></div></div></article>
+    <article class="wk"><div class="wk-m m-auto" aria-hidden="true">
+      <div class="nd"><i style="background:#6a4fd1">F</i><div><b>New form entry</b><small>Customer books a slot</small></div><span class="ok">✓</span></div><div class="ln"></div>
+      <div class="nd"><i style="background:#1f9d63">S</i><div><b>Added to your sheet</b><small>Row 214 · Bookings</small></div><span class="ok">✓</span></div><div class="ln"></div>
+      <div class="nd"><i style="background:#25a366">W</i><div><b>Reminder sent</b><small>Day before, 9:00 am</small></div><span class="ok">✓</span></div>
+      <span class="runs">Runs on its own, every day</span></div>
+      <div class="wk-c"><span class="tg" style="color:#6a4fd1">Automation</span><h3>Stop repeating the same task</h3><p>Forms, sheets, emails and reminders that run without you.</p><div class="wf"><span>from ₹1,499</span><a href="/?order=auto#order">Order this →</a></div></div></article>
+  </div>
+  <div class="cr-dots" role="tablist" aria-label="Choose a sample"></div>
+  <p class="cr-note">Samples use made-up names and numbers.</p>
 </div></section>
 
 <section class="sec" id="how"><div class="wrap">
@@ -232,9 +260,9 @@ def build_home():
   <form class="form" id="qf" name="order" enctype="multipart/form-data" novalidate>
     <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mysortify.com/?sent=1#order"><input type="hidden" name="_subject" value="New mysortify order"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="services"><input type="hidden" name="amount_paid"><input type="hidden" name="payment"><input type="hidden" name="delivery">
-    <div class="fh"><i>1</i>Choose your service <small>tap one or more</small></div>
+    <div class="fh"><i>1</i>Your services <small>picked above</small></div>
     <div class="svcgrid" id="svcgrid" role="group" aria-label="Services"></div>
-    <div class="fh"><i>2</i>Add your file <small>optional</small></div>
+    <div class="fh" id="fstep2"><i>2</i>Add your file <small>optional</small></div>
     <div class="dropw" id="dropw"><label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">{I['up']}</span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label><button type="button" class="ffx" id="ffx" hidden aria-label="Remove attached file">✕ Remove</button></div>
     <input id="lk" name="file_link" class="fld" placeholder="Or paste a Google Drive link" aria-label="Google Drive or other file link" inputmode="url">
     <div class="fh"><i>3</i>Your details</div>
@@ -290,21 +318,26 @@ def build_home():
   var FN='https://ahxhvjnllkckxvipyjgy.supabase.co/functions/v1/';
   var LIVE=/(^|\\.)mysortify\\.com$/.test(location.hostname);
   var qf=$('#qf'),grid=$('#svcgrid'),picked=[];
-  OS.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='sv';b.dataset.v=o[0];b.setAttribute('aria-pressed','false');
-    b.innerHTML='<b></b><span></span>';b.firstChild.textContent=o[1];b.lastChild.textContent=inr(o[2])+(o[0]==='month'?'/mo':'');
-    b.addEventListener('click',function(){toggle(o[0])});grid.appendChild(b)});
+  // services are picked by tapping rows in the price cards
+  $$('.svc .item').forEach(function(it){var n=it.querySelector('b').textContent;var o=OS.filter(function(x){return x[1]===n})[0];if(!o)return;
+    it.dataset.v=o[0];it.setAttribute('role','button');it.tabIndex=0;it.setAttribute('aria-pressed','false');
+    it.addEventListener('click',function(){toggle(o[0])});it.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(o[0])}})});
   function toggle(k){var i=picked.indexOf(k);if(i<0)picked.push(k);else picked.splice(i,1);sync()}
   function order(){var items=picked.map(function(k){return OBY[k]});var total=items.reduce(function(a,o){return a+o[2]},0);var d=items.reduce(function(a,o){return Math.max(a,o[3])},0);return {items:items,total:total,days:d}}
   function svcName(){return order().items.map(function(o){return o[1]}).join(', ')}
-  function sync(){$$('.sv',grid).forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.dataset.v)>=0?'true':'false')});
+  function sync(){$$('.svc .item[data-v]').forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.dataset.v)>=0?'true':'false')});
+    grid.innerHTML='';
+    if(!picked.length){var e=document.createElement('p');e.className='pk-none';e.innerHTML='No service picked yet. <a href="#services">Pick one in Services &amp; prices</a>';grid.appendChild(e)}
+    picked.forEach(function(k){var o=OBY[k],r=document.createElement('div');r.className='pk';r.innerHTML='<b></b><span></span><button type="button">✕</button>';r.children[0].textContent=o[1];r.children[1].textContent=inr(o[2])+(k==='month'?'/mo':'');r.children[2].setAttribute('aria-label','Remove '+o[1]);r.children[2].addEventListener('click',function(){toggle(k)});grid.appendChild(r)});
+    if(picked.length){var a=document.createElement('a');a.className='lnk pk-add';a.href='#services';a.textContent='+ Add or change services';grid.appendChild(a)}
     var o=order();$('#qTot').textContent=inr(o.total);$('#qDays').textContent=o.items.length?('Ready in about '+o.days+(o.days===1?' day':' days')):'Pick a service to see the price';if(o.items.length)$('#st').textContent=''}
   var qo=(location.search.match(/[?&]order=([a-z,]+)/)||[])[1];
-  if(qo){qo.split(',').forEach(function(k){if(OBY[k]&&picked.indexOf(k)<0)picked.push(k)});sync()}
+  if(qo){qo.split(',').forEach(function(k){if(OBY[k]&&picked.indexOf(k)<0)picked.push(k)})}sync();
   // "Order now" buttons on this page: pick the service and jump to the form, no reload
   $$('a[href^="/?order="]').forEach(function(a){a.addEventListener('click',function(e){var k=(a.getAttribute('href').match(/order=([a-z,]+)/)||[])[1];if(!k)return;e.preventDefault();
-    k.split(',').forEach(function(x){if(OBY[x]&&picked.indexOf(x)<0)picked.push(x)});sync();
+    var card=a.closest('.svc');if(!(card&&$$('.item[aria-pressed=true]',card).length))k.split(',').forEach(function(x){if(OBY[x]&&picked.indexOf(x)<0)picked.push(x)});sync();
     try{history.replaceState(null,'','/?order='+picked.join(',')+'#order')}catch(_){}
-    $('#order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
+    $('#fstep2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
   var ff=$('#ff'),drop=$('#drop');
   function showFile(){var f=ff.files[0],w=$('#dropw'),x=$('#ffx');w.classList.remove('has');x.hidden=true;
     if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
@@ -316,7 +349,7 @@ def build_home():
   ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop'&&ev.dataTransfer.files.length){try{ff.files=ev.dataTransfer.files;showFile()}catch(x){}}})});
   function validContact(c){return /@.+\\./.test(c)||c.replace(/\\D/g,'').length>=10}
   function check(){var st=$('#st');$$('.fld').forEach(function(f){f.classList.remove('bad')});
-    if(!picked.length){st.textContent='Please choose at least one service.';grid.scrollIntoView({block:'center'});return false}
+    if(!picked.length){st.textContent='Please pick at least one service in Services & prices.';$('#services').scrollIntoView({block:'start'});return false}
     if(!$('#nm').value.trim()){st.textContent='Please add your name.';$('#nm').classList.add('bad');$('#nm').focus();return false}
     if(!validContact($('#ct').value.trim())){st.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#ct').classList.add('bad');$('#ct').focus();return false}
     if(!$('#fok').checked){st.textContent='Please tick the box to agree to how we use your file.';return false}
