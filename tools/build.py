@@ -37,7 +37,7 @@ I = {  # small stroke icons
  'lock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
  'refund': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>',
 }
-MARK = '<svg class="mk" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#e5484d"/><path d="M24 33h48M33 48h30M42 63h12" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>'
+MARK = '<svg class="mk" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#0b132b"/><path d="M24 33h48M33 48h30M42 63h12" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>'
 
 def threads(seed=4, w=1160, h=120, n=11):
     """messy curves on the left that settle into neat parallel lines on the right"""
@@ -96,7 +96,7 @@ def page(head_seo, body, extra_head='', scripts=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#f3f1eb">
+<meta name="theme-color" content="#f4f0e7">
 <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -136,7 +136,7 @@ DESC = {
 }
 
 CATS = [
- ('career', 'Career', 'CVs and LinkedIn profiles', 'cv', '#fdecec', '#cf363c', [
+ ('career', 'Career', 'CVs and LinkedIn profiles', 'cv', '#e5ebf2', '#3a506b', [
    ('cv', 'Resume / CV writing', 'ATS-friendly, matched to the job', 349, 1, '/cv-writing/'),
    ('li', 'LinkedIn profile', 'Headline, About and experience', 449, 2, '/linkedin-profile/'),
    ('cvli', 'CV + LinkedIn', 'Both together, saves ₹99', 699, 2, '/cv-writing/')]),
@@ -192,7 +192,7 @@ def band(title, sub, order='/#order'):
     return f'''<section class="sec tight"><div class="wrap"><div class="band">
 <div><h2>{title}</h2><p>{sub}</p></div>
 <div class="cta"><a class="btn p" href="{order}">Start an order {I['arrow']}</a><a class="btn s" href="#" data-wa target="_blank" rel="noopener">{I['wa']}WhatsApp us</a></div>
-<svg class="bt" viewBox="0 0 460 200" aria-hidden="true"><g fill="none" stroke-width="1.5">{''.join(f'<path d="M0 {20+i*17} C120 {200-i*15}, 200 {10+i*12}, 300 {96+i*3} L460 {96+i*3}" stroke="{["#e5484d","#ffffff","#3d6df2"][i%3]}" opacity=".5"/>' for i in range(8))}</g></svg>
+<svg class="bt" viewBox="0 0 460 200" aria-hidden="true"><g fill="none" stroke-width="1.5">{''.join(f'<path d="M0 {20+i*17} C120 {200-i*15}, 200 {10+i*12}, 300 {96+i*3} L460 {96+i*3}" stroke="{["#9fb7d4","#ffffff","#3a506b"][i%3]}" opacity=".5"/>' for i in range(8))}</g></svg>
 </div></div></section>'''
 
 # ---------------- home ----------------
@@ -235,7 +235,7 @@ def build_home():
     <article class="wk"><div class="wk-m m-li" aria-hidden="true"><div class="lip"><div class="bn"></div><div class="av">PS</div><div class="bd"><b>Priya Sharma</b><div class="hl">Data Analyst | SQL · Power BI · Excel | Turning messy data into clear decisions</div><div class="mt">Bengaluru · 500+ connections</div><span class="ow">● Open to work</span><i style="width:94%"></i><i style="width:76%"></i></div></div></div>
       <div class="wk-c"><span class="tg" style="color:var(--blue)">LinkedIn profile</span><h3>A profile recruiters understand</h3><p>A headline, About and experience that position you for the roles you want, using the words recruiters search for.</p><div class="wf"><span>from ₹449</span><a href="/?order=li#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-dash" aria-hidden="true"><div class="dbp"><div class="kp"><div><small>Sales</small><b>₹4.8L</b> <em>▲12%</em></div><div><small>Bills</small><b>1,284</b> <em>▲8%</em></div><div><small>Margin</small><b>32%</b></div></div>
-      <svg viewBox="0 0 270 120"><g fill="#c9d6fb"><rect x="8" y="62" width="22" height="48" rx="4"/><rect x="40" y="48" width="22" height="62" rx="4"/><rect x="72" y="56" width="22" height="54" rx="4"/><rect x="104" y="36" width="22" height="74" rx="4"/><rect x="136" y="44" width="22" height="66" rx="4"/><rect x="168" y="26" width="22" height="84" rx="4"/><rect x="200" y="32" width="22" height="78" rx="4"/></g><rect x="232" y="12" width="22" height="98" rx="4" fill="#3d6df2"/><path d="M19 70 L51 58 L83 62 L115 44 L147 50 L179 32 L211 36 L243 18" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="110.5" x2="270" y2="110.5" stroke="#e4e1da"/></svg></div></div>
+      <svg viewBox="0 0 270 120"><g fill="#c9d6fb"><rect x="8" y="62" width="22" height="48" rx="4"/><rect x="40" y="48" width="22" height="62" rx="4"/><rect x="72" y="56" width="22" height="54" rx="4"/><rect x="104" y="36" width="22" height="74" rx="4"/><rect x="136" y="44" width="22" height="66" rx="4"/><rect x="168" y="26" width="22" height="84" rx="4"/><rect x="200" y="32" width="22" height="78" rx="4"/></g><rect x="232" y="12" width="22" height="98" rx="4" fill="#3d6df2"/><path d="M19 70 L51 58 L83 62 L115 44 L147 50 L179 32 L211 36 L243 18" fill="none" stroke="#0b132b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="110.5" x2="270" y2="110.5" stroke="#e4e1da"/></svg></div></div>
       <div class="wk-c"><span class="tg" style="color:var(--blue)">Excel dashboard</span><h3>Your numbers on one screen</h3><p>A clear view of sales, stock and dues, built on your own data and refreshed the moment new rows are added.</p><div class="wf"><span>from ₹799</span><a href="/?order=dash#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-cl" aria-hidden="true">
       <div class="tbm bad"><div class="th"><span>Before</span><span>4 problems</span></div><div class="r"><span class="x">ravi KUMAR</span><span class="x">12/3/24</span><span class="x">1.2k</span></div><div class="r"><span>Meena s</span><span class="x">3-4-2024</span><span class="x">—</span></div><div class="r dup"><span>ravi KUMAR</span><span>12/3/24</span><span>1.2k</span></div></div>
@@ -299,7 +299,7 @@ def build_home():
   {faq_html(faq)}
 </div></section>
 
-{band('Have a messy file? <em style="color:#ff8a8e">Send it over.</em>', 'Fixed price shown first. Most jobs ready in 1–2 days.')}
+{band('Have a messy file? <em style="color:#9fb7d4">Send it over.</em>', 'Fixed price shown first. Most jobs ready in 1–2 days.')}
 
 <!-- service details -->
 <div class="mb" id="detBd"></div>
@@ -392,7 +392,7 @@ def build_home():
     btn.disabled=true;stEl.style.color='var(--mut)';stEl.textContent='Opening secure checkout…';
     Promise.all([loadRzp(),post('start-order',body)]).then(function(r){var o=r[1];
       new window.Razorpay({key:o.key,order_id:o.razorpay_order_id,amount:o.amount,currency:'INR',name:'mysortify',description:String(o.label||'').slice(0,250),
-        prefill:prefill,notes:{order_no:'MS-'+o.order_no},theme:{color:'#e5484d'},
+        prefill:prefill,notes:{order_no:'MS-'+o.order_no},theme:{color:'#0b132b'},
         handler:function(p){stEl.textContent='Confirming your payment…';
           post('verify-payment',p).then(function(v){done(p.razorpay_payment_id,v.order_no||o.order_no)}).catch(function(){done(p.razorpay_payment_id,o.order_no,true)})},
         modal:{ondismiss:function(){btn.disabled=false;stEl.style.color='';stEl.textContent='Payment cancelled. Nothing was charged.'}}}).open();
@@ -495,7 +495,7 @@ def build_service(slug, d):
 <section class="sec"><div class="wrap"><div class="head c"><span class="kick">How it works</span><h2>Four steps. <em>No surprises.</em></h2></div>{steps_html()}</div></section>
 <section class="sec alt"><div class="wrap"><div class="head c"><span class="kick">FAQ</span><h2>Questions</h2><p class="lead">Still unsure? Ask on WhatsApp and we reply the same day.</p></div>{faq_html(faq_from_ld(src))}</div></section>
 <section class="sec tight"><div class="wrap"><div class="head"><span class="kick">Other services</span><h2 style="font-size:clamp(26px,3vw,34px)">Need something else?</h2></div><div class="more">{others}</div></div></section>
-{band(f'Ready to start? <em style="color:#ff8a8e">It takes a minute.</em>', 'Pick the service, add your file, see the price, pay. That is it.', f'/?order={d["order"]}#order')}'''
+{band(f'Ready to start? <em style="color:#9fb7d4">It takes a minute.</em>', 'Pick the service, add your file, see the price, pay. That is it.', f'/?order={d["order"]}#order')}'''
     open(slug + '/index.html', 'w').write(page(seo_head(src), body))
 
 
