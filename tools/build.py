@@ -498,8 +498,20 @@ def build_service(slug, d):
 {band(f'Ready to start? <em style="color:#ff8a8e">It takes a minute.</em>', 'Pick the service, add your file, see the price, pay. That is it.', f'/?order={d["order"]}#order')}'''
     open(slug + '/index.html', 'w').write(page(seo_head(src), body))
 
+
+FIXES=[("Fixed price, shown first","Price shown before you pay"),("Fixed price shown first.","Price agreed before we start."),
+("Fixed prices · ","Price agreed first · "),("<em>at a fixed price.</em>","<em>priced up front.</em>"),
+("Fixed price, price confirmed before we start.","Price confirmed before we start."),
+('font-weight:600">Fixed price</span>','font-weight:600">Agreed price</span>'),
+("Fixed-price CV writing","CV writing"),(" Fixed price. "," Price agreed before we start. "),("Fixed price, sent to you before any work begins.","Price sent to you before any work begins."),
+("fixed price from ","from "),("Fixed price from ","From "),(", fixed price,",","),(" at a fixed price"," with a clear price up front"),(" fixed price"," clear price"),("Fixed price","Clear price")]
+def defix(f):
+    t=open(f).read()
+    for a,b in FIXES: t=t.replace(a,b)
+    open(f,'w').write(t)
 build_home()
 for s, d in SP.items(): build_service(s, d)
+for f in ['index.html']+[k+'/index.html' for k in SP]: defix(f)
 import hashlib
 ver = hashlib.md5(open('site.css','rb').read() + open('site.js','rb').read()).hexdigest()[:8]
 for f in ['index.html'] + [s + '/index.html' for s in SP]:

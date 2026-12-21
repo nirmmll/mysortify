@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Your account · mysortify</title>
-<meta name="claude:search" content="Customer account for mysortify, a fixed-price service for CVs, dashboards and websites. Customers sign in with email and password or pay with just an order number, see each order's progress tracker, quote and amount due, and pay the 50% advance and balance through Razorpay. Dark navy with red accents, like a shop's my-orders page.">
+<meta name="claude:search" content="Customer account for mysortify, a service for CVs, dashboards and websites. Customers sign in with email and password or pay with just an order number, see each order's progress tracker, quote and amount due, and pay the 50% advance and balance through Razorpay. Dark navy with red accents, like a shop's my-orders page.">
 <meta name="theme-color" content="#060913">
 <script>try{var t=localStorage.getItem("ms-theme");if(t==="light"||t==="dark")document.documentElement.dataset.mode=t}catch(e){}</script>
 <style>
@@ -291,8 +291,8 @@ function renderPortal(){
   ${orders.map(o=>{const at=AT[o.status]??-1,d=dueNow(o),b=SB[o.status]||['',''];return `<article class="card ord">
     <div class="oh"><h2>${esc(o.service_name)}</h2><span class="no">#MS-${esc(o.order_no)}</span><span class="sp"></span><span class="badge ${b[1]}">${b[0]}</span></div>
     ${o.status==='cancelled'?'':`<div class="track">${STEPS.map((l,i)=>`<div class="tk ${i<=at?'done':''} ${i===at?'cur':''}">${l}</div>`).join('')}</div>`}
-    <div class="money"><div><span>${o.quote?'Fixed quote':'Starting price'}</span><b>${inr(total(o))}</b></div><div><span>Paid</span><b>${inr(paid(o))}</b></div><div class="now"><span>${d?(!o.advance_paid?'Advance due now (50%)':'Balance due now'):'Due now'}</span><b>${inr(d)}</b></div></div>
-    <div class="oa"><span class="note">${o.status==='new'?'We\u2019re preparing your fixed quote. You\u2019ll get it on WhatsApp, usually the same day.':o.status==='quoted'?'Pay the 50% advance and we start right away.':o.status==='delivered'&&!o.balance_paid?'Your work is ready. Pay the balance to close the order.':o.status==='delivered'?'Paid in full. Thank you!':'We\u2019re working on it. The balance is due on delivery.'} <span style="color:var(--mut2)">· ordered ${fdate(o.created_at)}</span></span>
+    <div class="money"><div><span>${o.quote?'Your quote':'Starting price'}</span><b>${inr(total(o))}</b></div><div><span>Paid</span><b>${inr(paid(o))}</b></div><div class="now"><span>${d?(!o.advance_paid?'Advance due now (50%)':'Balance due now'):'Due now'}</span><b>${inr(d)}</b></div></div>
+    <div class="oa"><span class="note">${o.status==='new'?'We\u2019re preparing your quote. You\u2019ll get it on WhatsApp, usually the same day.':o.status==='quoted'?'Pay the 50% advance and we start right away.':o.status==='delivered'&&!o.balance_paid?'Your work is ready. Pay the balance to close the order.':o.status==='delivered'?'Paid in full. Thank you!':'We\u2019re working on it. The balance is due on delivery.'} <span style="color:var(--mut2)">· ordered ${fdate(o.created_at)}</span></span>
     ${d?`<button class="btn red sm" type="button" data-pay="${esc(o.id)}">Pay ${inr(d)}</button>`:''}<a class="btn sm ghost" href="https://wa.me/916238923054?text=${encodeURIComponent('Hi mysortify, about my order #MS-'+o.order_no)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
   </article>`;}).join('')}
   <section class="card hist"><h3>Payment history</h3>${pays.length?pays.map(([dt,o,tp,a])=>`<div class="hrow"><div>${tp} · #MS-${esc(o.order_no)} ${esc(o.service_name)}</div><span>${fdate(dt)}</span><b>${inr(a)}</b></div>`).join(''):'<p style="color:var(--mut);margin:0">No payments yet.</p>'}</section>`;
