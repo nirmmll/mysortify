@@ -70,7 +70,7 @@ def header():
 </div><nav class="mnav" id="mnav" aria-label="Mobile">{mlinks}</nav></header>'''
 
 LEGAL = {
- 'Terms of service': ['Services: data work, websites, automation, CVs and LinkedIn profiles.', 'Prices shown are base prices. If your work needs more, we tell you before starting.', 'You pay the full price when you place your order. If your work needs more, we tell you before starting and you pay the difference only if you agree.', 'The number of revision rounds is shown for each service.', 'You confirm you have the right to share your files. Keep your own copy.', 'We work from the details you give us. We cannot promise jobs, interviews or sales.', 'Indian law applies.'],
+ 'Terms of service': ['Services: data work, websites, automation, CVs and LinkedIn profiles.', 'Prices shown are base prices. If your work needs more, we tell you before starting.', 'You pay the full price when you place your order. If your work needs more, we tell you before starting and you pay the difference only if you agree.', 'The number of revision rounds is shown for each service.', 'Websites: the domain name, hosting, business email, paid themes or plugins, stock photos and payment gateway fees are not included in our price. They are bought in your name and paid at actual cost, and prices vary by provider.', 'You confirm you have the right to share your files. Keep your own copy.', 'We work from the details you give us. We cannot promise jobs, interviews or sales.', 'Indian law applies.'],
  'Refunds & cancellation': ['Cancel before work starts: full refund.', 'Cancel after work starts: we refund your payment minus the share of work already done.', 'If the delivery does not match what we agreed and we cannot fix it, we refund what you paid.', 'Approved refunds are sent by UPI within 7 working days.'],
  'Privacy policy': ['We collect your name, number, message and file only to do your work and contact you.', 'Your file may be processed with AI tools. Our website host and messaging services process what you send.', 'We do not sell your details or share your work with other customers.', 'We delete your file within 7 days of delivery, or sooner if you ask.', 'Questions or deletion requests: use the Email link on this site.'],
 }
@@ -150,6 +150,7 @@ def services_html():
         first = items[0]
         cards.append(f'''<article class="svc" id="s-{cid}"><div class="svc-top"><div class="svc-ic" style="background:{bg};color:{fg}">{I[ic]}</div><div><h3>{name}</h3><small>{sub}</small></div></div>
 <div class="items">{rows}</div>
+{'<p class="xn">Domain, hosting, business email and any paid themes, plugins or photos are extra, paid at actual cost. Prices vary by provider.</p>' if cid=='web' else ''}
 <div class="svc-f"><a class="btn d sm" href="/?order={first[0]}#order">Order now</a><a class="btn s sm" href="{first[5]}">Details</a></div></article>''')
     return '\n'.join(cards)
 
@@ -442,7 +443,7 @@ SP = {
    who=['Shops and traders who track sales in a sheet', 'Clinics, gyms and restaurants with daily records', 'Anyone who sends a monthly report by hand', 'Teams who want one sheet instead of many']),
  'website-design': dict(name='Website design', h1='A simple website for your business, <em>at a fixed price.</em>', sub='A clean, mobile-friendly website that tells people what you do and how to reach you. You see the price first and approve it before we start.',
    facts=[('One page from', '₹2,999'), ('Business site', '₹5,999'), ('Ready in', '3–5 days')], pk=['one', 'web', 'auto'], order='one',
-   get=['A design that works well on phones, where most visitors will see it', 'Your services, prices, photos and contact details laid out clearly', 'A WhatsApp button and contact form so customers can reach you', 'Basic search setup, so Google can understand what the site is about', 'One round of changes on a one-page site, two on a business website', 'Help with hosting and your domain'],
+   get=['A design that works well on phones, where most visitors will see it', 'Your services, prices, photos and contact details laid out clearly', 'A WhatsApp button and contact form so customers can reach you', 'Basic search setup, so Google can understand what the site is about', 'One round of changes on a one-page site, two on a business website', 'Help choosing and setting up your domain and hosting'],
    who=['Clinics, salons, gyms and restaurants', 'Shops that want to be found online', 'Freelancers and consultants who need a proper page', 'Anyone who only has a social media page today']),
 }
 def build_service(slug, d):
@@ -458,7 +459,7 @@ def build_service(slug, d):
     <div><span class="kick">{d['name']}</span><h1>{d['h1']}</h1><p class="lead">{d['sub']}</p>
       <div class="facts">{facts}</div>
       <div class="cta"><a class="btn p" href="/?order={d['order']}#order">Order now {I['arrow']}</a><a class="btn s" href="#" data-wa target="_blank" rel="noopener">{I['wa']}Ask on WhatsApp</a></div></div>
-    <aside class="pkg"><h3>Prices</h3>{rows}<small class="fine">Starting prices. Your final price depends on file size and how much work is needed, and you approve it before any work begins. Full refund if you cancel before we start.</small></aside>
+    <aside class="pkg"><h3>Prices</h3>{rows}<small class="fine">Starting prices. Your final price depends on file size and how much work is needed, and you approve it before any work begins. Full refund if you cancel before we start.{(' Domain, hosting, business email and any paid themes, plugins or photos are extra, paid at actual cost. Domain prices differ for each name and ending (.com, .in and so on).') if slug=='website-design' else ''}</small></aside>
   </div>
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="two">

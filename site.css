@@ -446,3 +446,4 @@ html.is-intro div.intro{display:block;position:fixed;inset:0;z-index:300;cursor:
 .intro.s4 .seam{opacity:0}
 .intro.s4 .d.t{transform:translateY(-101%)}.intro.s4 .d.b{transform:translateY(101%)}
 @media (max-width:640px){.intro .s{font-size:10px;letter-spacing:.38em}}
+.xn{margin:-8px 0 18px;font-size:13.5px;line-height:1.5;color:var(--mut);padding:10px 12px;background:var(--soft);border-radius:12px}
