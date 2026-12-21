@@ -120,6 +120,21 @@ def page(head_seo, body, extra_head='', scripts=''):
 '''
 
 # ---------------- services data (single source) ----------------
+DESC = {
+ 'cv': "We rewrite your CV around the job you are applying for, not just tidy up the old one. You send your current CV or your details and a job link; we turn your duties into clear results, put your strongest skills and projects first, and use a plain one-column layout that job portals and applicant tracking systems read correctly. You get a PDF, a Word file if you ask, and one round of changes.",
+ 'li': "We write your headline, About section and experience so a recruiter understands in seconds what you do and what you want next. The wording uses the skills and job titles people actually search for, and matches your CV. We send you the text and short tips for your photo, banner and links, and you paste it in yourself, so we never need your LinkedIn password.",
+ 'cvli': "Your CV and LinkedIn profile written together, so both tell the same story with the same skills, titles and results. This is the best choice if you are actively applying, because recruiters often check both. It costs ₹99 less than ordering them separately and is usually ready in about two days, with one round of changes on each.",
+ 'reg': "Send clear photos or scans of your handwritten or printed register pages, such as sales, stock, patients or attendance, and we type them into a clean Excel sheet. Every column gets a proper format for dates, amounts and names, so you can sort, filter and total straight away. Your pages are used only for this job and deleted after delivery.",
+ 'clean': "We fix the things that make a sheet hard to trust: duplicate rows, dates written in different ways, extra spaces, mixed spellings of the same name, and blank cells. If you have several files, we merge them into one. Your original stays untouched and you receive a cleaned copy, with a short note of what was changed.",
+ 'track': "A ready-to-use Excel sheet for the numbers you track every day, such as sales, stock, payments or dues. It is set up with tidy columns, dropdowns and formulas, so entries stay consistent and totals work out themselves. Simple enough for anyone in your shop or office to fill in without training.",
+ 'month': "Send your sheet or exports each month and we return a short, clear summary: totals, changes from last month, top items and anything unusual worth a look. The first report is usually ready in a day. It is a monthly service that you can stop whenever you like.",
+ 'dash': "We turn your sales, stock or payment data into one Excel screen with the numbers that matter, such as monthly sales, top products, stock left or pending dues. Charts and totals run on formulas, so when you add new rows the dashboard updates by itself. We clean the data first so the totals can be trusted, and it works in normal Excel with nothing extra to install.",
+ 'pbi': "An interactive Power BI report with filters by month, product, branch or person, so you can explore your numbers instead of reading one fixed view. Good for owners and teams who want to share one report and look at the business from different angles. We connect it to your Excel or CSV data and show you how to refresh it.",
+ 'auto': "We connect the tools you already use, such as Google Forms, Sheets, Gmail and WhatsApp, so repetitive work happens on its own. For example, a booking form that adds a row to your sheet and sends a reminder the day before. You tell us the task you keep repeating, and we build and test a workflow that runs every day without you.",
+ 'one': "A single, well-designed page that tells visitors who you are, what you offer, your prices or timings, and how to reach you. It looks sharp on phones, tablets and desktops, loads fast, and includes a contact or enquiry button. Ideal for clinics, salons, shops, tutors and freelancers. One round of changes is included.",
+ 'web': "A complete website with several pages, such as Home, Services, About, Gallery and Contact, designed around your brand. It includes basic search setup so Google can understand your pages, a contact form, and two rounds of changes. We help you choose and connect your domain and hosting, which are bought separately at actual cost.",
+}
+
 CATS = [
  ('career', 'Career', 'CVs and LinkedIn profiles', 'cv', '#fdecec', '#cf363c', [
    ('cv', 'Resume / CV writing', 'ATS-friendly, matched to the job', 349, 1, '/cv-writing/'),
@@ -151,7 +166,8 @@ def services_html():
         cards.append(f'''<article class="svc" id="s-{cid}"><div class="svc-top"><div class="svc-ic" style="background:{bg};color:{fg}">{I[ic]}</div><div><h3>{name}</h3><small>{sub}</small></div></div>
 <div class="items">{rows}</div>
 {'<p class="xn">Domain, hosting, business email and any paid themes, plugins or photos are extra, paid at actual cost. Prices vary by provider.</p>' if cid=='web' else ''}
-<div class="svc-f"><a class="btn d sm" href="/?order={first[0]}#order">Order now</a><a class="btn s sm" href="{first[5]}">Details</a></div></article>''')
+<div class="svc-f"><a class="btn d sm" href="/?order={first[0]}#order">Order now</a><button type="button" class="btn s sm" data-det="{cid}">Details</button></div>
+<template id="det-{cid}"><div class="dt-h"><div class="svc-ic" style="background:{bg};color:{fg}">{I[ic]}</div><div><b>{name}</b><span>{sub}</span></div></div>{''.join(f'<section class="dt-i"><div class="dt-t"><h3>{n}</h3><span>{price((k,n,d,p))} · {days(dd)}</span></div><p>{DESC[k]}</p><a class="btn d sm" href="/?order={k}#order">Order this</a></section>' for k, n, d, p, dd, u in items)}<a class="dt-full" href="{first[5]}">See the full {name.lower()} page →</a></template></article>''')
     return '\n'.join(cards)
 
 STEPS = [('Choose and add your file', 'Pick a service and upload your file or a Drive link. Takes a minute.', 'about 1 minute'),
@@ -285,6 +301,9 @@ def build_home():
 
 {band('Have a messy file? <em style="color:#ff8a8e">Send it over.</em>', 'Fixed price shown first. Most jobs ready in 1–2 days.')}
 
+<!-- service details -->
+<div class="mb" id="detBd"></div>
+<div class="md md-l" id="detM" role="dialog" aria-modal="true" aria-label="Service details"><button type="button" class="md-x dt-x" data-dx aria-label="Close">&times;</button><div class="md-b" id="detB"></div></div>
 <!-- checkout -->
 <div class="mb" id="ckBd"></div>
 <div class="md" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckT">
@@ -338,10 +357,11 @@ def build_home():
   var qo=(location.search.match(/[?&]order=([a-z,]+)/)||[])[1];
   if(qo){qo.split(',').forEach(function(k){if(OBY[k]&&picked.indexOf(k)<0)picked.push(k)})}sync();
   // "Order now" buttons on this page: pick the service and jump to the form, no reload
-  $$('a[href^="/?order="]').forEach(function(a){a.addEventListener('click',function(e){var k=(a.getAttribute('href').match(/order=([a-z,]+)/)||[])[1];if(!k)return;e.preventDefault();
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/?order="]');if(!a)return;var k=(a.getAttribute('href').match(/order=([a-z,]+)/)||[])[1];if(!k)return;e.preventDefault();
+    if(dm.classList.contains('open'))closeM(dm,db);
     var card=a.closest('.svc');if(!(card&&$$('.item[aria-pressed=true]',card).length))k.split(',').forEach(function(x){if(OBY[x]&&picked.indexOf(x)<0)picked.push(x)});sync();
     try{history.replaceState(null,'','/?order='+picked.join(',')+'#order')}catch(_){}
-    $('#fstep2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
+    $('#fstep2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
   var ff=$('#ff'),drop=$('#drop');
   function showFile(){var f=ff.files[0],w=$('#dropw'),x=$('#ffx');w.classList.remove('has');x.hidden=true;
     if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
@@ -378,6 +398,12 @@ def build_home():
         modal:{ondismiss:function(){btn.disabled=false;stEl.style.color='';stEl.textContent='Payment cancelled. Nothing was charged.'}}}).open();
       stEl.textContent=''}).catch(function(e){btn.disabled=false;stEl.style.color='';stEl.textContent=e.message})}
   function prefillFrom(ct,nm){var mail=/@/.test(ct);return {name:nm,email:mail?ct:'',contact:mail?'':ct.replace(/\\D/g,'').slice(-10)}}
+
+  // service details window
+  var dm=$('#detM'),db=$('#detBd');
+  $$('[data-det]').forEach(function(b){b.addEventListener('click',function(){var t=$('#det-'+b.dataset.det);if(!t)return;$('#detB').innerHTML='';$('#detB').appendChild(t.content.cloneNode(true));openM(dm,db);dm.scrollTop=0})});
+  $('[data-dx]').addEventListener('click',function(){closeM(dm,db)});db.addEventListener('click',function(){closeM(dm,db)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dm.classList.contains('open'))closeM(dm,db)});
 
   // checkout for a new order
   var ck=$('#ck'),ckBd=$('#ckBd'),ckSt=$('#ckSt');

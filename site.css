@@ -447,3 +447,13 @@ html.is-intro div.intro{display:block;position:fixed;inset:0;z-index:300;cursor:
 .intro.s4 .d.t{transform:translateY(-101%)}.intro.s4 .d.b{transform:translateY(101%)}
 @media (max-width:640px){.intro .s{font-size:10px;letter-spacing:.38em}}
 .xn{margin:-8px 0 18px;font-size:13.5px;line-height:1.5;color:var(--mut);padding:10px 12px;background:var(--soft);border-radius:12px}
+.md-l{width:min(640px,calc(100vw - 28px))}
+.dt-x{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2;background:#fff}
+.dt-h{display:flex;align-items:center;gap:14px;padding:4px 0 18px;border-bottom:1px solid var(--line)}
+.dt-h b{display:block;font-size:22px;letter-spacing:-.02em}.dt-h span{color:var(--mut);font-size:15px}
+.dt-i{padding:20px 0;border-bottom:1px solid var(--line)}
+.dt-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dt-t h3{font-size:19px}.dt-t span{font-weight:700;color:var(--ink2);font-size:15px;white-space:nowrap}
+.dt-i p{color:var(--ink2);font-size:15.5px;line-height:1.65;margin:8px 0 14px}
+.md .dt-i .btn{width:auto;min-height:42px;margin:0;padding:0 18px}
+.dt-full{display:inline-block;margin-top:18px;font-weight:600;color:var(--red-d)}
