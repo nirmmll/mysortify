@@ -193,7 +193,7 @@
   function showFile(){var f=ff.files[0],w=$('#dropw'),x=$('#ffx');w.classList.remove('has');x.hidden=true;
     if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
     if(f.size>7*1024*1024){ff.value='';$('#ffl').innerHTML='<b>That file is over 7 MB</b><small>Please paste a Google Drive link instead</small>';return}
-    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size/1024/1024).toFixed(2)+' MB · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s);w.classList.add('has');x.hidden=false}
+    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size<1048576?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB')+' · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s);w.classList.add('has');x.hidden=false}
   $('#ffx').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();ff.value='';showFile();ff.focus()});
   ff.addEventListener('change',showFile);
   ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
