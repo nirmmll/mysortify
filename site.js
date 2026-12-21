@@ -29,13 +29,13 @@
   if (!d.getElementById('payM')) $$('[data-paylink]').forEach(function (a) { a.href = '/#pay'; });
 })();
 
-/* sample-work carousel: swipe or drag; moves on its own, pauses while touched and resumes a few seconds later */
+/* sample-work carousel: swipe, drag or use the arrows; a gentle nudge shows it scrolls */
 (function () {
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].forEach.call(document.querySelectorAll('[data-carousel]'), function (root) {
     var tr = root.querySelector('.cr-track'), cards = [].slice.call(tr.children), dots = root.querySelector('.cr-dots');
     if (!cards.length) return;
-    var EVERY = 3500, RESUME = 4000, resumeAt = 0, hover = false, visible = true, dragging = false;
+    var RESUME = 4000, resumeAt = 0, dragging = false;
     function stepW() { var a = cards[0].getBoundingClientRect(), b = cards[1] ? cards[1].getBoundingClientRect() : a; return (b.left - a.left) || a.width; }
     function maxL() { return tr.scrollWidth - tr.clientWidth; }
     function idx() { return Math.min(cards.length - 1, Math.round(tr.scrollLeft / stepW())); }
@@ -56,7 +56,6 @@
     // pause while the visitor is touching, hovering or using the keyboard
     ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (e) { tr.addEventListener(e, hold, { passive: true }); });
     ['pointerup', 'touchend', 'pointercancel'].forEach(function (e) { tr.addEventListener(e, hold, { passive: true }); });
-    root.addEventListener('mouseenter', function () { hover = true; }); root.addEventListener('mouseleave', function () { hover = false; hold(); });
     tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); next(true); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); } });
     // drag with a mouse (touch screens swipe natively)
     var sx = 0, sl = 0, moved = false;
@@ -64,8 +63,27 @@
     addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; tr.classList.add('drag'); } if (moved) tr.scrollLeft = sl - dx; });
     addEventListener('pointerup', function () { if (!dragging) return; dragging = false; if (moved) { tr.classList.remove('drag'); go(idx()); hold(); } });
     tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    // only move while on screen and the tab is open
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .35 }).observe(tr);
-    if (!RM) setInterval(function () { if (!visible || hover || dragging || document.hidden || Date.now() < resumeAt) return; next(false); }, EVERY);
+    // no auto-sliding: a small left nudge shows it swipes, and stops once the visitor moves it
+    function unpeek() { tr.classList.remove('peek'); }
+    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'].forEach(function (e) { tr.addEventListener(e, unpeek, { passive: true }); });
+    [pv, nx].forEach(function (b) { if (b) b.addEventListener('click', unpeek); });
+    dbs.forEach(function (b) { b.addEventListener('click', unpeek); });
   });
+})();
+
+/* opening: the letters of "mysortify" rise from the centre outwards, then the screen splits open (once per visit) */
+(function () {
+  var de = document.documentElement, el = document.querySelector('div.intro');
+  if (!de.classList.contains('is-intro') || !el) { if (el) el.remove(); de.classList.remove('is-intro'); return; }
+  try { sessionStorage.setItem('ms-i', '1'); } catch (e) {}
+  var timers = [], ended = false;
+  requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('s1'); }); });
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function finish() { if (ended) return; ended = true; de.classList.remove('is-intro'); el.remove(); }
+  function open(delay) { el.classList.add('s2', 's3'); at(delay, function () { el.classList.add('s4'); at(1050, finish); }); }
+  at(820, function () { el.classList.add('s2'); });
+  at(1250, function () { el.classList.add('s3'); });
+  at(1500, function () { el.classList.add('s4'); at(1050, finish); });
+  function skip() { if (el.classList.contains('s4')) return; timers.forEach(clearTimeout); timers = []; el.classList.add('s1'); open(120); }
+  el.addEventListener('click', skip); addEventListener('keydown', function k(e) { removeEventListener('keydown', k); skip(); });
 })();

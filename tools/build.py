@@ -57,6 +57,8 @@ def threads(seed=4, w=1160, h=120, n=11):
         out.append(f'<path pathLength="1" d="{d}" stroke="{cols[i]}" opacity="{0.9 if cols[i] != "#d9d5cb" else 1}"/>')
     return f'<svg class="threads" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{"".join(out)}</svg>'
 
+GL='#%&$@*/<>[]{}=+01'
+INTRO_HTML='<div class="intro" aria-hidden="true"><div class="d t"></div><div class="d b"></div><i class="seam"></i><div class="c"><div class="w">'+''.join('<span style="--d:'+str(abs(i-4)*70)+'ms">'+ch+'</span>' for i,ch in enumerate('mysortify'))+'</div><div class="s">The messy work, sorted</div></div><span class="sk">Tap to skip</span></div>'
 NAV = [('/#services', 'Services & prices'), ('/#how', 'How it works'), ('/#faq', 'FAQ'), ('/#order', 'Order')]
 def header():
     links = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV[:3])
@@ -100,10 +102,12 @@ def page(head_seo, body, extra_head='', scripts=''):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=V">
+<script>try{{if(!sessionStorage.getItem('ms-i')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!/[?&](order|sent)=/.test(location.search))document.documentElement.classList.add('is-intro')}}catch(e){{}}</script>
 {head_seo}
 {extra_head}
 </head>
 <body>
+{INTRO_HTML}
 {header()}
 <main>
 {body}
@@ -131,7 +135,7 @@ CATS = [
    ('pbi', 'Power BI report', 'Filters and sharing', 1499, 2, '/excel-dashboard/')]),
  ('web', 'Websites & automation', 'Get found, stop repeating tasks', 'globe', '#fdf3e2', '#b9770e', [
    ('auto', 'Workflow automation', 'Sheets, forms, email', 1499, 3, '/website-design/'),
-   ('one', 'One-page website', 'Mobile-friendly', 2999, 3, '/website-design/'),
+   ('one', 'One-page website', 'Phone, tablet and desktop', 2999, 3, '/website-design/'),
    ('web', 'Business website', 'Multi-page, 2 rounds of changes', 5999, 5, '/website-design/')]),
 ]
 ALL = [i for c in CATS for i in c[6]]
@@ -197,7 +201,6 @@ def build_home():
       <div class="oc-note">{I['info']}One person handles your job from start to finish.</div>
     </div>
   </div>
-  {threads()}
 </div></section>
 
 <section class="sec alt" id="services"><div class="wrap">
@@ -207,31 +210,31 @@ def build_home():
 </div></section>
 
 <section class="sec tight" id="work"><div class="wrap" data-carousel>
-  <div class="cr-head"><div class="head"><span class="kick">Sample work</span><h2>See what you <em>get.</em></h2><p class="lead">Examples of each service. Swipe through, or tap a sample to order it.</p></div>
+  <div class="cr-head"><div class="head"><span class="kick">Sample work</span><h2>See what you <em>get.</em></h2><p class="lead">Examples of each service. Swipe sideways to see them all, and tap a sample to order it.</p></div>
     <div class="cr-nav"><button type="button" data-prev aria-label="Previous sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Next sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-  <div class="cr-track" role="region" aria-label="Sample work, scrolls sideways" tabindex="0">
+  <div class="cr-wrap"><div class="cr-track peek" role="region" aria-label="Sample work, scrolls sideways" tabindex="0">
     <article class="wk"><div class="wk-m m-cv" aria-hidden="true"><div class="cvp"><b>Priya Sharma</b><span>Data Analyst · Bengaluru · priya@mail.com</span><div class="sx">Summary</div><i style="width:96%"></i><i style="width:78%"></i><div class="sx">Experience</div><div class="rw">Analyst, Retail Co.<em>2023–26</em></div><i style="width:92%"></i><i style="width:70%"></i><div class="rw">Intern, FinServe<em>2022</em></div><i style="width:84%"></i><div class="sx">Skills</div><div class="ch"><span>SQL</span><span>Power BI</span><span>Excel</span><span>Python</span></div></div><div class="ats">ATS score<b>92</b></div></div>
-      <div class="wk-c"><span class="tg" style="color:var(--red-d)">CV writing</span><h3>A CV that gets read</h3><p>One clean column that job portals can read, with results first.</p><div class="wf"><span>from ₹349</span><a href="/?order=cv#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:var(--red-d)">CV writing</span><h3>A CV that gets read</h3><p>Built around your results and matched to the role you want, in a clean format job portals read correctly.</p><div class="wf"><span>from ₹349</span><a href="/?order=cv#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-li" aria-hidden="true"><div class="lip"><div class="bn"></div><div class="av">PS</div><div class="bd"><b>Priya Sharma</b><div class="hl">Data Analyst | SQL · Power BI · Excel | Turning messy data into clear decisions</div><div class="mt">Bengaluru · 500+ connections</div><span class="ow">● Open to work</span><i style="width:94%"></i><i style="width:76%"></i></div></div></div>
-      <div class="wk-c"><span class="tg" style="color:var(--blue)">LinkedIn profile</span><h3>A profile recruiters understand</h3><p>Headline, About and experience written for you. No password needed.</p><div class="wf"><span>from ₹449</span><a href="/?order=li#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:var(--blue)">LinkedIn profile</span><h3>A profile recruiters understand</h3><p>A headline, About and experience that position you for the roles you want, using the words recruiters search for.</p><div class="wf"><span>from ₹449</span><a href="/?order=li#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-dash" aria-hidden="true"><div class="dbp"><div class="kp"><div><small>Sales</small><b>₹4.8L</b> <em>▲12%</em></div><div><small>Bills</small><b>1,284</b> <em>▲8%</em></div><div><small>Margin</small><b>32%</b></div></div>
       <svg viewBox="0 0 270 120"><g fill="#c9d6fb"><rect x="8" y="62" width="22" height="48" rx="4"/><rect x="40" y="48" width="22" height="62" rx="4"/><rect x="72" y="56" width="22" height="54" rx="4"/><rect x="104" y="36" width="22" height="74" rx="4"/><rect x="136" y="44" width="22" height="66" rx="4"/><rect x="168" y="26" width="22" height="84" rx="4"/><rect x="200" y="32" width="22" height="78" rx="4"/></g><rect x="232" y="12" width="22" height="98" rx="4" fill="#3d6df2"/><path d="M19 70 L51 58 L83 62 L115 44 L147 50 L179 32 L211 36 L243 18" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="110.5" x2="270" y2="110.5" stroke="#e4e1da"/></svg></div></div>
-      <div class="wk-c"><span class="tg" style="color:var(--blue)">Excel dashboard</span><h3>Your numbers on one screen</h3><p>Sales, stock and dues in charts that update when you add rows.</p><div class="wf"><span>from ₹799</span><a href="/?order=dash#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:var(--blue)">Excel dashboard</span><h3>Your numbers on one screen</h3><p>A clear view of sales, stock and dues, built on your own data and refreshed the moment new rows are added.</p><div class="wf"><span>from ₹799</span><a href="/?order=dash#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-cl" aria-hidden="true">
       <div class="tbm bad"><div class="th"><span>Before</span><span>4 problems</span></div><div class="r"><span class="x">ravi KUMAR</span><span class="x">12/3/24</span><span class="x">1.2k</span></div><div class="r"><span>Meena s</span><span class="x">3-4-2024</span><span class="x">—</span></div><div class="r dup"><span>ravi KUMAR</span><span>12/3/24</span><span>1.2k</span></div></div>
       <span class="dn">↓ sorted</span>
       <div class="tbm good"><div class="th"><span>After</span><span>clean</span></div><div class="r"><span>Ravi Kumar</span><span>12 Mar 2024</span><span>₹1,200</span></div><div class="r"><span>Meena S</span><span>03 Apr 2024</span><span>₹860</span></div></div></div>
-      <div class="wk-c"><span class="tg" style="color:var(--green)">Data clean-up</span><h3>Messy sheets, sorted out</h3><p>Duplicates removed, dates and names fixed, blanks filled from your bills.</p><div class="wf"><span>from ₹299</span><a href="/?order=clean#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:var(--green)">Data clean-up</span><h3>Messy sheets, sorted out</h3><p>Duplicates merged, names and dates standardised, figures checked, delivered as one sheet you can rely on.</p><div class="wf"><span>from ₹299</span><a href="/?order=clean#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-web" aria-hidden="true"><div class="brp"><div class="bar"><i></i><i></i><i></i><span>sharmadental.in</span></div><div class="nv">Sharma Dental <em>Services · Timings · Contact</em></div><div class="hr"><div><b>Gentle care for the whole family</b><p>Open all week · Koramangala</p><span class="bk">Book a visit</span></div><div class="ph"></div></div><div class="st3"><div></div><div></div><div></div></div></div></div>
-      <div class="wk-c"><span class="tg" style="color:#b9770e">Website</span><h3>A site that brings customers</h3><p>Mobile-friendly pages with your prices, photos and a WhatsApp button.</p><div class="wf"><span>from ₹2,999</span><a href="/?order=one#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:#b9770e">Website</span><h3>A site that brings customers</h3><p>A fast, professionally designed site that reflects your brand, works flawlessly on phones, tablets and desktops, and turns visitors into enquiries.</p><div class="wf"><span>from ₹2,999</span><a href="/?order=one#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-auto" aria-hidden="true">
       <div class="nd"><i style="background:#6a4fd1">F</i><div><b>New form entry</b><small>Customer books a slot</small></div><span class="ok">✓</span></div><div class="ln"></div>
       <div class="nd"><i style="background:#1f9d63">S</i><div><b>Added to your sheet</b><small>Row 214 · Bookings</small></div><span class="ok">✓</span></div><div class="ln"></div>
       <div class="nd"><i style="background:#25a366">W</i><div><b>Reminder sent</b><small>Day before, 9:00 am</small></div><span class="ok">✓</span></div>
       <span class="runs">Runs on its own, every day</span></div>
-      <div class="wk-c"><span class="tg" style="color:#6a4fd1">Automation</span><h3>Stop repeating the same task</h3><p>Forms, sheets, emails and reminders that run without you.</p><div class="wf"><span>from ₹1,499</span><a href="/?order=auto#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:#6a4fd1">Automation</span><h3>Stop repeating the same task</h3><p>Bookings, sheets, emails and reminders joined into one workflow that runs every day without you.</p><div class="wf"><span>from ₹1,499</span><a href="/?order=auto#order">Order this →</a></div></div></article>
   </div>
-  <div class="cr-dots" role="tablist" aria-label="Choose a sample"></div>
+  </div><div class="cr-dots" role="tablist" aria-label="Choose a sample"></div>
   <p class="cr-note">Samples use made-up names and numbers.</p>
 </div></section>
 
@@ -457,7 +460,6 @@ def build_service(slug, d):
       <div class="cta"><a class="btn p" href="/?order={d['order']}#order">Order now {I['arrow']}</a><a class="btn s" href="#" data-wa target="_blank" rel="noopener">{I['wa']}Ask on WhatsApp</a></div></div>
     <aside class="pkg"><h3>Prices</h3>{rows}<small class="fine">Starting prices. Your final price depends on file size and how much work is needed, and you approve it before any work begins. Full refund if you cancel before we start.</small></aside>
   </div>
-  {threads(seed=len(slug))}
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="two">
   <div class="box"><span class="kick">Included</span><h2 style="font-size:clamp(26px,3vw,34px)">What you get</h2><ul class="ticks">{''.join(f'<li>{x}</li>' for x in d['get'])}</ul></div>
