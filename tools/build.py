@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""Builds the bright & clean mysortify site: index.html + 5 service pages.
+SEO tags (title, description, canonical, og, JSON-LD) are carried over from the
+previous version of each page in git, so search listings stay the same."""
+import re, json, subprocess, math, random, html, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
+def old(path):
+    return subprocess.run(['git', 'show', 'c93435a:' + path], capture_output=True, text=True).stdout
+
+def seo_head(src):
+    keep = []
+    for pat in [r'<title>.*?</title>', r'<meta name="description"[^>]*>', r'<link rel="canonical"[^>]*>',
+                r'<meta property="og:[^>]*>', r'<meta name="twitter:[^>]*>', r'<script type="application/ld\+json">.*?</script>']:
+        keep += re.findall(pat, src, re.S)
+    return '\n'.join(keep)
+
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com; "
+       "frame-src https://*.razorpay.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+
+I = {  # small stroke icons
+ 'check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>',
+ 'arrow': '<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ 'wa': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
+ 'mail': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+ 'menu': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>',
+ 'up': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>',
+ 'info': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+ 'cv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>',
+ 'table': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg>',
+ 'chart': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>',
+ 'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+ 'user': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ 'tag': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>',
+ 'lock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ 'refund': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>',
+}
+MARK = '<svg class="mk" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#e5484d"/><path d="M24 33h48M33 48h30M42 63h12" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>'
+
+def threads(seed=4, w=1160, h=120, n=11):
+    """messy curves on the left that settle into neat parallel lines on the right"""
+    rnd = random.Random(seed); out = []
+    cols = ['#d9d5cb'] * n; cols[2] = cols[7] = '#e5484d'; cols[4] = '#3d6df2'
+    for i in range(n):
+        y_end = h / 2 - (n - 1) * 3.2 + i * 6.4
+        pts = [(0, rnd.uniform(10, h - 10))]
+        for k in range(1, 5):
+            pts.append((k * 110, rnd.uniform(8, h - 8)))
+        d = f'M{pts[0][0]:.0f},{pts[0][1]:.1f}'
+        for k in range(1, len(pts)):
+            x0, y0 = pts[k - 1]; x1, y1 = pts[k]
+            d += f' C{x0 + 55:.0f},{y0:.1f} {x1 - 55:.0f},{y1:.1f} {x1:.0f},{y1:.1f}'
+        x0, y0 = pts[-1]
+        d += f' C{x0 + 140:.0f},{y0:.1f} {x0 + 140:.0f},{y_end:.1f} {x0 + 280:.0f},{y_end:.1f} L{w},{y_end:.1f}'
+        out.append(f'<path pathLength="1" d="{d}" stroke="{cols[i]}" opacity="{0.9 if cols[i] != "#d9d5cb" else 1}"/>')
+    return f'<svg class="threads" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{"".join(out)}</svg>'
+
+NAV = [('/#services', 'Services & prices'), ('/#how', 'How it works'), ('/#faq', 'FAQ'), ('/#order', 'Order')]
+def header():
+    links = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV[:3])
+    mlinks = ''.join(f'<a href="{h}">{t}<span aria-hidden="true">→</span></a>' for h, t in NAV) + '<a href="#" data-wa target="_blank" rel="noopener">WhatsApp us<span aria-hidden="true">→</span></a>'
+    return f'''<header class="top" id="top"><div class="wrap nav">
+  <a class="brand" href="/" aria-label="mysortify home">{MARK}mysortify</a>
+  <nav class="links" aria-label="Main">{links}</nav>
+  <div class="act"><a class="icon-btn wa-top" href="#" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{I['wa']}</a><a class="btn p sm" href="/#order">Get started</a><button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">{I['menu']}</button></div>
+</div><nav class="mnav" id="mnav" aria-label="Mobile">{mlinks}</nav></header>'''
+
+LEGAL = {
+ 'Terms of service': ['Services: data work, websites, automation, CVs and LinkedIn profiles.', 'Prices shown are base prices. If your work needs more, we tell you before starting.', 'You pay the full price when you place your order. If your work needs more, we tell you before starting and you pay the difference only if you agree.', 'The number of revision rounds is shown for each service.', 'You confirm you have the right to share your files. Keep your own copy.', 'We work from the details you give us. We cannot promise jobs, interviews or sales.', 'Indian law applies.'],
+ 'Refunds & cancellation': ['Cancel before work starts: full refund.', 'Cancel after work starts: we refund your payment minus the share of work already done.', 'If the delivery does not match what we agreed and we cannot fix it, we refund what you paid.', 'Approved refunds are sent by UPI within 7 working days.'],
+ 'Privacy policy': ['We collect your name, number, message and file only to do your work and contact you.', 'Your file may be processed with AI tools. Our website host and messaging services process what you send.', 'We do not sell your details or share your work with other customers.', 'We delete your file within 7 days of delivery, or sooner if you ask.', 'Questions or deletion requests: use the Email link on this site.'],
+}
+def footer():
+    legal = ''.join(f'<details id="{["terms","refunds","privacy"][i]}"><summary>{html.escape(k)}</summary><ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in v) + '</ul></details>' for i, (k, v) in enumerate(LEGAL.items()))
+    return f'''<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="/">{MARK}mysortify</a><p>CV writing, data clean-up, Excel and Power BI dashboards, and website design for small businesses and job seekers in India.</p></div>
+    <div><h4>Services</h4><a href="/cv-writing/">CV writing</a><a href="/linkedin-profile/">LinkedIn profile</a><a href="/excel-data-cleaning/">Data cleaning</a><a href="/excel-dashboard/">Excel dashboards</a><a href="/website-design/">Website design</a></div>
+    <div><h4>Help</h4><a href="/#how">How it works</a><a href="/#services">Prices</a><a href="/#faq">FAQ</a><a href="/#pay" data-paylink>Pay a confirmed quote</a><a href="/account/">Your orders</a></div>
+    <div><h4>Contact</h4><a href="#" data-wa target="_blank" rel="noopener">WhatsApp</a><a href="#" data-mail>Email</a><span class="fl">Replies the same day</span></div>
+  </div>
+  <div class="legal">{legal}</div>
+  <div class="copy"><span>© <span data-year>2026</span> mysortify</span><span>Fixed prices · Files deleted within 7 days</span></div>
+</div></footer>
+<a class="fab" href="#" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{I['wa']}</a>'''
+
+def page(head_seo, body, extra_head='', scripts=''):
+    return f'''<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=V">
+{head_seo}
+{extra_head}
+</head>
+<body>
+{header()}
+<main>
+{body}
+</main>
+{footer()}
+<script src="/site.js?v=V" defer></script>
+{scripts}
+</body>
+</html>
+'''
+
+# ---------------- services data (single source) ----------------
+CATS = [
+ ('career', 'Career', 'CVs and LinkedIn profiles', 'cv', '#fdecec', '#cf363c', [
+   ('cv', 'Resume / CV writing', 'ATS-friendly, matched to the job', 349, 1, '/cv-writing/'),
+   ('li', 'LinkedIn profile', 'Headline, About and experience', 449, 2, '/linkedin-profile/'),
+   ('cvli', 'CV + LinkedIn', 'Both together, saves ₹99', 699, 2, '/cv-writing/')]),
+ ('data', 'Data clean-up', 'Messy sheets and registers', 'table', '#e8f6ef', '#1f9d63', [
+   ('reg', 'Register to Excel', 'Handwritten pages to Excel', 299, 2, '/excel-data-cleaning/'),
+   ('clean', 'Excel data cleaning', 'Duplicates, dates, blanks', 349, 1, '/excel-data-cleaning/'),
+   ('track', 'Business tracker', 'Sales, stock, payments', 799, 2, '/excel-data-cleaning/'),
+   ('month', 'Monthly summary', 'First report in a day', 599, 1, '/excel-dashboard/')]),
+ ('dash', 'Dashboards', 'Your numbers on one screen', 'chart', '#edf2fe', '#3d6df2', [
+   ('dash', 'Excel dashboard', 'Charts and KPIs that update', 799, 2, '/excel-dashboard/'),
+   ('pbi', 'Power BI report', 'Filters and sharing', 1499, 2, '/excel-dashboard/')]),
+ ('web', 'Websites & automation', 'Get found, stop repeating tasks', 'globe', '#fdf3e2', '#b9770e', [
+   ('auto', 'Workflow automation', 'Sheets, forms, email', 1499, 3, '/website-design/'),
+   ('one', 'One-page website', 'Mobile-friendly', 2999, 3, '/website-design/'),
+   ('web', 'Business website', 'Multi-page, 2 rounds of changes', 5999, 5, '/website-design/')]),
+]
+ALL = [i for c in CATS for i in c[6]]
+inr = lambda n: '₹' + f'{n:,}'.replace(',', '_').replace('_', ',') if n < 100000 else str(n)
+def days(d): return f'{d} day' if d == 1 else f'{d} days'
+def price(i): return inr(i[3]) + ('/mo' if i[0] == 'month' else '')
+
+def services_html():
+    cards = []
+    for cid, name, sub, ic, bg, fg, items in CATS:
+        rows = ''.join(f'<div class="item"><div><b>{n}</b><small>{d}</small></div><span class="dd">{days(dd)}</span><span class="pp">{price((k,n,d,p))}</span></div>' for k, n, d, p, dd, u in items)
+        first = items[0]
+        cards.append(f'''<article class="svc" id="s-{cid}"><div class="svc-top"><div class="svc-ic" style="background:{bg};color:{fg}">{I[ic]}</div><div><h3>{name}</h3><small>{sub}</small></div></div>
+<div class="items">{rows}</div>
+<div class="svc-f"><a class="btn d sm" href="/?order={first[0]}#order">Order now</a><a class="btn s sm" href="{first[5]}">Details</a></div></article>''')
+    return '\n'.join(cards)
+
+STEPS = [('Choose and add your file', 'Pick a service and upload your file or a Drive link. Takes a minute.', 'about 1 minute'),
+         ('See the full price', 'The price is shown before you pay. If your job needs more, we ask first.', 'before you pay'),
+         ('Pay securely', 'UPI, cards or net banking. Full refund if you cancel before we start.', 'secure'),
+         ('Get your work', 'Delivered on WhatsApp or email, with a round of changes included.', 'usually 1–2 days')]
+def steps_html():
+    return '<div class="steps">' + ''.join(f'<div class="step"><div class="n">{i+1}</div><h3>{t}</h3><p>{d}</p><span class="tm">{m}</span></div>' for i, (t, d, m) in enumerate(STEPS)) + '</div>'
+
+def faq_html(qa):
+    return '<div class="faq">' + ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in qa) + '</div>'
+
+def faq_from_ld(src):
+    for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', src, re.S):
+        try: j = json.loads(m)
+        except Exception: continue
+        if j.get('@type') == 'FAQPage':
+            return [(e['name'], e['acceptedAnswer']['text']) for e in j['mainEntity']]
+    return []
+
+def band(title, sub, order='/#order'):
+    return f'''<section class="sec tight"><div class="wrap"><div class="band">
+<div><h2>{title}</h2><p>{sub}</p></div>
+<div class="cta"><a class="btn p" href="{order}">Start an order {I['arrow']}</a><a class="btn s" href="#" data-wa target="_blank" rel="noopener">{I['wa']}WhatsApp us</a></div>
+<svg class="bt" viewBox="0 0 460 200" aria-hidden="true"><g fill="none" stroke-width="1.5">{''.join(f'<path d="M0 {20+i*17} C120 {200-i*15}, 200 {10+i*12}, 300 {96+i*3} L460 {96+i*3}" stroke="{["#e5484d","#ffffff","#3d6df2"][i%3]}" opacity=".5"/>' for i in range(8))}</g></svg>
+</div></div></section>'''
+
+# ---------------- home ----------------
+def build_home():
+    src = old('index.html')
+    faq = faq_from_ld(src)
+    os_js = json.dumps([[k, n, p, dd] for k, n, d, p, dd, u in ALL], ensure_ascii=False)
+    body = f'''
+<section class="hero"><div class="wrap">
+  <div class="hero-g">
+    <div>
+      <span class="kick">Fixed-price help · India</span>
+      <h1>The messy work, <em>sorted.</em></h1>
+      <p class="lead">CVs, clean Excel data, dashboards and websites for job seekers and small businesses. You see the full price before you pay, and most jobs are ready in one or two days.</p>
+      <div class="cta"><a class="btn p" href="#order">Start an order {I['arrow']}</a><a class="btn s" href="#services">See services &amp; prices</a></div>
+      <div class="trust"><span>{I['check']}Fixed price, shown first</span><span>{I['check']}Ready in 1–2 days</span><span>{I['check']}Full refund before we start</span><span>{I['check']}Files deleted in 7 days</span></div>
+    </div>
+    <div class="ocard" aria-label="Example order">
+      <div class="oc-h"><span>Example order · #MS-1042</span><span class="badge">● In progress</span></div>
+      <div class="oc-t">Excel dashboard</div>
+      <div class="oc-rows"><div><span>Your file</span><b>sales_2026.xlsx</b></div><div><span>Ready by</span><b>Thursday, 6 pm</b></div><div><span>Changes included</span><b>1 round</b></div></div>
+      <div class="oc-tot"><span style="color:var(--mut);font-weight:600">Fixed price</span><b>₹799</b></div>
+      <div class="steps-mini"><span class="on"><i></i>Ordered</span><span class="on"><i></i>Paid</span><span class="on"><i></i>Working</span><span><i></i>Delivered</span></div>
+      <div class="oc-note">{I['info']}One person handles your job from start to finish.</div>
+    </div>
+  </div>
+  {threads()}
+</div></section>
+
+<section class="sec alt" id="services"><div class="wrap">
+  <div class="head"><span class="kick">Services &amp; prices</span><h2>Pick what you need. <em>The price is right there.</em></h2><p class="lead">Starting prices for every job. Your final price depends on file size and how much work is needed, and you approve it before anything begins.</p></div>
+  <div class="svc-g">{services_html()}</div>
+  <p class="note">One round of changes included (two for a business website). Not sure which one? <a href="#" data-wa target="_blank" rel="noopener" style="color:var(--red-d);font-weight:600">Ask on WhatsApp</a>.</p>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="head c"><span class="kick">How it works</span><h2>Four steps. <em>No surprises.</em></h2></div>
+  {steps_html()}
+</div></section>
+
+<section class="sec alt tight"><div class="wrap"><div class="prom">
+  <div class="pr"><div class="ic2">{I['user']}</div><h3>One person, start to finish</h3><p>The same person answers you from the first message to delivery.</p></div>
+  <div class="pr"><div class="ic2">{I['tag']}</div><h3>Price first, always</h3><p>No hourly billing. If a job needs more, we ask before doing it.</p></div>
+  <div class="pr"><div class="ic2">{I['lock']}</div><h3>Your files stay private</h3><p>Used only for your job and deleted within 7 days of delivery.</p></div>
+  <div class="pr"><div class="ic2">{I['refund']}</div><h3>Full refund before we start</h3><p>Change your mind before work begins and get every rupee back.</p></div>
+</div></div></section>
+
+<section class="sec" id="order"><div class="wrap"><div class="order-g">
+  <div class="order-side">
+    <span class="kick">Order</span><h2>Start your order <em>here.</em></h2>
+    <p class="lead">Choose a service, add your file and pay. Your order reaches us the moment you pay.</p>
+    <ol><li><i>1</i><div><b>Choose and add your file</b><span>Excel, CSV, PDF, Word or photos, up to 7 MB.</span></div></li>
+        <li><i>2</i><div><b>Pay securely</b><span>UPI, cards or net banking.</span></div></li>
+        <li><i>3</i><div><b>Get your work</b><span>On WhatsApp or email, usually in 1–2 days.</span></div></li></ol>
+    <div class="side-links"><button type="button" class="lnk" data-paynow>{I['tag']}Already have a confirmed quote? Pay it here</button><a class="lnk" href="#" data-wa target="_blank" rel="noopener">{I['wa']}Questions first? WhatsApp us</a><a class="lnk" href="#" data-mail>{I['mail']}Or send an email</a></div>
+  </div>
+  <div>
+  <form class="form" id="qf" name="order" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mysortify.com/?sent=1#order"><input type="hidden" name="_subject" value="New mysortify order"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="services"><input type="hidden" name="amount_paid"><input type="hidden" name="payment"><input type="hidden" name="delivery">
+    <div class="fh"><i>1</i>Choose your service <small>tap one or more</small></div>
+    <div class="svcgrid" id="svcgrid" role="group" aria-label="Services"></div>
+    <div class="fh"><i>2</i>Add your file <small>optional</small></div>
+    <label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">{I['up']}</span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label>
+    <input id="lk" name="file_link" class="fld" placeholder="Or paste a Google Drive link" aria-label="Google Drive or other file link" inputmode="url">
+    <div class="fh"><i>3</i>Your details</div>
+    <div class="row2"><input id="nm" name="name" class="fld" placeholder="Your name" autocomplete="name" aria-label="Your name" required><input id="ct" name="contact" class="fld" placeholder="WhatsApp number or email" autocomplete="email" aria-label="WhatsApp number or email" required></div>
+    <textarea id="nt" name="notes" class="fld" placeholder="Anything we should know? (optional)" aria-label="Notes"></textarea>
+    <label class="agree"><input type="checkbox" id="fok" name="consent" required><span>I agree my file is used only to do this work. See the <button type="button" data-legal="privacy">privacy policy</button>.</span></label>
+    <div class="total"><div><span>Total</span><b id="qTot">₹0</b><small id="qDays">Pick a service to see the price</small></div><button type="button" class="btn p" id="sendBtn">Review &amp; pay {I['arrow']}</button></div>
+    <p class="st" id="st" aria-live="polite"></p>
+  </form></div>
+</div></div></section>
+
+<section class="sec alt" id="faq"><div class="wrap">
+  <div class="head c"><span class="kick">FAQ</span><h2>Good questions.</h2><p class="lead">Something else? Ask on WhatsApp and you will usually hear back the same day.</p></div>
+  {faq_html(faq)}
+</div></section>
+
+{band('Have a messy file? <em style="color:#ff8a8e">Send it over.</em>', 'Fixed price shown first. Most jobs ready in 1–2 days.')}
+
+<!-- checkout -->
+<div class="mb" id="ckBd"></div>
+<div class="md" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckT">
+  <div class="md-h"><div><b id="ckT">Review &amp; pay</b><span>Your order reaches us the moment you pay.</span></div><button type="button" class="md-x" data-x aria-label="Close">&times;</button></div>
+  <div class="md-b">
+    <div class="md-items" id="ckItems"></div>
+    <div class="md-tot"><span style="font-weight:600">Total</span><b id="ckTot"></b></div>
+    <p class="md-note">If your file needs more work than usual, we message you before starting. You pay the difference only if you agree. Cancel before we start for a full refund.</p>
+    <button type="button" class="btn p" id="ckRzp" hidden><span>Pay <span class="amt"></span> securely</span></button>
+    <div id="ckUpi">
+      <a class="btn p" id="ckApp" href="#"><span>Pay <span class="amt"></span> with a UPI app</span></a>
+      <div class="qrw"><div class="qr" id="ckQr" aria-label="UPI QR code"></div><div><small style="color:var(--mut)">Or scan, or pay to this UPI ID</small><div class="upi-id"><span id="ckUpiId"></span><button type="button" id="ckCopy">Copy</button></div></div></div>
+      <label><span>After paying, enter the 12-digit UPI transaction ID (UTR) from your payment app</span><input id="ckRef" class="fld" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="e.g. 412345678901"></label>
+      <button type="button" class="btn d" id="ckSend"><span>Send my order</span>{I['arrow']}</button>
+    </div>
+    <p class="st" id="ckSt" aria-live="polite"></p>
+    <p class="safe">We never ask for your UPI PIN or OTP · files deleted 7 days after delivery</p>
+  </div>
+</div>
+<!-- pay a confirmed quote -->
+<div class="mb" id="payBd"></div>
+<div class="md" id="payM" role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="md-h"><div><b id="payT">Pay a confirmed quote</b><span>Already agreed a price with us? Pay it here.</span></div><button type="button" class="md-x" data-px aria-label="Close">&times;</button></div>
+  <div class="md-b">
+    <label><span style="margin-top:0">Your service</span><select id="paySvc" class="fld"></select></label>
+    <label><span>Amount we confirmed (₹)</span><input id="payAmt" class="fld" inputmode="numeric" placeholder="e.g. 799"></label>
+    <a class="btn p" id="payApp" href="#">Pay with a UPI app</a>
+    <div class="qrw"><div class="qr" id="payQr" aria-label="UPI QR code"></div><div><small style="color:var(--mut)">Scan with any UPI app. The amount is filled in.</small><div class="upi-id"><span class="upiTxt"></span><button type="button" class="cpy">Copy</button></div></div></div>
+    <a class="btn s" id="payWa" href="#" target="_blank" rel="noopener">Paid? Send the screenshot on WhatsApp</a>
+    <p class="safe">Pay only a price we have confirmed with you. We never ask for your UPI PIN or OTP.</p>
+  </div>
+</div>'''
+    js = '''<script src="/vendor/qrcode.min.js" defer></script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
+  var OS=__OS__, OBY={}; OS.forEach(function(o){OBY[o[0]]=o});
+  var ORDER_TO=['nirmalkrishnan9847','gmail.com'].join('@');
+  var RZP_KEY='';
+  var UPI_ID=['nirmalkrishnan9846-1','oksbi'].join('@');
+  var LIVE=/(^|\\.)mysortify\\.com$/.test(location.hostname);
+  var qf=$('#qf'),grid=$('#svcgrid'),picked=[];
+  OS.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='sv';b.dataset.v=o[0];b.setAttribute('aria-pressed','false');
+    b.innerHTML='<b></b><span></span>';b.firstChild.textContent=o[1];b.lastChild.textContent=inr(o[2])+(o[0]==='month'?'/mo':'');
+    b.addEventListener('click',function(){toggle(o[0])});grid.appendChild(b)});
+  function toggle(k){var i=picked.indexOf(k);if(i<0)picked.push(k);else picked.splice(i,1);sync()}
+  function order(){var items=picked.map(function(k){return OBY[k]});var total=items.reduce(function(a,o){return a+o[2]},0);var d=items.reduce(function(a,o){return Math.max(a,o[3])},0);return {items:items,total:total,days:d}}
+  function svcName(){return order().items.map(function(o){return o[1]}).join(', ')}
+  function sync(){$$('.sv',grid).forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.dataset.v)>=0?'true':'false')});
+    var o=order();$('#qTot').textContent=inr(o.total);$('#qDays').textContent=o.items.length?('Ready in about '+o.days+(o.days===1?' day':' days')):'Pick a service to see the price';if(o.items.length)$('#st').textContent=''}
+  var qo=(location.search.match(/[?&]order=([a-z,]+)/)||[])[1];
+  if(qo){qo.split(',').forEach(function(k){if(OBY[k]&&picked.indexOf(k)<0)picked.push(k)});sync()}
+  var ff=$('#ff'),drop=$('#drop');
+  function showFile(){var f=ff.files[0];if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
+    if(f.size>7*1024*1024){ff.value='';$('#ffl').innerHTML='<b>That file is over 7 MB</b><small>Please paste a Google Drive link instead</small>';return}
+    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size/1024/1024).toFixed(2)+' MB · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s)}
+  ff.addEventListener('change',showFile);
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop'&&ev.dataTransfer.files.length){try{ff.files=ev.dataTransfer.files;showFile()}catch(x){}}})});
+  function check(){var st=$('#st');$$('.fld').forEach(function(f){f.classList.remove('bad')});
+    if(!picked.length){st.textContent='Please choose at least one service.';grid.scrollIntoView({block:'center'});return false}
+    if(!$('#nm').value.trim()){st.textContent='Please add your name.';$('#nm').classList.add('bad');$('#nm').focus();return false}
+    var c=$('#ct').value.trim();if(!(/@.+\\./.test(c)||c.replace(/\\D/g,'').length>=10)){st.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#ct').classList.add('bad');$('#ct').focus();return false}
+    if(!$('#fok').checked){st.textContent='Please tick the box to agree to how we use your file.';return false}
+    st.textContent='';return true}
+  // checkout
+  var ck=$('#ck'),ckBd=$('#ckBd'),ckSt=$('#ckSt'),last=null;
+  $('#ckUpiId').textContent=UPI_ID;
+  function qrInto(el,link){el.innerHTML='';if(window.qrcode){try{var q=qrcode(0,'M');q.addData(link);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}}
+    if(!el.firstChild)el.innerHTML='<span style="font-size:12px;color:#666;text-align:center;padding:8px">Use the button or UPI ID</span>'}
+  function openM(m,b){last=document.activeElement;m.classList.add('open');b.classList.add('open');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=m.querySelector('.md-x');x&&x.focus()},50)}
+  function closeM(m,b){m.classList.remove('open');b.classList.remove('open');document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
+  function ckOpen(){var o=order();
+    $('#ckItems').innerHTML='';o.items.forEach(function(x){var d=document.createElement('div');var a=document.createElement('span');a.textContent=x[1];var b=document.createElement('span');b.textContent=inr(x[2])+(x[0]==='month'?' (1st month)':'');d.appendChild(a);d.appendChild(b);$('#ckItems').appendChild(d)});
+    var meta=document.createElement('div');meta.style.color='var(--mut)';meta.innerHTML='<span>Ready in about '+o.days+(o.days===1?' day':' days')+'</span><span>'+(ff.files[0]?'1 file attached':($('#lk').value.trim()?'File link added':'No file yet'))+'</span>';$('#ckItems').appendChild(meta);
+    $('#ckTot').textContent=inr(o.total);$$('.amt',ck).forEach(function(a){a.textContent=inr(o.total)});
+    var link='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn=mysortify&am='+o.total+'.00&cu=INR&tn='+encodeURIComponent('mysortify order');
+    $('#ckApp').href=link;qrInto($('#ckQr'),link);
+    $('#ckRzp').hidden=!RZP_KEY;ckSt.textContent='';openM(ck,ckBd)}
+  $('#sendBtn').addEventListener('click',function(){if(check())ckOpen()});
+  $$('[data-x]',ck).forEach(function(x){x.addEventListener('click',function(){closeM(ck,ckBd)})});ckBd.addEventListener('click',function(){closeM(ck,ckBd)});
+  function copy(btn,txt){var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);else done()}
+  $('#ckCopy').addEventListener('click',function(){copy(this,UPI_ID)});
+  function hid(n,v){var i=qf.querySelector('[name="'+n+'"]');if(i)i.value=v}
+  function sendOrder(method,ref){var o=order();
+    hid('services',o.items.map(function(x){return x[1]+' ('+inr(x[2])+')'}).join(', '));hid('amount_paid',inr(o.total));hid('payment',method+' · '+ref);
+    hid('delivery','about '+o.days+(o.days===1?' day':' days'));hid('_subject','PAID '+inr(o.total)+' · '+svcName()+' · '+$('#nm').value.trim());
+    if(!LIVE){ckSt.textContent='Preview only: on mysortify.com this sends your order and file to us.';return}
+    ckSt.textContent='Sending your order…';$('#ckSend').disabled=true;qf.action='https://formsubmit.co/'+ORDER_TO;qf.method='POST';HTMLFormElement.prototype.submit.call(qf)}
+  $('#ckSend').addEventListener('click',function(){var ref=$('#ckRef').value.replace(/\\s/g,'');if(!/^\\d{12}$/.test(ref)){ckSt.textContent='Please enter the 12-digit UPI transaction ID (UTR) from your payment app.';$('#ckRef').focus();return}sendOrder('UPI','UTR '+ref)});
+  $('#ckRzp').addEventListener('click',function(){var o=order(),ct=$('#ct').value.trim(),mail=/@/.test(ct);
+    function go(){new window.Razorpay({key:RZP_KEY,amount:o.total*100,currency:'INR',name:'mysortify',description:svcName().slice(0,250),prefill:{name:$('#nm').value.trim(),email:mail?ct:'',contact:mail?'':ct.replace(/\\D/g,'').slice(-10)},theme:{color:'#e5484d'},handler:function(r){sendOrder('Razorpay',r.razorpay_payment_id)},modal:{ondismiss:function(){ckSt.textContent='Payment cancelled. Nothing was charged.'}}}).open()}
+    if(window.Razorpay)return go();ckSt.textContent='Opening secure payment…';var sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=function(){ckSt.textContent='';go()};sc.onerror=function(){ckSt.textContent='Card payment could not open. Please pay by UPI below.'};document.head.appendChild(sc)});
+  if(/[?&]sent=1/.test(location.search)){var ok=document.createElement('div');ok.className='done';ok.setAttribute('role','status');ok.innerHTML='<b>✓ Order received</b><p>Thank you. Your order and file have reached us. We will message you on WhatsApp or email, usually the same day.</p>';qf.parentNode.insertBefore(ok,qf);qf.style.display='none'}
+  // pay a confirmed quote
+  var pm=$('#payM'),pb=$('#payBd'),ps=$('#paySvc'),pa=$('#payAmt');
+  OS.forEach(function(o){var x=document.createElement('option');x.value=o[0];x.dataset.price=o[2];x.textContent=o[1]+' · from '+inr(o[2]);ps.appendChild(x)});
+  var oth=document.createElement('option');oth.value='other';oth.textContent='Something else';ps.appendChild(oth);
+  $$('.upiTxt',pm).forEach(function(e){e.textContent=UPI_ID});$('.cpy',pm).addEventListener('click',function(){copy(this,UPI_ID)});
+  function pupd(){var o=ps.options[ps.selectedIndex];if(document.activeElement!==pa&&!pa.dataset.touched)pa.value=o.dataset.price||'';
+    var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0,name=o.textContent.split(' · ')[0];
+    var link='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn=mysortify'+(amt?'&am='+amt+'.00':'')+'&cu=INR&tn='+encodeURIComponent('mysortify payment '+name);
+    $('#payApp').href=link;$('#payApp').textContent=amt?'Pay '+inr(amt)+' with a UPI app':'Pay with a UPI app';qrInto($('#payQr'),link);
+    $('#payWa').href=(window.MS_WA||'')+'?text='+encodeURIComponent('Hi mysortify, I have paid Rs '+amt+' by UPI for '+name+'. Screenshot attached.')}
+  ps.addEventListener('change',function(){pa.dataset.touched='';pupd()});pa.addEventListener('input',function(){pa.dataset.touched='1';pupd()});
+  function popen(){pupd();openM(pm,pb);if(!window.qrcode){var t=setInterval(function(){if(window.qrcode){clearInterval(t);pupd()}},300);setTimeout(function(){clearInterval(t)},6000)}}
+  function pclose(){closeM(pm,pb);if(location.hash==='#pay')history.replaceState(null,'',location.pathname+location.search)}
+  $$('[data-paynow],[data-paylink]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();popen()})});
+  $('[data-px]').addEventListener('click',pclose);pb.addEventListener('click',pclose);
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(ck.classList.contains('open'))closeM(ck,ckBd);if(pm.classList.contains('open'))pclose()});
+  if(location.hash==='#pay')setTimeout(popen,300);
+})();
+</script>'''.replace('__OS__', os_js)
+    open('index.html', 'w').write(page(seo_head(src), body, scripts=js))
+
+# ---------------- service pages ----------------
+SP = {
+ 'cv-writing': dict(name='Resume / CV writing', h1='A CV that gets <em>read.</em>', sub='Send us your old CV or just your details. We rewrite it into a clean, ATS-friendly CV that fits the job you are applying for, and show you the price before we start.',
+   facts=[('From', '₹349'), ('Ready in', '1 day'), ('Changes', '1 round')], pk=['cv', 'li', 'cvli'], order='cv',
+   get=['A CV rewritten for the role you want, not a copy of your old one', 'Plain single-column layout that application systems can read', 'Clear job points that show what you did and what changed because of it', 'Skills, education and projects arranged so the best parts come first', 'Delivered as a PDF, with a Word file too if you ask', 'One round of changes after you read it'],
+   who=['Freshers writing a first CV', 'People changing roles or industries', 'Working professionals whose CV has not been updated in years', 'Anyone applying through job portals and company career pages']),
+ 'linkedin-profile': dict(name='LinkedIn profile writing', h1='A LinkedIn profile that <em>says it clearly.</em>', sub='Your headline, About section and experience, written so a recruiter understands in a few seconds what you do. We write the text and you paste it in, so we never need your password.',
+   facts=[('From', '₹449'), ('Ready in', '2 days'), ('Password', 'Never needed')], pk=['li', 'cv', 'cvli'], order='li',
+   get=['A headline that says what you do, not just your job title', 'An About section in plain, confident language', 'Experience points that match your CV', 'Skills and keywords people actually search for', 'Suggestions for your photo, banner and links', 'One round of changes after you read it'],
+   who=['Job seekers who want recruiters to find them', 'Freshers with little to show yet', 'Freelancers and small business owners', 'People who already have a CV and want the profile to match it']),
+ 'excel-data-cleaning': dict(name='Excel data cleaning', h1='Messy sheets and registers, <em>sorted out.</em>', sub='We remove duplicates, fix dates and blanks, and turn handwritten registers into clean Excel sheets you can sort, filter and total.',
+   facts=[('Register to Excel', '₹299'), ('Cleaning from', '₹349'), ('Ready in', '1–2 days')], pk=['reg', 'clean', 'track', 'dash'], order='clean',
+   get=['Duplicate rows and repeated entries removed', 'Dates written in different ways, made consistent', 'Blank cells, extra spaces and mixed-up names fixed', 'Handwritten or printed registers typed into a clean sheet', 'Several files merged into one', 'Your original file left untouched, with the cleaned copy sent separately'],
+   who=['Shops and clinics with paper registers', 'Anyone who gets exports from different systems', 'Teams who merge sheets by hand every month', 'People who want a sheet ready for a dashboard']),
+ 'excel-dashboard': dict(name='Excel dashboard', h1='Your business numbers <em>on one screen.</em>', sub='We turn your sales, stock or payment sheets into an Excel dashboard with charts and key numbers. Add new rows to your data and the dashboard updates.',
+   facts=[('From', '₹799'), ('Ready in', '2 days'), ('Software', 'Just Excel')], pk=['dash', 'pbi', 'track', 'month'], order='dash',
+   get=['The numbers you care about: sales by month, top products, stock left or dues', 'Charts and totals driven by formulas, so they refresh when you add rows', 'Your data cleaned first, so the totals can be trusted', 'Filters where they help, so you can look at one month or one product', 'A layout that is easy to read on a laptop screen', 'One round of changes after you see it'],
+   who=['Shops and traders who track sales in a sheet', 'Clinics, gyms and restaurants with daily records', 'Anyone who sends a monthly report by hand', 'Teams who want one sheet instead of many']),
+ 'website-design': dict(name='Website design', h1='A simple website for your business, <em>at a fixed price.</em>', sub='A clean, mobile-friendly website that tells people what you do and how to reach you. You see the price first and approve it before we start.',
+   facts=[('One page from', '₹2,999'), ('Business site', '₹5,999'), ('Ready in', '3–5 days')], pk=['one', 'web', 'auto'], order='one',
+   get=['A design that works well on phones, where most visitors will see it', 'Your services, prices, photos and contact details laid out clearly', 'A WhatsApp button and contact form so customers can reach you', 'Basic search setup, so Google can understand what the site is about', 'One round of changes on a one-page site, two on a business website', 'Help with hosting and your domain'],
+   who=['Clinics, salons, gyms and restaurants', 'Shops that want to be found online', 'Freelancers and consultants who need a proper page', 'Anyone who only has a social media page today']),
+}
+def build_service(slug, d):
+    src = old(slug + '/index.html')
+    by = {i[0]: i for i in ALL}
+    rows = ''.join(f'<div class="item"><div><b>{by[k][1]}</b><small>{by[k][2]} · {days(by[k][4])}</small></div><span class="pp">{price(by[k])}</span><a href="/?order={k}#order">Order this →</a></div>' for k in d['pk'])
+    facts = ''.join(f'<div class="fact"><span>{a}</span><b>{b}</b></div>' for a, b in d['facts'])
+    others = ''.join(f'<a href="/{s}/"><b>{v["name"]}</b><span>{v["facts"][0][0]} {v["facts"][0][1]}</span></a>' for s, v in SP.items() if s != slug)
+    body = f'''
+<section class="hero"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#services">Services</a><span>/</span><span>{d['name']}</span></nav>
+  <div class="hero-g">
+    <div><span class="kick">{d['name']}</span><h1>{d['h1']}</h1><p class="lead">{d['sub']}</p>
+      <div class="facts">{facts}</div>
+      <div class="cta"><a class="btn p" href="/?order={d['order']}#order">Order now {I['arrow']}</a><a class="btn s" href="#" data-wa target="_blank" rel="noopener">{I['wa']}Ask on WhatsApp</a></div></div>
+    <aside class="pkg"><h3>Prices</h3>{rows}<small class="fine">Starting prices. Your final price depends on file size and how much work is needed, and you approve it before any work begins. Full refund if you cancel before we start.</small></aside>
+  </div>
+  {threads(seed=len(slug))}
+</div></section>
+<section class="sec alt"><div class="wrap"><div class="two">
+  <div class="box"><span class="kick">Included</span><h2 style="font-size:clamp(26px,3vw,34px)">What you get</h2><ul class="ticks">{''.join(f'<li>{x}</li>' for x in d['get'])}</ul></div>
+  <div class="box"><span class="kick">Good for</span><h2 style="font-size:clamp(26px,3vw,34px)">Who it is for</h2><ul class="ticks dot">{''.join(f'<li>{x}</li>' for x in d['who'])}</ul></div>
+</div></div></section>
+<section class="sec"><div class="wrap"><div class="head c"><span class="kick">How it works</span><h2>Four steps. <em>No surprises.</em></h2></div>{steps_html()}</div></section>
+<section class="sec alt"><div class="wrap"><div class="head c"><span class="kick">FAQ</span><h2>Questions</h2><p class="lead">Still unsure? Ask on WhatsApp and we reply the same day.</p></div>{faq_html(faq_from_ld(src))}</div></section>
+<section class="sec tight"><div class="wrap"><div class="head"><span class="kick">Other services</span><h2 style="font-size:clamp(26px,3vw,34px)">Need something else?</h2></div><div class="more">{others}</div></div></section>
+{band(f'Ready to start? <em style="color:#ff8a8e">It takes a minute.</em>', 'Pick the service, add your file, see the price, pay. That is it.', f'/?order={d["order"]}#order')}'''
+    open(slug + '/index.html', 'w').write(page(seo_head(src), body))
+
+build_home()
+for s, d in SP.items(): build_service(s, d)
+import hashlib
+ver = hashlib.md5(open('site.css','rb').read() + open('site.js','rb').read()).hexdigest()[:8]
+for f in ['index.html'] + [s + '/index.html' for s in SP]:
+    t = open(f).read().replace('?v=V"', '?v=' + ver + '"'); open(f, 'w').write(t)
+print('built', ver)
