@@ -94,7 +94,7 @@ def page(head_seo, body, extra_head='', scripts=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#f3f1eb">
 <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -235,7 +235,7 @@ def build_home():
     <div class="fh"><i>1</i>Choose your service <small>tap one or more</small></div>
     <div class="svcgrid" id="svcgrid" role="group" aria-label="Services"></div>
     <div class="fh"><i>2</i>Add your file <small>optional</small></div>
-    <label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">{I['up']}</span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label>
+    <div class="dropw" id="dropw"><label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">{I['up']}</span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label><button type="button" class="ffx" id="ffx" hidden aria-label="Remove attached file">✕ Remove</button></div>
     <input id="lk" name="file_link" class="fld" placeholder="Or paste a Google Drive link" aria-label="Google Drive or other file link" inputmode="url">
     <div class="fh"><i>3</i>Your details</div>
     <div class="row2"><input id="nm" name="name" class="fld" placeholder="Your name" autocomplete="name" aria-label="Your name" required><input id="ct" name="contact" class="fld" placeholder="WhatsApp number or email" autocomplete="email" aria-label="WhatsApp number or email" required></div>
@@ -300,10 +300,17 @@ def build_home():
     var o=order();$('#qTot').textContent=inr(o.total);$('#qDays').textContent=o.items.length?('Ready in about '+o.days+(o.days===1?' day':' days')):'Pick a service to see the price';if(o.items.length)$('#st').textContent=''}
   var qo=(location.search.match(/[?&]order=([a-z,]+)/)||[])[1];
   if(qo){qo.split(',').forEach(function(k){if(OBY[k]&&picked.indexOf(k)<0)picked.push(k)});sync()}
+  // "Order now" buttons on this page: pick the service and jump to the form, no reload
+  $$('a[href^="/?order="]').forEach(function(a){a.addEventListener('click',function(e){var k=(a.getAttribute('href').match(/order=([a-z,]+)/)||[])[1];if(!k)return;e.preventDefault();
+    k.split(',').forEach(function(x){if(OBY[x]&&picked.indexOf(x)<0)picked.push(x)});sync();
+    try{history.replaceState(null,'','/?order='+picked.join(',')+'#order')}catch(_){}
+    $('#order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
   var ff=$('#ff'),drop=$('#drop');
-  function showFile(){var f=ff.files[0];if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
+  function showFile(){var f=ff.files[0],w=$('#dropw'),x=$('#ffx');w.classList.remove('has');x.hidden=true;
+    if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
     if(f.size>7*1024*1024){ff.value='';$('#ffl').innerHTML='<b>That file is over 7 MB</b><small>Please paste a Google Drive link instead</small>';return}
-    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size/1024/1024).toFixed(2)+' MB · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s)}
+    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size/1024/1024).toFixed(2)+' MB · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s);w.classList.add('has');x.hidden=false}
+  $('#ffx').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();ff.value='';showFile();ff.focus()});
   ff.addEventListener('change',showFile);
   ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
   ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop'&&ev.dataTransfer.files.length){try{ff.files=ev.dataTransfer.files;showFile()}catch(x){}}})});

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com https://ahxhvjnllkckxvipyjgy.supabase.co; frame-src https://*.razorpay.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#f3f1eb">
 <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=631e6fa4">
+<link rel="stylesheet" href="/site.css?v=7b9ea1d2">
 <title>CV Writing, Excel Dashboards &amp; Website Design | mysortify</title>
 <meta name="description" content="ATS-friendly CV writing from ₹349, Excel data cleaning, Excel &amp; Power BI dashboards and business websites. Fixed price. Most jobs ready in 1 to 2 days.">
 <link rel="canonical" href="https://mysortify.com/">
@@ -102,7 +102,7 @@
     <div class="fh"><i>1</i>Choose your service <small>tap one or more</small></div>
     <div class="svcgrid" id="svcgrid" role="group" aria-label="Services"></div>
     <div class="fh"><i>2</i>Add your file <small>optional</small></div>
-    <label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label>
+    <div class="dropw" id="dropw"><label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label><button type="button" class="ffx" id="ffx" hidden aria-label="Remove attached file">✕ Remove</button></div>
     <input id="lk" name="file_link" class="fld" placeholder="Or paste a Google Drive link" aria-label="Google Drive or other file link" inputmode="url">
     <div class="fh"><i>3</i>Your details</div>
     <div class="row2"><input id="nm" name="name" class="fld" placeholder="Your name" autocomplete="name" aria-label="Your name" required><input id="ct" name="contact" class="fld" placeholder="WhatsApp number or email" autocomplete="email" aria-label="WhatsApp number or email" required></div>
@@ -164,7 +164,7 @@
   <div class="copy"><span>© <span data-year>2026</span> mysortify</span><span>Fixed prices · Files deleted within 7 days</span></div>
 </div></footer>
 <a class="fab" href="#" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
-<script src="/site.js?v=631e6fa4" defer></script>
+<script src="/site.js?v=7b9ea1d2" defer></script>
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -184,10 +184,17 @@
     var o=order();$('#qTot').textContent=inr(o.total);$('#qDays').textContent=o.items.length?('Ready in about '+o.days+(o.days===1?' day':' days')):'Pick a service to see the price';if(o.items.length)$('#st').textContent=''}
   var qo=(location.search.match(/[?&]order=([a-z,]+)/)||[])[1];
   if(qo){qo.split(',').forEach(function(k){if(OBY[k]&&picked.indexOf(k)<0)picked.push(k)});sync()}
+  // "Order now" buttons on this page: pick the service and jump to the form, no reload
+  $$('a[href^="/?order="]').forEach(function(a){a.addEventListener('click',function(e){var k=(a.getAttribute('href').match(/order=([a-z,]+)/)||[])[1];if(!k)return;e.preventDefault();
+    k.split(',').forEach(function(x){if(OBY[x]&&picked.indexOf(x)<0)picked.push(x)});sync();
+    try{history.replaceState(null,'','/?order='+picked.join(',')+'#order')}catch(_){}
+    $('#order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
   var ff=$('#ff'),drop=$('#drop');
-  function showFile(){var f=ff.files[0];if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
+  function showFile(){var f=ff.files[0],w=$('#dropw'),x=$('#ffx');w.classList.remove('has');x.hidden=true;
+    if(!f){$('#ffl').innerHTML='<b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small>';return}
     if(f.size>7*1024*1024){ff.value='';$('#ffl').innerHTML='<b>That file is over 7 MB</b><small>Please paste a Google Drive link instead</small>';return}
-    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size/1024/1024).toFixed(2)+' MB · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s)}
+    var b=document.createElement('b');b.textContent=f.name;var s=document.createElement('small');s.textContent=(f.size/1024/1024).toFixed(2)+' MB · tap to change';$('#ffl').innerHTML='';$('#ffl').appendChild(b);$('#ffl').appendChild(s);w.classList.add('has');x.hidden=false}
+  $('#ffx').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();ff.value='';showFile();ff.focus()});
   ff.addEventListener('change',showFile);
   ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
   ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop'&&ev.dataTransfer.files.length){try{ff.files=ev.dataTransfer.files;showFile()}catch(x){}}})});
