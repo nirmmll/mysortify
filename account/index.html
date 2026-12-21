@@ -117,7 +117,7 @@ em.s{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:
     <div class="mini" aria-hidden="true">
       <div class="top"><b>#MS-1042 · Excel dashboard</b><span class="badge b-warn">Advance due</span></div>
       <div class="mtrack"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="row"><span>Fixed quote</span><b>₹999</b></div>
+      <div class="row"><span>Your quote</span><b>₹999</b></div>
       <div class="row"><span>Pay now (50%)</span><b>₹500</b></div>
     </div>
     <div class="bcopy"><h2>Your orders,<br><em class="s">sorted</em> and on track.</h2><p>See every quote, follow your job step by step, and pay securely when you're ready.</p></div>
@@ -303,7 +303,7 @@ function overlay(html){const d=document.createElement('div');d.className='ov';d.
 function payFlow(o,guest){
   const d=dueNow(o),isAdv=!o.advance_paid;
   const v=overlay(`<button class="x" type="button" data-x aria-label="Close">×</button><h3>Pay ${isAdv?'advance':'balance'}</h3><p>#MS-${esc(o.order_no)} · ${esc(o.service_name)}</p>
-    <div class="sumr"><span>Fixed quote</span><b>${inr(total(o))}</b></div>
+    <div class="sumr"><span>Your quote</span><b>${inr(total(o))}</b></div>
     <div class="sumr"><span>Already paid</span><b>${inr(paid(o))}</b></div>
     <div class="sumr big"><span>${isAdv?'Advance (50%)':'Balance'}</span><b>${inr(d)}</b></div>
     <div class="ways"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div>
