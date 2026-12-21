@@ -17,7 +17,7 @@ def seo_head(src):
     return '\n'.join(keep)
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com; "
+       "img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com https://ahxhvjnllkckxvipyjgy.supabase.co; "
        "frame-src https://*.razorpay.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 I = {  # small stroke icons
@@ -224,7 +224,7 @@ def build_home():
     <span class="kick">Order</span><h2>Start your order <em>here.</em></h2>
     <p class="lead">Choose a service, add your file and pay. Your order reaches us the moment you pay.</p>
     <ol><li><i>1</i><div><b>Choose and add your file</b><span>Excel, CSV, PDF, Word or photos, up to 7 MB.</span></div></li>
-        <li><i>2</i><div><b>Pay securely</b><span>UPI, cards or net banking.</span></div></li>
+        <li><i>2</i><div><b>Pay securely</b><span>UPI, cards or net banking through Razorpay.</span></div></li>
         <li><i>3</i><div><b>Get your work</b><span>On WhatsApp or email, usually in 1–2 days.</span></div></li></ol>
     <div class="side-links"><button type="button" class="lnk" data-paynow>{I['tag']}Already have a confirmed quote? Pay it here</button><a class="lnk" href="#" data-wa target="_blank" rel="noopener">{I['wa']}Questions first? WhatsApp us</a><a class="lnk" href="#" data-mail>{I['mail']}Or send an email</a></div>
   </div>
@@ -261,39 +261,33 @@ def build_home():
     <div class="md-items" id="ckItems"></div>
     <div class="md-tot"><span style="font-weight:600">Total</span><b id="ckTot"></b></div>
     <p class="md-note">If your file needs more work than usual, we message you before starting. You pay the difference only if you agree. Cancel before we start for a full refund.</p>
-    <button type="button" class="btn p" id="ckRzp" hidden><span>Pay <span class="amt"></span> securely</span></button>
-    <div id="ckUpi">
-      <a class="btn p" id="ckApp" href="#"><span>Pay <span class="amt"></span> with a UPI app</span></a>
-      <div class="qrw"><div class="qr" id="ckQr" aria-label="UPI QR code"></div><div><small style="color:var(--mut)">Or scan, or pay to this UPI ID</small><div class="upi-id"><span id="ckUpiId"></span><button type="button" id="ckCopy">Copy</button></div></div></div>
-      <label><span>After paying, enter the 12-digit UPI transaction ID (UTR) from your payment app</span><input id="ckRef" class="fld" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="e.g. 412345678901"></label>
-      <button type="button" class="btn d" id="ckSend"><span>Send my order</span>{I['arrow']}</button>
-    </div>
+    <button type="button" class="btn p" id="ckPay"><span>Pay <span class="amt"></span> securely</span>{I['lock']}</button>
+    <div class="methods"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div>
     <p class="st" id="ckSt" aria-live="polite"></p>
-    <p class="safe">We never ask for your UPI PIN or OTP · files deleted 7 days after delivery</p>
+    <p class="safe">Secure checkout by Razorpay · we never see your card details or UPI PIN</p>
   </div>
 </div>
 <!-- pay a confirmed quote -->
 <div class="mb" id="payBd"></div>
 <div class="md" id="payM" role="dialog" aria-modal="true" aria-labelledby="payT">
   <div class="md-h"><div><b id="payT">Pay a confirmed quote</b><span>Already agreed a price with us? Pay it here.</span></div><button type="button" class="md-x" data-px aria-label="Close">&times;</button></div>
-  <div class="md-b">
+  <div class="md-b" id="payBody">
     <label><span style="margin-top:0">Your service</span><select id="paySvc" class="fld"></select></label>
     <label><span>Amount we confirmed (₹)</span><input id="payAmt" class="fld" inputmode="numeric" placeholder="e.g. 799"></label>
-    <a class="btn p" id="payApp" href="#">Pay with a UPI app</a>
-    <div class="qrw"><div class="qr" id="payQr" aria-label="UPI QR code"></div><div><small style="color:var(--mut)">Scan with any UPI app. The amount is filled in.</small><div class="upi-id"><span class="upiTxt"></span><button type="button" class="cpy">Copy</button></div></div></div>
-    <a class="btn s" id="payWa" href="#" target="_blank" rel="noopener">Paid? Send the screenshot on WhatsApp</a>
-    <p class="safe">Pay only a price we have confirmed with you. We never ask for your UPI PIN or OTP.</p>
+    <div class="row2"><label><span>Your name</span><input id="payNm" class="fld" autocomplete="name"></label><label><span>WhatsApp or email</span><input id="payCt" class="fld" autocomplete="email"></label></div>
+    <button type="button" class="btn p" id="payGo"><span>Pay securely</span>{I['lock']}</button>
+    <div class="methods"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div>
+    <p class="st" id="paySt" aria-live="polite"></p>
+    <p class="safe">Pay only a price we have confirmed with you. Secure checkout by Razorpay.</p>
   </div>
 </div>'''
-    js = '''<script src="/vendor/qrcode.min.js" defer></script>
-<script>
+    js = '''<script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
   var OS=__OS__, OBY={}; OS.forEach(function(o){OBY[o[0]]=o});
   var ORDER_TO=['nirmalkrishnan9847','gmail.com'].join('@');
-  var RZP_KEY='';
-  var UPI_ID=['nirmalkrishnan9846-1','oksbi'].join('@');
+  var FN='https://ahxhvjnllkckxvipyjgy.supabase.co/functions/v1/';
   var LIVE=/(^|\\.)mysortify\\.com$/.test(location.hostname);
   var qf=$('#qf'),grid=$('#svcgrid'),picked=[];
   OS.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='sv';b.dataset.v=o[0];b.setAttribute('aria-pressed','false');
@@ -313,53 +307,69 @@ def build_home():
   ff.addEventListener('change',showFile);
   ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
   ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop'&&ev.dataTransfer.files.length){try{ff.files=ev.dataTransfer.files;showFile()}catch(x){}}})});
+  function validContact(c){return /@.+\\./.test(c)||c.replace(/\\D/g,'').length>=10}
   function check(){var st=$('#st');$$('.fld').forEach(function(f){f.classList.remove('bad')});
     if(!picked.length){st.textContent='Please choose at least one service.';grid.scrollIntoView({block:'center'});return false}
     if(!$('#nm').value.trim()){st.textContent='Please add your name.';$('#nm').classList.add('bad');$('#nm').focus();return false}
-    var c=$('#ct').value.trim();if(!(/@.+\\./.test(c)||c.replace(/\\D/g,'').length>=10)){st.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#ct').classList.add('bad');$('#ct').focus();return false}
+    if(!validContact($('#ct').value.trim())){st.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#ct').classList.add('bad');$('#ct').focus();return false}
     if(!$('#fok').checked){st.textContent='Please tick the box to agree to how we use your file.';return false}
     st.textContent='';return true}
-  // checkout
-  var ck=$('#ck'),ckBd=$('#ckBd'),ckSt=$('#ckSt'),last=null;
-  $('#ckUpiId').textContent=UPI_ID;
-  function qrInto(el,link){el.innerHTML='';if(window.qrcode){try{var q=qrcode(0,'M');q.addData(link);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}}
-    if(!el.firstChild)el.innerHTML='<span style="font-size:12px;color:#666;text-align:center;padding:8px">Use the button or UPI ID</span>'}
+
+  // modals
+  var last=null;
   function openM(m,b){last=document.activeElement;m.classList.add('open');b.classList.add('open');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=m.querySelector('.md-x');x&&x.focus()},50)}
   function closeM(m,b){m.classList.remove('open');b.classList.remove('open');document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
+
+  // Razorpay: load checkout, create the order on our server, verify the payment on our server
+  function loadRzp(){return new Promise(function(res,rej){if(window.Razorpay)return res();var sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=function(){res()};sc.onerror=function(){rej(new Error('Secure checkout could not load. Check your connection and try again.'))};document.head.appendChild(sc)})}
+  function post(fn,body){return fetch(FN+fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.error)throw new Error(j.error||'Something went wrong. Please try again.');return j})})}
+  function pay(body,prefill,stEl,btn,done){
+    if(!LIVE){stEl.textContent='Preview only: on mysortify.com this opens secure Razorpay checkout (UPI, cards, net banking).';return}
+    btn.disabled=true;stEl.style.color='var(--mut)';stEl.textContent='Opening secure checkout…';
+    Promise.all([loadRzp(),post('start-order',body)]).then(function(r){var o=r[1];
+      new window.Razorpay({key:o.key,order_id:o.razorpay_order_id,amount:o.amount,currency:'INR',name:'mysortify',description:String(o.label||'').slice(0,250),
+        prefill:prefill,notes:{order_no:'MS-'+o.order_no},theme:{color:'#e5484d'},
+        handler:function(p){stEl.textContent='Confirming your payment…';
+          post('verify-payment',p).then(function(v){done(p.razorpay_payment_id,v.order_no||o.order_no)}).catch(function(){done(p.razorpay_payment_id,o.order_no,true)})},
+        modal:{ondismiss:function(){btn.disabled=false;stEl.style.color='';stEl.textContent='Payment cancelled. Nothing was charged.'}}}).open();
+      stEl.textContent=''}).catch(function(e){btn.disabled=false;stEl.style.color='';stEl.textContent=e.message})}
+  function prefillFrom(ct,nm){var mail=/@/.test(ct);return {name:nm,email:mail?ct:'',contact:mail?'':ct.replace(/\\D/g,'').slice(-10)}}
+
+  // checkout for a new order
+  var ck=$('#ck'),ckBd=$('#ckBd'),ckSt=$('#ckSt');
   function ckOpen(){var o=order();
     $('#ckItems').innerHTML='';o.items.forEach(function(x){var d=document.createElement('div');var a=document.createElement('span');a.textContent=x[1];var b=document.createElement('span');b.textContent=inr(x[2])+(x[0]==='month'?' (1st month)':'');d.appendChild(a);d.appendChild(b);$('#ckItems').appendChild(d)});
     var meta=document.createElement('div');meta.style.color='var(--mut)';meta.innerHTML='<span>Ready in about '+o.days+(o.days===1?' day':' days')+'</span><span>'+(ff.files[0]?'1 file attached':($('#lk').value.trim()?'File link added':'No file yet'))+'</span>';$('#ckItems').appendChild(meta);
     $('#ckTot').textContent=inr(o.total);$$('.amt',ck).forEach(function(a){a.textContent=inr(o.total)});
-    var link='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn=mysortify&am='+o.total+'.00&cu=INR&tn='+encodeURIComponent('mysortify order');
-    $('#ckApp').href=link;qrInto($('#ckQr'),link);
-    $('#ckRzp').hidden=!RZP_KEY;ckSt.textContent='';openM(ck,ckBd)}
+    ckSt.textContent='';$('#ckPay').disabled=false;openM(ck,ckBd)}
   $('#sendBtn').addEventListener('click',function(){if(check())ckOpen()});
   $$('[data-x]',ck).forEach(function(x){x.addEventListener('click',function(){closeM(ck,ckBd)})});ckBd.addEventListener('click',function(){closeM(ck,ckBd)});
-  function copy(btn,txt){var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);else done()}
-  $('#ckCopy').addEventListener('click',function(){copy(this,UPI_ID)});
   function hid(n,v){var i=qf.querySelector('[name="'+n+'"]');if(i)i.value=v}
-  function sendOrder(method,ref){var o=order();
-    hid('services',o.items.map(function(x){return x[1]+' ('+inr(x[2])+')'}).join(', '));hid('amount_paid',inr(o.total));hid('payment',method+' · '+ref);
-    hid('delivery','about '+o.days+(o.days===1?' day':' days'));hid('_subject','PAID '+inr(o.total)+' · '+svcName()+' · '+$('#nm').value.trim());
-    if(!LIVE){ckSt.textContent='Preview only: on mysortify.com this sends your order and file to us.';return}
-    ckSt.textContent='Sending your order…';$('#ckSend').disabled=true;qf.action='https://formsubmit.co/'+ORDER_TO;qf.method='POST';HTMLFormElement.prototype.submit.call(qf)}
-  $('#ckSend').addEventListener('click',function(){var ref=$('#ckRef').value.replace(/\\s/g,'');if(!/^\\d{12}$/.test(ref)){ckSt.textContent='Please enter the 12-digit UPI transaction ID (UTR) from your payment app.';$('#ckRef').focus();return}sendOrder('UPI','UTR '+ref)});
-  $('#ckRzp').addEventListener('click',function(){var o=order(),ct=$('#ct').value.trim(),mail=/@/.test(ct);
-    function go(){new window.Razorpay({key:RZP_KEY,amount:o.total*100,currency:'INR',name:'mysortify',description:svcName().slice(0,250),prefill:{name:$('#nm').value.trim(),email:mail?ct:'',contact:mail?'':ct.replace(/\\D/g,'').slice(-10)},theme:{color:'#e5484d'},handler:function(r){sendOrder('Razorpay',r.razorpay_payment_id)},modal:{ondismiss:function(){ckSt.textContent='Payment cancelled. Nothing was charged.'}}}).open()}
-    if(window.Razorpay)return go();ckSt.textContent='Opening secure payment…';var sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=function(){ckSt.textContent='';go()};sc.onerror=function(){ckSt.textContent='Card payment could not open. Please pay by UPI below.'};document.head.appendChild(sc)});
-  if(/[?&]sent=1/.test(location.search)){var ok=document.createElement('div');ok.className='done';ok.setAttribute('role','status');ok.innerHTML='<b>✓ Order received</b><p>Thank you. Your order and file have reached us. We will message you on WhatsApp or email, usually the same day.</p>';qf.parentNode.insertBefore(ok,qf);qf.style.display='none'}
+  $('#ckPay').addEventListener('click',function(){var o=order(),ct=$('#ct').value.trim(),nm=$('#nm').value.trim();
+    pay({items:picked.slice(),name:nm,contact:ct,notes:$('#nt').value.trim(),file_link:$('#lk').value.trim(),file_name:ff.files[0]?ff.files[0].name:''},prefillFrom(ct,nm),ckSt,this,
+      function(pid,no,unverified){ // paid: send the order details and file to us by email
+        hid('services',o.items.map(function(x){return x[1]+' ('+inr(x[2])+')'}).join(', '));hid('amount_paid',inr(o.total));
+        hid('payment','Razorpay · '+pid+(unverified?' · CHECK IN RAZORPAY':''));hid('delivery','about '+o.days+(o.days===1?' day':' days'));
+        hid('_subject','PAID '+inr(o.total)+' · MS-'+no+' · '+svcName()+' · '+nm);
+        hid('_next','https://mysortify.com/?sent=1&no='+no+'#order');
+        ckSt.style.color='var(--green)';ckSt.textContent='Payment received. Sending your order…';
+        qf.action='https://formsubmit.co/'+ORDER_TO;qf.method='POST';HTMLFormElement.prototype.submit.call(qf)})});
+  if(/[?&]sent=1/.test(location.search)){var no=(location.search.match(/[?&]no=(\\d+)/)||[])[1];var ok=document.createElement('div');ok.className='done';ok.setAttribute('role','status');
+    ok.innerHTML='<b>✓ Payment received, order placed'+(no?' · #MS-'+no:'')+'</b><p>Thank you. Your order and file have reached us. We will message you on WhatsApp or email, usually the same day.</p>';qf.parentNode.insertBefore(ok,qf);qf.style.display='none'}
+
   // pay a confirmed quote
-  var pm=$('#payM'),pb=$('#payBd'),ps=$('#paySvc'),pa=$('#payAmt');
-  OS.forEach(function(o){var x=document.createElement('option');x.value=o[0];x.dataset.price=o[2];x.textContent=o[1]+' · from '+inr(o[2]);ps.appendChild(x)});
+  var pm=$('#payM'),pb=$('#payBd'),ps=$('#paySvc'),pa=$('#payAmt'),pst=$('#paySt');
+  OS.forEach(function(o){var x=document.createElement('option');x.value=o[0];x.dataset.price=o[2];x.textContent=o[1];ps.appendChild(x)});
   var oth=document.createElement('option');oth.value='other';oth.textContent='Something else';ps.appendChild(oth);
-  $$('.upiTxt',pm).forEach(function(e){e.textContent=UPI_ID});$('.cpy',pm).addEventListener('click',function(){copy(this,UPI_ID)});
-  function pupd(){var o=ps.options[ps.selectedIndex];if(document.activeElement!==pa&&!pa.dataset.touched)pa.value=o.dataset.price||'';
-    var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0,name=o.textContent.split(' · ')[0];
-    var link='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn=mysortify'+(amt?'&am='+amt+'.00':'')+'&cu=INR&tn='+encodeURIComponent('mysortify payment '+name);
-    $('#payApp').href=link;$('#payApp').textContent=amt?'Pay '+inr(amt)+' with a UPI app':'Pay with a UPI app';qrInto($('#payQr'),link);
-    $('#payWa').href=(window.MS_WA||'')+'?text='+encodeURIComponent('Hi mysortify, I have paid Rs '+amt+' by UPI for '+name+'. Screenshot attached.')}
+  function pupd(){var o=ps.options[ps.selectedIndex];if(!pa.dataset.touched)pa.value=o.dataset.price||'';var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0;$('#payGo span').textContent=amt?'Pay '+inr(amt)+' securely':'Pay securely'}
   ps.addEventListener('change',function(){pa.dataset.touched='';pupd()});pa.addEventListener('input',function(){pa.dataset.touched='1';pupd()});
-  function popen(){pupd();openM(pm,pb);if(!window.qrcode){var t=setInterval(function(){if(window.qrcode){clearInterval(t);pupd()}},300);setTimeout(function(){clearInterval(t)},6000)}}
+  $('#payGo').addEventListener('click',function(){var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0,nm=$('#payNm').value.trim(),ct=$('#payCt').value.trim();pst.style.color='';
+    if(amt<1){pst.textContent='Please enter the amount we confirmed with you.';pa.focus();return}
+    if(!nm){pst.textContent='Please add your name.';$('#payNm').focus();return}
+    if(!validContact(ct)){pst.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#payCt').focus();return}
+    pay({quote_amount:amt,service:ps.value,name:nm,contact:ct},prefillFrom(ct,nm),pst,this,function(pid,no){
+      $('#payBody').innerHTML='<div class="done" style="margin:0"><b>✓ Payment received · #MS-'+no+'</b><p>Thank you. We have your payment of '+inr(amt)+'. We will message you on WhatsApp or email, usually the same day.</p></div>'})});
+  function popen(){pupd();pst.textContent='';openM(pm,pb)}
   function pclose(){closeM(pm,pb);if(location.hash==='#pay')history.replaceState(null,'',location.pathname+location.search)}
   $$('[data-paynow],[data-paylink]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();popen()})});
   $('[data-px]').addEventListener('click',pclose);pb.addEventListener('click',pclose);
