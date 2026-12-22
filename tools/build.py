@@ -88,7 +88,8 @@ def footer():
 </div></footer>
 <a class="fab" href="#" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{I['wa']}</a>'''
 
-def page(head_seo, body, extra_head='', scripts=''):
+def page(head_seo, body, extra_head='', scripts='', home=False):
+    BODYCLS=' class="home"' if home else ''
     return f'''<!doctype html>
 <html lang="en-IN">
 <head>
@@ -96,7 +97,7 @@ def page(head_seo, body, extra_head='', scripts=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#f4f0e7">
+<meta name="theme-color" content="#070708">
 <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -106,7 +107,7 @@ def page(head_seo, body, extra_head='', scripts=''):
 {head_seo}
 {extra_head}
 </head>
-<body>
+<body{BODYCLS}>
 {INTRO_HTML}
 {header()}
 <main>
@@ -163,11 +164,11 @@ def services_html():
     for cid, name, sub, ic, bg, fg, items in CATS:
         rows = ''.join(f'<div class="item"><div><b>{n}</b><small>{d}</small></div><span class="dd">{days(dd)}</span><span class="pp">{price((k,n,d,p))}</span></div>' for k, n, d, p, dd, u in items)
         first = items[0]
-        cards.append(f'''<article class="svc" id="s-{cid}"><div class="svc-top"><div class="svc-ic" style="background:{bg};color:{fg}">{I[ic]}</div><div><h3>{name}</h3><small>{sub}</small></div></div>
+        cards.append(f'''<article class="svc" id="s-{cid}"><div class="svc-top"><div class="svc-ic" >{I[ic]}</div><div><h3>{name}</h3><small>{sub}</small></div></div>
 <div class="items">{rows}</div>
 {'<p class="xn">Domain, hosting, business email and any paid themes, plugins or photos are extra, paid at actual cost. Prices vary by provider.</p>' if cid=='web' else ''}
 <div class="svc-f"><a class="btn d sm" href="/?order={first[0]}#order">Order now</a><button type="button" class="btn s sm" data-det="{cid}">Details</button></div>
-<template id="det-{cid}"><div class="dt-h"><div class="svc-ic" style="background:{bg};color:{fg}">{I[ic]}</div><div><b>{name}</b><span>{sub}</span></div></div>{''.join(f'<section class="dt-i"><div class="dt-t"><h3>{n}</h3><span>{price((k,n,d,p))} · {days(dd)}</span></div><p>{DESC[k]}</p><a class="btn d sm" href="/?order={k}#order">Order this</a></section>' for k, n, d, p, dd, u in items)}<a class="dt-full" href="{first[5]}">See the full {name.lower()} page →</a></template></article>''')
+<template id="det-{cid}"><div class="dt-h"><div class="svc-ic" >{I[ic]}</div><div><b>{name}</b><span>{sub}</span></div></div>{''.join(f'<section class="dt-i"><div class="dt-t"><h3>{n}</h3><span>{price((k,n,d,p))} · {days(dd)}</span></div><p>{DESC[k]}</p><a class="btn d sm" href="/?order={k}#order">Order this</a></section>' for k, n, d, p, dd, u in items)}<a class="dt-full" href="{first[5]}">See the full {name.lower()} page →</a></template></article>''')
     return '\n'.join(cards)
 
 STEPS = [('Choose and add your file', 'Pick a service and upload your file or a Drive link. Takes a minute.', 'about 1 minute'),
@@ -192,7 +193,7 @@ def band(title, sub, order='/#order'):
     return f'''<section class="sec tight"><div class="wrap"><div class="band">
 <div><h2>{title}</h2><p>{sub}</p></div>
 <div class="cta"><a class="btn p" href="{order}">Start an order {I['arrow']}</a><a class="btn s" href="#" data-wa target="_blank" rel="noopener">{I['wa']}WhatsApp us</a></div>
-<svg class="bt" viewBox="0 0 460 200" aria-hidden="true"><g fill="none" stroke-width="1.5">{''.join(f'<path d="M0 {20+i*17} C120 {200-i*15}, 200 {10+i*12}, 300 {96+i*3} L460 {96+i*3}" stroke="{["#9fb7d4","#ffffff","#3a506b"][i%3]}" opacity=".5"/>' for i in range(8))}</g></svg>
+
 </div></div></section>'''
 
 # ---------------- home ----------------
@@ -201,23 +202,18 @@ def build_home():
     faq = faq_from_ld(src)
     os_js = json.dumps([[k, n, p, dd] for k, n, d, p, dd, u in ALL], ensure_ascii=False)
     body = f'''
-<section class="hero"><div class="wrap">
-  <div class="hero-g">
-    <div>
-      <h1>The messy work, <em>sorted.</em></h1>
-      <p class="lead">CVs, clean Excel data, dashboards and websites for job seekers and small businesses. You see the full price before you pay, and most jobs are ready in one or two days.</p>
-      <div class="cta"><a class="btn p" href="#order">Start an order {I['arrow']}</a><a class="btn s" href="#services">See services &amp; prices</a></div>
-      <div class="trust"><span>{I['check']}Fixed price, shown first</span><span>{I['check']}Ready in 1–2 days</span><span>{I['check']}Full refund before we start</span><span>{I['check']}Files deleted in 7 days</span></div>
-    </div>
-    <div class="ocard" aria-label="Example order">
-      <div class="oc-h"><span>Example order · #MS-1042</span><span class="badge">● In progress</span></div>
-      <div class="oc-t">Excel dashboard</div>
-      <div class="oc-rows"><div><span>Your file</span><b>sales_2026.xlsx</b></div><div><span>Ready by</span><b>Thursday, 6 pm</b></div><div><span>Changes included</span><b>1 round</b></div></div>
-      <div class="oc-tot"><span style="color:var(--mut);font-weight:600">Fixed price</span><b>₹799</b></div>
-      <div class="steps-mini"><span class="on"><i></i>Ordered</span><span class="on"><i></i>Paid</span><span class="on"><i></i>Working</span><span><i></i>Delivered</span></div>
-      <div class="oc-note">{I['info']}One person handles your job from start to finish.</div>
-    </div>
-  </div>
+<section class="dhero" id="hero"><div class="wrap dh-in">
+  <div class="hname" aria-hidden="true">mysortify</div>
+  <nav class="kits" aria-label="Services">
+    <a class="kt k1" href="#s-career"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="42" y="14" width="76" height="96" rx="5" fill="#dde3ea"/><rect x="51" y="24" width="34" height="6" rx="2" fill="#0b132b"/><rect x="51" y="34" width="22" height="3" rx="2" fill="#4a6382"/><rect x="51" y="45" width="58" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="52" width="50" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="68" width="58" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="75" width="44" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="91" width="58" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="61" width="18" height="3" rx="2" fill="#4a6382"/><rect x="51" y="84" width="18" height="3" rx="2" fill="#4a6382"/></svg><b>CVs &amp; LinkedIn</b><span>from ₹349</span></a>
+    <a class="kt k2" href="#s-data"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="22" y="18" width="116" height="74" rx="6" fill="#1d2a42"/><path d="M22 24a6 6 0 0 1 6-6h104a6 6 0 0 1 6 6v10H22z" fill="#9fb7d4"/><rect x="30" y="42" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="42" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="42" width="24" height="4" rx="2" fill="#4a6382"/><rect x="30" y="55" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="55" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="55" width="24" height="4" rx="2" fill="#4a6382"/><rect x="30" y="68" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="68" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="68" width="24" height="4" rx="2" fill="#4a6382"/><rect x="30" y="81" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="81" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="81" width="24" height="4" rx="2" fill="#4a6382"/><path d="M22 50h116" stroke="#33455f"/><path d="M22 63h116" stroke="#33455f"/><path d="M22 76h116" stroke="#33455f"/></svg><b>Data clean-up</b><span>from ₹299</span></a>
+    <a class="kt k3" href="#s-dash"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="24" y="70" width="12" height="22" rx="3" fill="#4a6382"/><rect x="43" y="58" width="12" height="34" rx="3" fill="#4a6382"/><rect x="62" y="64" width="12" height="28" rx="3" fill="#4a6382"/><rect x="81" y="46" width="12" height="46" rx="3" fill="#4a6382"/><rect x="100" y="38" width="12" height="54" rx="3" fill="#4a6382"/><rect x="119" y="22" width="12" height="70" rx="3" fill="#dde3ea"/><path d="M30 62L49 50L68 55L87 36L106 28L125 13" fill="none" stroke="#9fb7d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="125" cy="13" r="4" fill="#dde3ea"/></svg><b>Dashboards</b><span>from ₹799</span></a>
+    <a class="kt k4" href="#s-web"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="20" y="16" width="120" height="86" rx="7" fill="#1d2a42"/><circle cx="29" cy="25" r="2.2" fill="#9fb7d4"/><circle cx="37" cy="25" r="2.2" fill="#9fb7d4"/><circle cx="45" cy="25" r="2.2" fill="#9fb7d4"/><rect x="56" y="22" width="74" height="6" rx="3" fill="#33455f"/><rect x="20" y="34" width="120" height="34" rx="0" fill="#4a6382"/><rect x="30" y="42" width="46" height="6" rx="2" fill="#dde3ea"/><rect x="30" y="53" width="26" height="8" rx="4" fill="#0b132b"/><rect x="30" y="75" width="30" height="18" rx="3" fill="#33455f"/><rect x="65" y="75" width="30" height="18" rx="3" fill="#33455f"/><rect x="100" y="75" width="30" height="18" rx="3" fill="#33455f"/></svg><b>Websites</b><span>from ₹2,999</span></a>
+  </nav>
+  <div class="dsub"><h1>The messy work, <em>sorted.</em></h1>
+    <p>CVs, clean Excel data, dashboards and websites for job seekers and small businesses. You see the price before you pay, and most jobs are ready in one or two days.</p>
+    <div class="dcta"><a class="dbtn w" href="#services">Start an order {I['arrow']}</a><a class="dbtn o" href="#work">See sample work</a></div></div>
+  <div class="dcred"><span><b>mysortify</b>India</span><span>Replies the same day</span></div>
 </div></section>
 
 <section class="sec alt" id="services"><div class="wrap">
@@ -235,7 +231,7 @@ def build_home():
     <article class="wk"><div class="wk-m m-li" aria-hidden="true"><div class="lip"><div class="bn"></div><div class="av">PS</div><div class="bd"><b>Priya Sharma</b><div class="hl">Data Analyst | SQL · Power BI · Excel | Turning messy data into clear decisions</div><div class="mt">Bengaluru · 500+ connections</div><span class="ow">● Open to work</span><i style="width:94%"></i><i style="width:76%"></i></div></div></div>
       <div class="wk-c"><span class="tg" style="color:var(--blue)">LinkedIn profile</span><h3>A profile recruiters understand</h3><p>A headline, About and experience that position you for the roles you want, using the words recruiters search for.</p><div class="wf"><span>from ₹449</span><a href="/?order=li#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-dash" aria-hidden="true"><div class="dbp"><div class="kp"><div><small>Sales</small><b>₹4.8L</b> <em>▲12%</em></div><div><small>Bills</small><b>1,284</b> <em>▲8%</em></div><div><small>Margin</small><b>32%</b></div></div>
-      <svg viewBox="0 0 270 120"><g fill="#c9d6fb"><rect x="8" y="62" width="22" height="48" rx="4"/><rect x="40" y="48" width="22" height="62" rx="4"/><rect x="72" y="56" width="22" height="54" rx="4"/><rect x="104" y="36" width="22" height="74" rx="4"/><rect x="136" y="44" width="22" height="66" rx="4"/><rect x="168" y="26" width="22" height="84" rx="4"/><rect x="200" y="32" width="22" height="78" rx="4"/></g><rect x="232" y="12" width="22" height="98" rx="4" fill="#3d6df2"/><path d="M19 70 L51 58 L83 62 L115 44 L147 50 L179 32 L211 36 L243 18" fill="none" stroke="#0b132b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="110.5" x2="270" y2="110.5" stroke="#e4e1da"/></svg></div></div>
+      <svg viewBox="0 0 270 120"><g fill="#b9c9dd"><rect x="8" y="62" width="22" height="48" rx="4"/><rect x="40" y="48" width="22" height="62" rx="4"/><rect x="72" y="56" width="22" height="54" rx="4"/><rect x="104" y="36" width="22" height="74" rx="4"/><rect x="136" y="44" width="22" height="66" rx="4"/><rect x="168" y="26" width="22" height="84" rx="4"/><rect x="200" y="32" width="22" height="78" rx="4"/></g><rect x="232" y="12" width="22" height="98" rx="4" fill="#0b132b"/><path d="M19 70 L51 58 L83 62 L115 44 L147 50 L179 32 L211 36 L243 18" fill="none" stroke="#0b132b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="110.5" x2="270" y2="110.5" stroke="#e4e1da"/></svg></div></div>
       <div class="wk-c"><span class="tg" style="color:var(--blue)">Excel dashboard</span><h3>Your numbers on one screen</h3><p>A clear view of sales, stock and dues, built on your own data and refreshed the moment new rows are added.</p><div class="wf"><span>from ₹799</span><a href="/?order=dash#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-cl" aria-hidden="true">
       <div class="tbm bad"><div class="th"><span>Before</span><span>4 problems</span></div><div class="r"><span class="x">ravi KUMAR</span><span class="x">12/3/24</span><span class="x">1.2k</span></div><div class="r"><span>Meena s</span><span class="x">3-4-2024</span><span class="x">—</span></div><div class="r dup"><span>ravi KUMAR</span><span>12/3/24</span><span>1.2k</span></div></div>
@@ -243,13 +239,13 @@ def build_home():
       <div class="tbm good"><div class="th"><span>After</span><span>clean</span></div><div class="r"><span>Ravi Kumar</span><span>12 Mar 2024</span><span>₹1,200</span></div><div class="r"><span>Meena S</span><span>03 Apr 2024</span><span>₹860</span></div></div></div>
       <div class="wk-c"><span class="tg" style="color:var(--green)">Data clean-up</span><h3>Messy sheets, sorted out</h3><p>Duplicates merged, names and dates standardised, figures checked, delivered as one sheet you can rely on.</p><div class="wf"><span>from ₹299</span><a href="/?order=clean#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-web" aria-hidden="true"><div class="brp"><div class="bar"><i></i><i></i><i></i><span>sharmadental.in</span></div><div class="nv">Sharma Dental <em>Services · Timings · Contact</em></div><div class="hr"><div><b>Gentle care for the whole family</b><p>Open all week · Koramangala</p><span class="bk">Book a visit</span></div><div class="ph"></div></div><div class="st3"><div></div><div></div><div></div></div></div></div>
-      <div class="wk-c"><span class="tg" style="color:#b9770e">Website</span><h3>A site that brings customers</h3><p>A fast, professionally designed site that reflects your brand, works flawlessly on phones, tablets and desktops, and turns visitors into enquiries.</p><div class="wf"><span>from ₹2,999</span><a href="/?order=one#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:#b4c8e0">Website</span><h3>A site that brings customers</h3><p>A fast, professionally designed site that reflects your brand, works flawlessly on phones, tablets and desktops, and turns visitors into enquiries.</p><div class="wf"><span>from ₹2,999</span><a href="/?order=one#order">Order this →</a></div></div></article>
     <article class="wk"><div class="wk-m m-auto" aria-hidden="true">
-      <div class="nd"><i style="background:#6a4fd1">F</i><div><b>New form entry</b><small>Customer books a slot</small></div><span class="ok">✓</span></div><div class="ln"></div>
+      <div class="nd"><i style="background:#2f4560">F</i><div><b>New form entry</b><small>Customer books a slot</small></div><span class="ok">✓</span></div><div class="ln"></div>
       <div class="nd"><i style="background:#1f9d63">S</i><div><b>Added to your sheet</b><small>Row 214 · Bookings</small></div><span class="ok">✓</span></div><div class="ln"></div>
       <div class="nd"><i style="background:#25a366">W</i><div><b>Reminder sent</b><small>Day before, 9:00 am</small></div><span class="ok">✓</span></div>
       <span class="runs">Runs on its own, every day</span></div>
-      <div class="wk-c"><span class="tg" style="color:#6a4fd1">Automation</span><h3>Stop repeating the same task</h3><p>Bookings, sheets, emails and reminders joined into one workflow that runs every day without you.</p><div class="wf"><span>from ₹1,499</span><a href="/?order=auto#order">Order this →</a></div></div></article>
+      <div class="wk-c"><span class="tg" style="color:#b4c8e0">Automation</span><h3>Stop repeating the same task</h3><p>Bookings, sheets, emails and reminders joined into one workflow that runs every day without you.</p><div class="wf"><span>from ₹1,499</span><a href="/?order=auto#order">Order this →</a></div></div></article>
   </div>
   </div><div class="cr-dots" role="tablist" aria-label="Choose a sample"></div>
   <p class="cr-note">Samples use made-up names and numbers.</p>
@@ -447,7 +443,7 @@ def build_home():
   if(location.hash==='#pay')setTimeout(popen,300);
 })();
 </script>'''.replace('__OS__', os_js)
-    open('index.html', 'w').write(page(seo_head(src), body, scripts=js))
+    open('index.html', 'w').write(page(seo_head(src), body, scripts=js, home=True).replace('<header class="top"','<header class="top dk"',1))
 
 # ---------------- service pages ----------------
 SP = {

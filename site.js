@@ -8,8 +8,9 @@
   $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
 
   var top = d.getElementById('top');
-  function sc() { if (top) top.classList.toggle('sc', window.scrollY > 8); }
-  addEventListener('scroll', sc, { passive: true }); sc();
+  var hero = d.getElementById('hero');
+  function sc() { if (!top) return; top.classList.toggle('sc', window.scrollY > 8); if (hero) top.classList.toggle('dk', window.scrollY < hero.offsetTop + hero.offsetHeight - top.offsetHeight - 140); }
+  addEventListener('scroll', sc, { passive: true }); addEventListener('resize', sc); sc();
 
   var btn = d.querySelector('.menu-btn'), mn = d.getElementById('mnav');
   function setMenu(open) { if (!mn) return; mn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
