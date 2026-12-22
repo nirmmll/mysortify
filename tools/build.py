@@ -107,7 +107,7 @@ def page(head_seo, body, extra_head='', scripts='', home=False):
 <script>try{{if(!sessionStorage.getItem('ms-i')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!/[?&](order|sent)=/.test(location.search))document.documentElement.classList.add('is-intro')}}catch(e){{}}</script>
 {head_seo}
 {extra_head}
-<script>(function(){{var n=new Date(Date.now()+198e5),m=n.getUTCMonth(),d=n.getUTCDate();if((m==11&&d>=15)||(m==0&&d==1))document.documentElement.classList.add('xmas')}})()</script>
+<script>(function(){{var n=new Date(Date.now()+198e5),m=n.getUTCMonth(),d=n.getUTCDate();if(m==11&&d>=15)document.documentElement.classList.add('xmas')}})()</script>
 </head>
 <body{BODYCLS}>
 {INTRO_HTML}
