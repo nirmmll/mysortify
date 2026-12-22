@@ -313,10 +313,10 @@ function payFlow(o,guest){
   v.querySelector('#payGo').addEventListener('click',async()=>{
     if(DEMO){done('pay_SAMPLE'+Math.random().toString(36).slice(2,10).toUpperCase());return;}
     try{
-      const {data,error}=await sb.functions.invoke('create-payment',{body:{order_id:o.id,guest:guest||null}});
+      const {data,error}=await sb.functions.invoke('create-payment',{body:{order_no:o.order_no,contact:guest?guest.phone:(o.contact||'')}});
       if(error)throw error;
-      const rz=new window.Razorpay({key:RAZORPAY_KEY_ID,order_id:data.razorpay_order_id,amount:data.amount,currency:'INR',name:'mysortify',description:'#MS-'+o.order_no+' '+(isAdv?'advance':'balance'),
-        prefill:{name:me?.name||'',email:me?.email||'',contact:me?.phone||''},theme:{color:'#e5484d'},
+      const rz=new window.Razorpay({key:data.key||RAZORPAY_KEY_ID,order_id:data.razorpay_order_id,amount:data.amount,currency:'INR',name:'mysortify',description:'#MS-'+o.order_no+' '+(isAdv?'advance':'balance'),
+        prefill:{name:me?.name||'',email:me?.email||'',contact:guest?'+91'+guest.phone:me?.phone||''},theme:{color:'#e5484d'},
         handler:async r=>{const {error:e2}=await sb.functions.invoke('verify-payment',{body:r});if(e2){toast('We got your payment but could not confirm it yet. We will check and update you.');return;}done(r.razorpay_payment_id);}});
       rz.open();
     }catch(e){toast('Could not start the payment. Please try again.');}
@@ -334,11 +334,13 @@ function quickPay(){
     ${DEMO?'<div class="sim">Sample preview: try MS-1042 with 98450 12345.</div>':''}
     <button class="btn red" type="button" id="qGo">Find my order</button><div class="msg" id="qMsg" aria-live="polite"></div>`);
   v.querySelector('#qGo').addEventListener('click',async()=>{
-    const n=v.querySelector('#qN').value.replace(/\D/g,''),ph=v.querySelector('#qM').value.replace(/\D/g,'').slice(-10),m=v.querySelector('#qMsg');
-    if(!n||ph.length<10){m.className='msg bad';m.textContent='Enter your order number and 10-digit phone number.';return;}
+    const n=v.querySelector('#qN').value.replace(/\D/g,''),r=vPhone(v.querySelector('#qM').value),ph=r.v,m=v.querySelector('#qMsg');
+    if(!n){m.className='msg bad';m.textContent='Enter your order number, like MS-1042.';v.querySelector('#qN').focus();return;}
+    if(r.e){m.className='msg bad';m.textContent=r.e;v.querySelector('#qM').focus();return;}
+    v.querySelector('#qM').value=r.show;
     let o=null;
     if(DEMO){const all=sample();if(LOOKUP[n]&&LOOKUP[n].phone===ph)o=all.find(x=>String(x.order_no)===n);}
-    else{const {data}=await sb.functions.invoke('find-order',{body:{order_no:n,phone:ph}});o=data?.order||null;}
+    else{const {data}=await sb.functions.invoke('find-order',{body:{order_no:n,contact:ph}});o=data?.order||null;}
     if(!o){m.className='msg bad';m.textContent='We couldn\u2019t find that order. Check the number, or ask us on WhatsApp.';return;}
     if(!dueNow(o)){m.className='msg ok';m.textContent='Nothing to pay on #MS-'+o.order_no+' right now.';return;}
     v.remove();payFlow(o,{order_no:n,phone:ph});
@@ -350,7 +352,26 @@ function setTab(up){$('#tIn').setAttribute('aria-selected',!up);$('#tUp').setAtt
 $('#tIn').onclick=()=>setTab(false);$('#tUp').onclick=()=>setTab(true);
 document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password');}));
 $('#upP').addEventListener('input',e=>{const p=e.target.value;const sc=(p.length>=8)+(/\d/.test(p))+(/[^A-Za-z0-9]/.test(p)||/[A-Z]/.test(p));$('#meter').className='meter'+(p?' s'+Math.max(1,sc):'');$('#mhint').textContent=!p?'Use 8+ characters with a number.':sc>=3?'Strong password.':sc===2?'Good. Add a capital or symbol to make it stronger.':'Too weak. Use 8+ characters with a number.';});
-const okEmail=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+// same checks as the order form
+  var DOM={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmaill.com':'gmail.com','gmil.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmail.in':'gmail.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.con':'outlook.com','iclod.com':'icloud.com','icloud.con':'icloud.com','rediffmail.con':'rediffmail.com'};
+  function vName(v){v=v.trim();if(!v)return {e:'Please add your name.'};if(!/[a-z\u00c0-\uffff]{2}/i.test(v.replace(/[\s.]/g,''))||/\d{3}|@|https?:/i.test(v))return {e:'Please enter your real name, using letters.'};return {v:v.replace(/\s+/g,' ')}}
+  function vPhone(v){v=v.trim();if(!v)return {e:'Please add your mobile number.'};
+    if(/[^\d\s+().-]/.test(v))return {e:'A mobile number has only digits.'};
+    var d=v.replace(/\D/g,'');if(/^\+(?!91)/.test(v.replace(/[\s(]/g,'')))return {e:'Please use an Indian mobile number (+91).'};
+    if(d.length===12&&d.slice(0,2)==='91')d=d.slice(2);else if(d.length===11&&d[0]==='0')d=d.slice(1);
+    if(d.length<10)return {e:'That is '+d.length+(d.length===1?' digit':' digits')+'. A mobile number has 10.'};
+    if(d.length>10)return {e:'That is too long. A mobile number has 10 digits.'};
+    if(!/^[6-9]/.test(d))return {e:'Indian mobile numbers start with 6, 7, 8 or 9.'};
+    if(/(\d)\1{6}/.test(d)||d==='9876543210')return {e:'That does not look like a real number. Please check it.'};
+    return {v:d,show:d.slice(0,5)+' '+d.slice(5)}}
+  function vEmail(v,need){v=v.trim();if(!v)return need?{e:'Please add your email address.'}:{v:''};
+    if(/\s/.test(v))return {e:'An email address has no spaces.'};if(v.indexOf('@')<0)return {e:'An email address needs an @, like name@gmail.com.'};
+    var p=v.split('@'),dm=(p[1]||'').toLowerCase();
+    if(p.length!==2||v.length>120||!/^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*$/i.test(p[0])||p[0].length>64||!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/.test(dm))return {e:'Please check this email address. It should look like name@gmail.com.'};
+    if(DOM[dm])return {e:'Did you mean ',fix:p[0]+'@'+DOM[dm]};return {v:p[0]+'@'+dm}}
+const okEmail=e=>!vEmail(e,true).e;
+const say=r=>r.e+(r.fix?r.fix+'?':'');
+$('#upM').addEventListener('blur',e=>{const r=vPhone(e.target.value);if(!r.e)e.target.value=r.show;});
 $('#fIn').addEventListener('submit',async e=>{
   e.preventDefault();const em=$('#inE').value.trim(),pw=$('#inP').value,m=$('#mIn');
   if(!okEmail(em)||!pw){m.className='msg bad';m.textContent='Enter your email and password.';return;}
@@ -361,11 +382,12 @@ $('#fIn').addEventListener('submit',async e=>{
 });
 $('#fUp').addEventListener('submit',async e=>{
   e.preventDefault();const n=$('#upN').value.trim(),em=$('#upE').value.trim(),ph=$('#upM').value.trim(),pw=$('#upP').value,m=$('#mUp');
-  if(!n||!okEmail(em)){m.className='msg bad';m.textContent='Enter your name and a valid email.';return;}
+  const rn=vName(n),re=vEmail(em,true),rp=ph?vPhone(ph):{v:''};
+  for(const [r,id] of [[rn,'#upN'],[re,'#upE'],[rp,'#upM']])if(r.e){m.className='msg bad';m.textContent=say(r);$(id).focus();return;}
   if(pw.length<8||!/\d/.test(pw)){m.className='msg bad';m.textContent='Password needs 8+ characters and a number.';return;}
   if(DEMO){m.className='msg ok';m.textContent='Sample preview: account created. Opening the sample account…';setTimeout(enterDemo,1000);return;}
   m.className='msg';m.textContent='Creating your account…';
-  const {error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:n,phone:ph},emailRedirectTo:location.origin+location.pathname}});
+  const {error}=await sb.auth.signUp({email:re.v,password:pw,options:{data:{full_name:rn.v,phone:rp.v},emailRedirectTo:location.origin+location.pathname}});
   m.className='msg '+(error?'bad':'ok');m.textContent=error?error.message:'Almost done. Check your email to confirm your account.';
 });
 $('#forgot').addEventListener('click',async()=>{

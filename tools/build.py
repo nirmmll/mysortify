@@ -284,7 +284,8 @@ def build_home():
     <div class="dropw" id="dropw"><label class="drop" id="drop"><input type="file" id="ff" name="attachment"><span class="dic">{I['up']}</span><span id="ffl"><b>Tap to add your file</b><small>Up to 7 MB · Excel, CSV, PDF, Word or photos</small></span></label><button type="button" class="ffx" id="ffx" hidden aria-label="Remove attached file">✕ Remove</button></div>
     <input id="lk" name="file_link" class="fld" placeholder="Or paste a Google Drive link" aria-label="Google Drive or other file link" inputmode="url">
     <div class="fh"><i>3</i>Your details</div>
-    <div class="row2"><input id="nm" name="name" class="fld" placeholder="Your name" autocomplete="name" aria-label="Your name" required><input id="ct" name="contact" class="fld" placeholder="WhatsApp number or email" autocomplete="email" aria-label="WhatsApp number or email" required></div>
+    <div class="row2"><div><input id="nm" name="name" class="fld" placeholder="Your name" autocomplete="name" aria-label="Your name" maxlength="80" required></div><div><div class="tel"><span aria-hidden="true">+91</span><input id="ph" name="mobile" type="tel" inputmode="tel" class="fld" placeholder="WhatsApp number" autocomplete="tel" aria-label="WhatsApp mobile number, 10 digits" maxlength="18" required></div></div></div>
+    <input id="em" name="email" type="email" inputmode="email" class="fld" placeholder="Email address (optional)" autocomplete="email" aria-label="Email address, optional" maxlength="120" autocapitalize="off" spellcheck="false">
     <textarea id="nt" name="notes" class="fld" placeholder="Anything we should know? (optional)" aria-label="Notes"></textarea>
     <label class="agree"><input type="checkbox" id="fok" name="consent" required><span>I agree my file is used only to do this work. See the <button type="button" data-legal="privacy">privacy policy</button>.</span></label>
     <div class="total"><div><span>Total</span><b id="qTot">₹0</b><small id="qDays">Pick a service to see the price</small></div><button type="button" class="btn p" id="sendBtn">Review &amp; pay {I['arrow']}</button></div>
@@ -323,7 +324,8 @@ def build_home():
   <div class="md-b" id="payBody">
     <label><span style="margin-top:0">Your service</span><select id="paySvc" class="fld"></select></label>
     <label><span>Amount we confirmed (₹)</span><input id="payAmt" class="fld" inputmode="numeric" placeholder="e.g. 799"></label>
-    <div class="row2"><label><span>Your name</span><input id="payNm" class="fld" autocomplete="name"></label><label><span>WhatsApp or email</span><input id="payCt" class="fld" autocomplete="email"></label></div>
+    <div class="row2"><div><label for="payNm"><span>Your name</span></label><input id="payNm" class="fld" autocomplete="name" maxlength="80"></div><div><label for="payPh"><span>WhatsApp number</span></label><div class="tel"><span aria-hidden="true">+91</span><input id="payPh" type="tel" inputmode="tel" class="fld" autocomplete="tel" maxlength="18"></div></div></div>
+    <label for="payEm"><span>Email address (optional)</span></label><input id="payEm" type="email" inputmode="email" class="fld" autocomplete="email" maxlength="120" autocapitalize="off" spellcheck="false">
     <button type="button" class="btn p" id="payGo"><span>Pay securely</span>{I['lock']}</button>
     <div class="methods"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div>
     <p class="st" id="paySt" aria-live="polite"></p>
@@ -369,13 +371,43 @@ def build_home():
   ff.addEventListener('change',showFile);
   ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
   ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');if(e==='drop'&&ev.dataTransfer.files.length){try{ff.files=ev.dataTransfer.files;showFile()}catch(x){}}})});
-  function validContact(c){return /@.+\\./.test(c)||c.replace(/\\D/g,'').length>=10}
-  function check(){var st=$('#st');$$('.fld').forEach(function(f){f.classList.remove('bad')});
+  // ---- checks shared by the order form and the quote window (the server repeats them)
+  var DOM={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmaill.com':'gmail.com','gmil.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmail.in':'gmail.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.con':'outlook.com','iclod.com':'icloud.com','icloud.con':'icloud.com','rediffmail.con':'rediffmail.com'};
+  function vName(v){v=v.trim();if(!v)return {e:'Please add your name.'};if(!/[a-z\\u00c0-\\uffff]{2}/i.test(v.replace(/[\\s.]/g,''))||/\\d{3}|@|https?:/i.test(v))return {e:'Please enter your real name, using letters.'};return {v:v.replace(/\\s+/g,' ')}}
+  function vPhone(v){v=v.trim();if(!v)return {e:'Please add your mobile number.'};
+    if(/[^\\d\\s+().-]/.test(v))return {e:'A mobile number has only digits.'};
+    var d=v.replace(/\\D/g,'');if(/^\\+(?!91)/.test(v.replace(/[\\s(]/g,'')))return {e:'Please use an Indian mobile number (+91).'};
+    if(d.length===12&&d.slice(0,2)==='91')d=d.slice(2);else if(d.length===11&&d[0]==='0')d=d.slice(1);
+    if(d.length<10)return {e:'That is '+d.length+(d.length===1?' digit':' digits')+'. A mobile number has 10.'};
+    if(d.length>10)return {e:'That is too long. A mobile number has 10 digits.'};
+    if(!/^[6-9]/.test(d))return {e:'Indian mobile numbers start with 6, 7, 8 or 9.'};
+    if(/(\\d)\\1{6}/.test(d)||d==='9876543210')return {e:'That does not look like a real number. Please check it.'};
+    return {v:d,show:d.slice(0,5)+' '+d.slice(5)}}
+  function vEmail(v,need){v=v.trim();if(!v)return need?{e:'Please add your email address.'}:{v:''};
+    if(/\\s/.test(v))return {e:'An email address has no spaces.'};if(v.indexOf('@')<0)return {e:'An email address needs an @, like name@gmail.com.'};
+    var p=v.split('@'),dm=(p[1]||'').toLowerCase();
+    if(p.length!==2||v.length>120||!/^[a-z0-9_%+-]+(\\.[a-z0-9_%+-]+)*$/i.test(p[0])||p[0].length>64||!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,24}$/.test(dm))return {e:'Please check this email address. It should look like name@gmail.com.'};
+    if(DOM[dm])return {e:'Did you mean ',fix:p[0]+'@'+DOM[dm]};return {v:p[0]+'@'+dm}}
+  function vLink(v){v=v.trim();if(!v)return {v:''};if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;
+    try{var u=new URL(v);if(!/^https?:$/.test(u.protocol)||!/^([a-z0-9-]+\\.)+[a-z]{2,}$/i.test(u.hostname))throw 0;return {v:u.href}}catch(x){return {e:'That link does not look right. Paste the full link, starting with https://'}}}
+  // shows the message right under the box, in red, and clears it as soon as it is fixed
+  // wait for the finger to lift, so a new message never moves the button being tapped
+  var held=false;document.addEventListener('pointerdown',function(){held=true},true);['pointerup','pointercancel'].forEach(function(e){document.addEventListener(e,function(){held=false},true)});
+  function field(id,fn){var i=$('#'+id),wrap=i.closest('.tel')||i,p=document.createElement('p');p.className='ferr';p.id=id+'E';p.setAttribute('role','alert');p.hidden=true;wrap.insertAdjacentElement('afterend',p);i.setAttribute('aria-describedby',p.id);
+    function paint(r){i.classList.toggle('bad',!!r.e);wrap.classList.toggle('bad',!!r.e);i.setAttribute('aria-invalid',r.e?'true':'false');p.hidden=!r.e;p.textContent=r.e||'';
+      if(r.fix){var b=document.createElement('button');b.type='button';b.textContent=r.fix;p.appendChild(b);p.appendChild(document.createTextNode('?'));b.addEventListener('click',function(){i.value=r.fix;run()})}}
+    function run(){var r=fn(i.value);paint(r);if(!r.e&&r.show)i.value=r.show;else if(!r.e&&r.v)i.value=r.v;return r}
+    i.addEventListener('blur',function(){if(!i.value.trim())return;if(held)document.addEventListener('pointerup',function(){setTimeout(run,0)},{once:true});else run()});
+    i.addEventListener('input',function(){if(i.classList.contains('bad')&&!fn(i.value).e)paint({})});
+    return {el:i,run:run}}
+  function telKeys(i){i.addEventListener('input',function(){var a=i.value.replace(/[^\\d\\s+()-]/g,'');if(a!==i.value)i.value=a})}
+  function all(fs){var out=[],bad=null;fs.forEach(function(f){var r=f.run();out.push(r.v);if(r.e&&!bad)bad=f});if(bad){bad.el.focus();return null}return out}
+  var fN=field('nm',vName),fP=field('ph',vPhone),fE=field('em',function(v){return vEmail(v)}),fL=field('lk',vLink);telKeys(fP.el);var who=null;
+  function check(){var st=$('#st');st.textContent='';
     if(!picked.length){st.textContent='Please pick at least one service in Services & prices.';$('#services').scrollIntoView({block:'start'});return false}
-    if(!$('#nm').value.trim()){st.textContent='Please add your name.';$('#nm').classList.add('bad');$('#nm').focus();return false}
-    if(!validContact($('#ct').value.trim())){st.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#ct').classList.add('bad');$('#ct').focus();return false}
-    if(!$('#fok').checked){st.textContent='Please tick the box to agree to how we use your file.';return false}
-    st.textContent='';return true}
+    var a=all([fL,fN,fP,fE]);if(!a){st.textContent='Please fix the boxes marked in red.';return false}
+    if(!$('#fok').checked){st.textContent='Please tick the box to agree to how we use your file.';$('#fok').focus();return false}
+    who={link:a[0],name:a[1],phone:a[2],email:a[3]};return true}
 
   // modals
   var last=null;
@@ -395,7 +427,7 @@ def build_home():
           post('verify-payment',p).then(function(v){done(p.razorpay_payment_id,v.order_no||o.order_no)}).catch(function(){done(p.razorpay_payment_id,o.order_no,true)})},
         modal:{ondismiss:function(){btn.disabled=false;stEl.style.color='';stEl.textContent='Payment cancelled. Nothing was charged.'}}}).open();
       stEl.textContent=''}).catch(function(e){btn.disabled=false;stEl.style.color='';stEl.textContent=e.message})}
-  function prefillFrom(ct,nm){var mail=/@/.test(ct);return {name:nm,email:mail?ct:'',contact:mail?'':ct.replace(/\\D/g,'').slice(-10)}}
+  function prefillFrom(w){return {name:w.name,email:w.email||'',contact:'+91'+w.phone}}
 
   // service details window
   var dm=$('#detM'),db=$('#detBd');
@@ -413,8 +445,8 @@ def build_home():
   $('#sendBtn').addEventListener('click',function(){if(check())ckOpen()});
   $$('[data-x]',ck).forEach(function(x){x.addEventListener('click',function(){closeM(ck,ckBd)})});ckBd.addEventListener('click',function(){closeM(ck,ckBd)});
   function hid(n,v){var i=qf.querySelector('[name="'+n+'"]');if(i)i.value=v}
-  $('#ckPay').addEventListener('click',function(){var o=order(),ct=$('#ct').value.trim(),nm=$('#nm').value.trim();
-    pay({items:picked.slice(),name:nm,contact:ct,notes:$('#nt').value.trim(),file_link:$('#lk').value.trim(),file_name:ff.files[0]?ff.files[0].name:''},prefillFrom(ct,nm),ckSt,this,
+  $('#ckPay').addEventListener('click',function(){if(!check()){closeM(ck,ckBd);return}var o=order(),nm=who.name;
+    pay({items:picked.slice(),name:nm,phone:who.phone,email:who.email,contact:who.phone,notes:$('#nt').value.trim(),file_link:who.link,file_name:ff.files[0]?ff.files[0].name:''},prefillFrom(who),ckSt,this,
       function(pid,no,unverified){ // paid: send the order details and file to us by email
         hid('services',o.items.map(function(x){return x[1]+' ('+inr(x[2])+')'}).join(', '));hid('amount_paid',inr(o.total));
         hid('payment','Razorpay · '+pid+(unverified?' · CHECK IN RAZORPAY':''));hid('delivery','about '+o.days+(o.days===1?' day':' days'));
@@ -431,11 +463,11 @@ def build_home():
   var oth=document.createElement('option');oth.value='other';oth.textContent='Something else';ps.appendChild(oth);
   function pupd(){var o=ps.options[ps.selectedIndex];if(!pa.dataset.touched)pa.value=o.dataset.price||'';var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0;$('#payGo span').textContent=amt?'Pay '+inr(amt)+' securely':'Pay securely'}
   ps.addEventListener('change',function(){pa.dataset.touched='';pupd()});pa.addEventListener('input',function(){pa.dataset.touched='1';pupd()});
-  $('#payGo').addEventListener('click',function(){var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0,nm=$('#payNm').value.trim(),ct=$('#payCt').value.trim();pst.style.color='';
+  var qN=field('payNm',vName),qP=field('payPh',vPhone),qE=field('payEm',function(v){return vEmail(v)});telKeys(qP.el);
+  $('#payGo').addEventListener('click',function(){var amt=parseInt(String(pa.value).replace(/\\D/g,''),10)||0;pst.style.color='';pst.textContent='';
     if(amt<1){pst.textContent='Please enter the amount we confirmed with you.';pa.focus();return}
-    if(!nm){pst.textContent='Please add your name.';$('#payNm').focus();return}
-    if(!validContact(ct)){pst.textContent='Please add a WhatsApp number (10 digits) or an email.';$('#payCt').focus();return}
-    pay({quote_amount:amt,service:ps.value,name:nm,contact:ct},prefillFrom(ct,nm),pst,this,function(pid,no){
+    var a=all([qN,qP,qE]);if(!a){pst.textContent='Please fix the boxes marked in red.';return}var w={name:a[0],phone:a[1],email:a[2]};
+    pay({quote_amount:amt,service:ps.value,name:w.name,phone:w.phone,email:w.email,contact:w.phone},prefillFrom(w),pst,this,function(pid,no){
       $('#payBody').innerHTML='<div class="done" style="margin:0"><b>✓ Payment received · #MS-'+no+'</b><p>Thank you. We have your payment of '+inr(amt)+'. We will message you on WhatsApp or email, usually the same day.</p></div>'})});
   function popen(){pupd();pst.textContent='';openM(pm,pb)}
   function pclose(){closeM(pm,pb);if(location.hash==='#pay')history.replaceState(null,'',location.pathname+location.search)}

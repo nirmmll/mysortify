@@ -586,3 +586,10 @@ footer{margin-top:0}
 .xmas .kt:nth-child(even):before{transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){html.xmas:not(.is-intro) .xhat{animation:hatOn .75s cubic-bezier(.3,1.5,.5,1) 1.25s backwards}}
 @keyframes hatOn{from{transform:translateY(-.9em) rotate(-24deg);opacity:0}45%{opacity:1}to{transform:rotate(9deg)}}
+
+/* ---------- form checks: errors are red, under the box they belong to ---------- */
+.row2{align-items:start}
+.tel{position:relative}.tel span{position:absolute;left:16px;top:10px;height:52px;display:flex;align-items:center;color:var(--mut);font-size:16px;pointer-events:none}.tel .fld{padding-left:56px}
+.fld.bad,.fld.bad:focus{border-color:#f08a93;background:#241a26}
+.ferr{color:#ffadb4;font-size:14px;line-height:1.4;margin:7px 2px 2px;text-align:left}
+.ferr button{background:none;border:0;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:2px 0;font-size:14px}

@@ -504,7 +504,7 @@ function vOrders(){
 }
 function vOrder(){
   const o=orders.find(x=>x.id===cur);if(!o)return head('Order not found','');
-  const p=pay(o),t=total(o),a=adv(o),ph=phone(o.contact),mail=/@/.test(o.contact);
+  const p=pay(o),t=total(o),a=adv(o),ph=phone(o.contact),mail=o.email||(/@/.test(o.contact)?o.contact:'');
   const at=['new','quoted','advance_paid','in_progress','delivered'].indexOf(o.status);
   const steps=['Received','Quoted','Advance paid','In progress','Delivered'];
   const msg=`Hi ${o.name}, thanks for your request on mysortify (order #MS-${o.order_no}). Your fixed quote for ${o.service_name} is Rs ${t}. To start, please pay the 50% advance of Rs ${a} here: https://mysortify.com/#pay . The rest is paid on delivery.`;
@@ -528,10 +528,10 @@ function vOrder(){
   </div><div>
     <section class="card sec"><h2>Customer</h2>
       <div class="cust" style="margin-bottom:12px"><span class="av" style="background:${avc(o.name)}">${esc(initials(o.name))}</span><div><b>${esc(o.name)}</b><span>${orders.filter(x=>x.contact===o.contact).length} order(s)</span></div></div>
-      <dl class="kv"><dt>Contact</dt><dd>${esc(o.contact)}</dd></dl>
+      <dl class="kv"><dt>Contact</dt><dd>${esc(o.contact)}</dd>${o.email&&o.email!==o.contact?`<dt>Email</dt><dd>${esc(o.email)}</dd>`:''}</dl>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         ${ph?`<a class="btn sm red" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">${svg('wa')}Send quote</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${ph}">Chat</a>`:''}
-        ${mail?`<a class="btn sm${ph?'':' red'}" href="mailto:${esc(o.contact)}?subject=${encodeURIComponent('Your mysortify quote #MS-'+o.order_no)}&body=${encodeURIComponent(msg)}">${svg('mail')}Email quote</a>`:''}
+        ${mail?`<a class="btn sm${ph?'':' red'}" href="mailto:${esc(mail)}?subject=${encodeURIComponent('Your mysortify quote #MS-'+o.order_no)}&body=${encodeURIComponent(msg)}">${svg('mail')}Email quote</a>`:''}
       </div></section>
     <section class="card sec"><h2>Progress status</h2><select class="sel" id="fst" aria-label="Progress status">${STATUS.map(([k,l])=>`<option value="${k}" ${o.status===k?'selected':''}>${l}</option>`).join('')}</select></section>
     ${o.notes?`<section class="card sec"><h2>Customer note</h2><p class="notes">${esc(o.notes)}</p></section>`:''}
