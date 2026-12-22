@@ -77,14 +77,43 @@
   var de = document.documentElement, el = document.querySelector('div.intro');
   if (!de.classList.contains('is-intro') || !el) { if (el) el.remove(); de.classList.remove('is-intro'); return; }
   try { sessionStorage.setItem('ms-i', '1'); } catch (e) {}
-  var timers = [], ended = false;
-  requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('s1'); }); });
-  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function finish() { if (ended) return; ended = true; de.classList.remove('is-intro'); el.remove(); }
-  function open(delay) { el.classList.add('s2', 's3'); at(delay, function () { el.classList.add('s4'); at(1050, finish); }); }
-  at(820, function () { el.classList.add('s2'); });
-  at(1250, function () { el.classList.add('s3'); });
-  at(1500, function () { el.classList.add('s4'); at(1050, finish); });
-  function skip() { if (el.classList.contains('s4')) return; timers.forEach(clearTimeout); timers = []; el.classList.add('s1'); open(120); }
-  el.addEventListener('click', skip); addEventListener('keydown', function k(e) { removeEventListener('keydown', k); skip(); });
+  var w = el.querySelector('.w'), home = document.querySelector('.dhero .hname'), ended = false, gone = false, tm;
+  function finish() { if (ended) return; ended = true; de.classList.remove('is-intro', 'ms-go'); el.remove(); }
+  function fade() { if (el.animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = finish; else finish(); }
+  function place() { var r = home.getBoundingClientRect(); w.style.left = r.left + 'px'; w.style.top = r.top + 'px'; return r; }
+  // same word, same size: start small in the middle of the screen
+  function start(r) { var k = innerWidth < 640 ? .62 : .5; return 'translate(' + (innerWidth / 2 - r.left - r.width * k / 2) + 'px,' + (innerHeight / 2 - r.top - r.height * k / 2) + 'px) scale(' + k + ')'; }
+  function go(quick) {
+    if (gone || ended) return; gone = true; clearTimeout(tm);
+    var r = place(), D = quick ? 520 : 1150; if (r.bottom < 0) return fade();
+    w.style.opacity = 1; w.getAnimations().forEach(function (a) { a.cancel(); });
+    w.animate([{ transform: start(r) }, { transform: 'none' }], { duration: D, easing: 'cubic-bezier(.72,0,.16,1)', fill: 'both' }).onfinish = finish;
+    el.animate([{ backgroundColor: '#070708' }, { backgroundColor: 'rgba(7,7,8,0)' }], { duration: D * .5, delay: D * .48, easing: 'ease-out', fill: 'both' });
+  }
+  if (!home || !w.animate) return finish();
+  de.classList.add('ms-go');
+  var ready = document.fonts && document.fonts.load ? document.fonts.load('700 100px "Plus Jakarta Sans"') : Promise.resolve();
+  Promise.race([ready, new Promise(function (r) { setTimeout(r, 700); })]).then(function () {
+    if (gone || ended) return; var t = start(place());
+    w.animate([{ opacity: 0, transform: t, filter: 'blur(10px)' }, { opacity: 1, transform: t, filter: 'blur(0)' }], { duration: 650, easing: 'ease-out', fill: 'both' });
+    tm = setTimeout(function () { go(); }, 1150);
+  });
+  el.addEventListener('click', function () { go(true); }); addEventListener('keydown', function k() { removeEventListener('keydown', k); go(true); });
+})();
+
+(function () {
+  var d = document;
+  // christmas snow, first screen only; stops when it is off screen
+  var sn = d.querySelector('.xsnow');
+  if (sn && d.documentElement.classList.contains('xmas') && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var sx = sn.getContext('2d'), W, H, fl = [], on = false, last = 0;
+    var size = function () { var r = Math.min(2, devicePixelRatio || 1); W = sn.clientWidth; H = sn.clientHeight; sn.width = W * r; sn.height = H * r; sx.setTransform(r, 0, 0, r, 0, 0);
+      var n = W < 640 ? 42 : 95; while (fl.length < n) fl.push({ x: Math.random(), y: Math.random(), r: .7 + Math.random() * 1.9, s: .5 + Math.random(), p: Math.random() * 6.3 }); fl.length = n; };
+    var step = function (t) { if (!on) return; var dt = Math.min(50, t - last) / 1000; last = t; sx.clearRect(0, 0, W, H); sx.fillStyle = '#c9d5e3';
+      fl.forEach(function (f) { f.y += dt * f.s * 26 / H; if (f.y > 1.01) { f.y = -.01; f.x = Math.random(); }
+        sx.globalAlpha = (.24 + f.r * .18) * Math.min(1, (1 - f.y) * 4); sx.beginPath(); sx.arc(f.x * W + Math.sin(t / 1900 + f.p) * 14, f.y * H, f.r, 0, 6.3); sx.fill(); });
+      requestAnimationFrame(step); };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(step); } else if (!v) on = false; }).observe(sn);
+  }
 })();

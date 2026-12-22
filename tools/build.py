@@ -58,7 +58,7 @@ def threads(seed=4, w=1160, h=120, n=11):
     return f'<svg class="threads" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{"".join(out)}</svg>'
 
 GL='#%&$@*/<>[]{}=+01'
-INTRO_HTML='<div class="intro" aria-hidden="true"><div class="d t"></div><div class="d b"></div><i class="seam"></i><div class="c"><div class="w">'+''.join('<span style="--d:'+str(abs(i-4)*70)+'ms">'+ch+'</span>' for i,ch in enumerate('mysortify'))+'</div><div class="s">The messy work, sorted</div></div><span class="sk">Tap to skip</span></div>'
+INTRO_HTML='<div class="intro" aria-hidden="true"><div class="w hname">mysortify</div></div>'
 NAV = [('/#services', 'Services & prices'), ('/#how', 'How it works'), ('/#faq', 'FAQ'), ('/#order', 'Order')]
 def header():
     links = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV[:3])
@@ -106,6 +106,7 @@ def page(head_seo, body, extra_head='', scripts='', home=False):
 <script>try{{if(!sessionStorage.getItem('ms-i')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!/[?&](order|sent)=/.test(location.search))document.documentElement.classList.add('is-intro')}}catch(e){{}}</script>
 {head_seo}
 {extra_head}
+<script>(function(){{var n=new Date(Date.now()+198e5),m=n.getUTCMonth(),d=n.getUTCDate();if((m==11&&d>=15)||(m==0&&d==1))document.documentElement.classList.add('xmas')}})()</script>
 </head>
 <body{BODYCLS}>
 {INTRO_HTML}
@@ -202,8 +203,8 @@ def build_home():
     faq = faq_from_ld(src)
     os_js = json.dumps([[k, n, p, dd] for k, n, d, p, dd, u in ALL], ensure_ascii=False)
     body = f'''
-<section class="dhero" id="hero"><div class="wrap dh-in">
-  <div class="hname" aria-hidden="true">mysortify</div>
+<section class="dhero" id="hero"><canvas class="xsnow" aria-hidden="true"></canvas><div class="wrap dh-in">
+  <div class="hname" aria-hidden="true">mysortify<svg class="xhat" viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="xh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2394a"/><stop offset="1" stop-color="#8d1a2b"/></linearGradient><linearGradient id="xf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4f8"/><stop offset="1" stop-color="#b9c7d8"/></linearGradient></defs><path d="M14 68C18 38 34 9 60 7c24-2 41 15 46 40-9-9-18-12-25-9 4 9 6 19 6 30z" fill="url(#xh)"/><path d="M60 7c24-2 41 15 46 40-9-9-18-12-25-9-3-9-10-17-21-31z" fill="#6f1221" opacity=".45"/><rect x="5" y="62" width="91" height="22" rx="11" fill="url(#xf)"/><circle cx="107" cy="53" r="11" fill="url(#xf)"/></svg></div>
   <nav class="kits" aria-label="Services">
     <a class="kt k1" href="#s-career"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="42" y="14" width="76" height="96" rx="5" fill="#dde3ea"/><rect x="51" y="24" width="34" height="6" rx="2" fill="#0b132b"/><rect x="51" y="34" width="22" height="3" rx="2" fill="#4a6382"/><rect x="51" y="45" width="58" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="52" width="50" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="68" width="58" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="75" width="44" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="91" width="58" height="3" rx="2" fill="#a9b8c9"/><rect x="51" y="61" width="18" height="3" rx="2" fill="#4a6382"/><rect x="51" y="84" width="18" height="3" rx="2" fill="#4a6382"/></svg><b>CVs &amp; LinkedIn</b><span>from ₹349</span></a>
     <a class="kt k2" href="#s-data"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="22" y="18" width="116" height="74" rx="6" fill="#1d2a42"/><path d="M22 24a6 6 0 0 1 6-6h104a6 6 0 0 1 6 6v10H22z" fill="#9fb7d4"/><rect x="30" y="42" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="42" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="42" width="24" height="4" rx="2" fill="#4a6382"/><rect x="30" y="55" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="55" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="55" width="24" height="4" rx="2" fill="#4a6382"/><rect x="30" y="68" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="68" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="68" width="24" height="4" rx="2" fill="#4a6382"/><rect x="30" y="81" width="30" height="4" rx="2" fill="#dde3ea"/><rect x="72" y="81" width="22" height="4" rx="2" fill="#4a6382"/><rect x="106" y="81" width="24" height="4" rx="2" fill="#4a6382"/><path d="M22 50h116" stroke="#33455f"/><path d="M22 63h116" stroke="#33455f"/><path d="M22 76h116" stroke="#33455f"/></svg><b>Data clean-up</b><span>from ₹299</span></a>
