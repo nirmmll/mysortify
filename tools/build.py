@@ -14,7 +14,8 @@ def seo_head(src):
     for pat in [r'<title>.*?</title>', r'<meta name="description"[^>]*>', r'<link rel="canonical"[^>]*>',
                 r'<meta property="og:[^>]*>', r'<meta name="twitter:[^>]*>', r'<script type="application/ld\+json">.*?</script>']:
         keep += re.findall(pat, src, re.S)
-    return '\n'.join(keep)
+    # new picture = bump the number, or WhatsApp and LinkedIn keep showing the old one
+    return '\n'.join(keep).replace('/og.png"', '/og.png?v=2"')
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com https://ahxhvjnllkckxvipyjgy.supabase.co; "
