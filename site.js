@@ -1,7 +1,7 @@
 /* mysortify — shared page script: header, menu, contact links, legal */
 (function () {
   var d = document, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
-  var NUM = ['91', '62389', '23054'].join(''), BOX = ['nirmalkrishnan9846', 'gmail.com'].join('@');
+  var NUM = ['91', '62389', '23054'].join(''), BOX = ['supportmysortify', 'gmail.com'].join('@');
   window.MS_WA = 'https://wa.me/' + NUM;
   $$('[data-wa]').forEach(function (a) { a.href = window.MS_WA + '?text=' + encodeURIComponent('Hi mysortify, I need help with '); });
   $$('[data-mail]').forEach(function (a) { a.href = 'mailto:' + BOX + '?subject=' + encodeURIComponent('mysortify request'); });
