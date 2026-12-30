@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'self'">
+<title>Sales CRM</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="app.css?v=d89e2120">
+</head><body class="out">
+<div class="top wrap"><nav id="nav" aria-label="Sections"></nav><button class="plain" data-act="settings">Settings</button></div>
+<main class="wrap">
+<div class="head"><h1 id="title">Pipeline</h1><div class="tools">
+<input id="q" type="search" aria-label="Search" placeholder="Search">
+<select id="status" aria-label="Filter by status"><option value="">All statuses</option><option>Lead</option><option>Customer</option><option>Inactive</option></select>
+<select id="sort" aria-label="Sort"><option value="name">Name A to Z</option><option value="recent">Last activity</option><option value="stale">Needs attention</option><option value="new">Newest</option></select>
+<button id="imp" data-act="import">Import CSV</button><button id="exp" data-act="export" hidden>Export CSV</button><button id="add" class="go" data-act="add">New deal</button></div></div>
+<p id="net" class="note" role="status" hidden></p>
+<div id="main"><p>Loading your CRM…</p></div>
+</main>
+<dialog id="rec" aria-label="Record"></dialog><dialog id="dlg" aria-label="Edit"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="config.js?v=7e8c6d4d"></script><script src="supabase.js?v=cff1c8bc"></script><script src="app.js?v=6c776d72"></script></body></html>
