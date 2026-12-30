@@ -19,7 +19,7 @@ def seo_head(src):
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob: https://*.razorpay.com; font-src 'self'; connect-src 'self' https://*.razorpay.com https://ahxhvjnllkckxvipyjgy.supabase.co; "
-       "frame-src https://*.razorpay.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+       "frame-src https://*.razorpay.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 I = {  # small stroke icons
  'check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>',
@@ -276,8 +276,6 @@ def build_home():
   </div>
   <div>
   <form class="form" id="qf" name="order" enctype="multipart/form-data" novalidate>
-    <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mysortify.com/?sent=1#order"><input type="hidden" name="_subject" value="New mysortify order"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-    <input type="hidden" name="services"><input type="hidden" name="amount_paid"><input type="hidden" name="payment"><input type="hidden" name="delivery">
     <div class="fh"><i>1</i>Your services <small>picked above</small></div>
     <div class="svcgrid" id="svcgrid" role="group" aria-label="Services"></div>
     <div class="fh" id="fstep2"><i>2</i>Add your file <small>optional</small></div>
@@ -337,7 +335,6 @@ def build_home():
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
   var OS=__OS__, OBY={}; OS.forEach(function(o){OBY[o[0]]=o});
-  var ORDER_TO=['nirmalkrishnan9847','gmail.com'].join('@');
   var FN='https://ahxhvjnllkckxvipyjgy.supabase.co/functions/v1/';
   var LIVE=/(^|\\.)mysortify\\.com$/.test(location.hostname);
   var qf=$('#qf'),grid=$('#svcgrid'),picked=[];
@@ -420,11 +417,11 @@ def build_home():
   function pay(body,prefill,stEl,btn,done){
     if(!LIVE){stEl.textContent='Preview only: on mysortify.com this opens secure Razorpay checkout (UPI, cards, net banking).';return}
     btn.disabled=true;stEl.style.color='var(--mut)';stEl.textContent='Opening secure checkout…';
-    Promise.all([loadRzp(),post('start-order',body)]).then(function(r){var o=r[1];
+    Promise.all([loadRzp(),Promise.resolve(typeof body==='function'?body():body).then(function(b){return post('start-order',b)})]).then(function(r){var o=r[1];
       new window.Razorpay({key:o.key,order_id:o.razorpay_order_id,amount:o.amount,currency:'INR',name:'mysortify',description:String(o.label||'').slice(0,250),
         prefill:prefill,notes:{order_no:'MS-'+o.order_no},theme:{color:'#0b132b'},
         handler:function(p){stEl.textContent='Confirming your payment…';
-          post('verify-payment',p).then(function(v){done(p.razorpay_payment_id,v.order_no||o.order_no)}).catch(function(){done(p.razorpay_payment_id,o.order_no,true)})},
+          (function go(n){post('verify-payment',p).then(function(v){done(p.razorpay_payment_id,v.order_no||o.order_no)}).catch(function(){n?setTimeout(function(){go(n-1)},1500):done(p.razorpay_payment_id,o.order_no,true)})})(2)},
         modal:{ondismiss:function(){btn.disabled=false;stEl.style.color='';stEl.textContent='Payment cancelled. Nothing was charged.'}}}).open();
       stEl.textContent=''}).catch(function(e){btn.disabled=false;stEl.style.color='';stEl.textContent=e.message})}
   function prefillFrom(w){return {name:w.name,email:w.email||'',contact:'+91'+w.phone}}
@@ -444,18 +441,31 @@ def build_home():
     ckSt.textContent='';$('#ckPay').disabled=false;openM(ck,ckBd)}
   $('#sendBtn').addEventListener('click',function(){if(check())ckOpen()});
   $$('[data-x]',ck).forEach(function(x){x.addEventListener('click',function(){closeM(ck,ckBd)})});ckBd.addEventListener('click',function(){closeM(ck,ckBd)});
-  function hid(n,v){var i=qf.querySelector('[name="'+n+'"]');if(i)i.value=v}
-  $('#ckPay').addEventListener('click',function(){if(!check()){closeM(ck,ckBd);return}var o=order(),nm=who.name;
-    pay({items:picked.slice(),name:nm,phone:who.phone,email:who.email,contact:who.phone,notes:$('#nt').value.trim(),file_link:who.link,file_name:ff.files[0]?ff.files[0].name:''},prefillFrom(who),ckSt,this,
-      function(pid,no,unverified){ // paid: send the order details and file to us by email
-        hid('services',o.items.map(function(x){return x[1]+' ('+inr(x[2])+')'}).join(', '));hid('amount_paid',inr(o.total));
-        hid('payment','Razorpay · '+pid+(unverified?' · CHECK IN RAZORPAY':''));hid('delivery','about '+o.days+(o.days===1?' day':' days'));
-        hid('_subject','PAID '+inr(o.total)+' · MS-'+no+' · '+svcName()+' · '+nm);
-        hid('_next','https://mysortify.com/?sent=1&no='+no+'#order');
-        ckSt.style.color='var(--green)';ckSt.textContent='Payment received. Sending your order…';
-        qf.action='https://formsubmit.co/'+ORDER_TO;qf.method='POST';HTMLFormElement.prototype.submit.call(qf)})});
-  if(/[?&]sent=1/.test(location.search)){var no=(location.search.match(/[?&]no=(\\d+)/)||[])[1];var ok=document.createElement('div');ok.className='done';ok.setAttribute('role','status');
-    ok.innerHTML='<b>✓ Payment received, order placed'+(no?' · #MS-'+no:'')+'</b><p>Thank you. Your order and file have reached us. We will message you on WhatsApp or email, usually the same day.</p>';qf.parentNode.insertBefore(ok,qf);qf.style.display='none'}
+  // the file goes into our private storage before payment; if that fails, the thank-you page asks for it on WhatsApp
+  var SB='https://ahxhvjnllkckxvipyjgy.supabase.co',SBK='sb_publishable_dxeT8U0q8d1WBdfmyE9LwA_xl5B2qi0',sentFile=null;
+  function sendFile(){var f=ff.files[0];if(!f)return Promise.resolve('');if(sentFile&&sentFile.f===f)return Promise.resolve(sentFile.p);
+    ckSt.textContent='Adding your file…';
+    var ext=(f.name.match(/[.]([a-z0-9]{1,8})$/i)||[,'bin'])[1].toLowerCase(),id=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return b.toString(16).padStart(2,'0')}).join(''),p=id+'/file.'+ext;
+    var ac=new AbortController(),t=setTimeout(function(){ac.abort()},60000);
+    return fetch(SB+'/storage/v1/object/order-files/'+p,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':f.type||'application/octet-stream'},body:f,signal:ac.signal})
+      .then(function(r){if(!r.ok)throw 0;sentFile={f:f,p:p};return p}).catch(function(){return ''}).then(function(x){clearTimeout(t);ckSt.textContent='Opening secure checkout…';return x})}
+  function thanks(no,needFile,checking){var old=$('#thanks');if(old)old.remove();
+    var ok=document.createElement('div');ok.className='done';ok.id='thanks';ok.tabIndex=-1;ok.style.outline='none';ok.setAttribute('role','status');
+    var b=document.createElement('b');b.textContent='✓ '+(checking?'Payment made, order placed':'Payment received, order placed')+(no?' · #MS-'+no:'');ok.appendChild(b);
+    function para(t){var p=document.createElement('p');p.textContent=t;ok.appendChild(p)}
+    para(checking?'Thank you. Your order is saved and we are confirming the payment. There is no need to pay again.':'Thank you. Your order has reached us. We will message you on WhatsApp or email, usually the same day.');
+    if(needFile)para('Your file did not upload. Please send it to us on WhatsApp, with your order number.');
+    var a=document.createElement('a');a.className='btn '+(needFile?'p':'s');a.style.marginTop='16px';a.target='_blank';a.rel='noopener';a.textContent=needFile?'Send your file on WhatsApp':'Message us on WhatsApp';
+    a.href=(window.MS_WA||'https://wa.me/916238923054')+'?text='+encodeURIComponent('Hi mysortify, this is about my order'+(no?' #MS-'+no:'')+(needFile?'. Here is my file.':'.'));ok.appendChild(a);
+    qf.parentNode.insertBefore(ok,qf);qf.style.display='none';return ok}
+  $('#ckPay').addEventListener('click',function(){if(!check()){closeM(ck,ckBd);return}var o=order(),nm=who.name,had=!!ff.files[0],path='';
+    var info={items:picked.slice(),name:nm,phone:who.phone,email:who.email,contact:who.phone,notes:$('#nt').value.trim(),file_link:who.link,file_name:had?ff.files[0].name:''};
+    pay(function(){return sendFile().then(function(p){path=p;info.file_path=p;return info})},prefillFrom(who),ckSt,this,
+      function(pid,no,unverified){ // paid: stay on our own page, nothing else has to load
+        var need=had&&!path;closeM(ck,ckBd);
+        try{history.replaceState(null,'','/?sent=1&no='+no+(need?'&file=1':'')+(unverified?'&chk=1':'')+'#order')}catch(e){}
+        var t=thanks(no,need,unverified);t.scrollIntoView({block:'center'});t.focus({preventScroll:true})})});
+  if(/[?&]sent=1/.test(location.search)){var qs=location.search;thanks((qs.match(/[?&]no=([0-9]{1,9})/)||[])[1],/[?&]file=1/.test(qs),/[?&]chk=1/.test(qs))}
 
   // pay a confirmed quote
   var pm=$('#payM'),pb=$('#payBd'),ps=$('#paySvc'),pa=$('#payAmt'),pst=$('#paySt');
